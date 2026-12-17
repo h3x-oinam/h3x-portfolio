@@ -1,6 +1,6 @@
 # Motion Directive — Quiet Intelligence
 
-Permanent source of truth for motion design, SVG animation, interaction choreography, accessibility, and performance engineering for **Mister Oinam**.
+Permanent source of truth for motion design, SVG animation, interaction choreography, accessibility, and performance engineering for **H3X Oinam**.
 
 > **Alive when touched. Calm when untouched.**
 
@@ -8,7 +8,7 @@ Permanent source of truth for motion design, SVG animation, interaction choreogr
 
 ## 1. Philosophy — Quiet Intelligence
 
-Mister Oinam balances **80% visual stillness** with **20% purposeful motion**. When untouched, the interface rests in calm editorial silence with zero continuous JavaScript animation loops. When explored by pointer, keyboard, or touch, precise micro-interactions reveal structure, geometry, and technical craftsmanship.
+H3X Oinam balances **80% visual stillness** with **20% purposeful motion**. When untouched, the interface rests in calm editorial silence with zero continuous JavaScript animation loops. When explored by pointer, keyboard, or touch, precise micro-interactions reveal structure, geometry, and technical craftsmanship.
 
 Every animation must serve at least one purpose:
 1. Communicate interaction state.
@@ -56,19 +56,20 @@ Every animation must serve at least one purpose:
 
 ---
 
-## 4. Signature Interaction — Steam Reveal (`INDEX · EMAIL · TELEGRAM · X`)
+## 4. Signature Interaction — Steam Reveal (`INDEX · GITHUB · EMAIL · TELEGRAM · X`)
 
-Four visually cohesive geometric SVG icons (`24×24` viewBox, `15px` display size, `~1.5px` optical stroke weight, `#A6B8A0` sage accent) emerge upward (`11px` rise, max `15px` total decorative travel on dissolve) from a reserved overhead track without shifting navigation text or hit targets.
+Five visually cohesive geometric SVG icons (`24×24` viewBox, `15px` display size, `~1.5px` optical stroke weight, `#A6B8A0` sage accent) emerge upward (`11px` rise, max `15px` total decorative travel on dissolve) from a reserved overhead track without shifting navigation text or hit targets.
 
 | Item | Symbol | Emergence Detail |
 | --- | --- | --- |
 | **INDEX** | 3 aligned directory lines with compact index markers | Lines draw left-to-right in a tight 35ms stagger |
+| **GITHUB** | Monochromatic GitHub Octocat silhouette outline | Outer silhouette resolves cleanly, followed by tail stroke stagger |
 | **EMAIL** | Geometric envelope outline + top flap | Frame resolves first, followed by subtle flap crease reveal |
 | **TELEGRAM** | Recognizable paper-plane mark | Rises with a subtle `-3deg` upward tilt before settling level |
 | **X** | Recognizable X diagonal brand mark | Primary diagonal pair reveals progressively upward |
 
 ### States & Triggers (Owner Override — Ambient Loop)
-- **Idle default (ambient loop):** All four icons automatically rise and dissolve in a calm, staggered continuous loop (`3.4s` cycle, `0.75s` phase offset per item: `INDEX` → `EMAIL` → `TELEGRAM` → `X`, peak idle opacity `0.86`, `11px` rise + `4px` gentle dissolution) so the Steam Reveal signature is immediately perceptible without requiring hover.
+- **Idle default (ambient loop):** All five icons automatically rise and dissolve in a calm, staggered continuous loop (`3.4s` cycle, `0.75s` phase offset per item: `INDEX` → `GITHUB` → `EMAIL` → `TELEGRAM` → `X`, peak idle opacity `0.86`, `11px` rise + `4px` gentle dissolution) so the Steam Reveal signature is immediately perceptible without requiring hover.
 - **Desktop / Keyboard active hold:** Hovering or focusing a specific nav item smoothly settles its icon at full `opacity: 1`, `y: 0`, `scale: 1` for crisp legibility, then resumes the ambient loop on pointer leave/blur.
 - **Visibility & Reduced Motion:** Loop pauses automatically when `document.hidden` is true, and disables completely under `prefers-reduced-motion: reduce` (rendering static `opacity: 0.72` / `1` icons with zero vertical movement).
 - **Mobile / Touch:** Taps execute navigation immediately on the first tap—never gated behind a decorative reveal.
@@ -137,7 +138,7 @@ Matrix rain, full-screen loaders, scroll hijacking, custom cursors, constant log
 - The `z-10` flight layer passes physically behind the `z-20` logo without any visible rectangular patch, creating continuous spatial departure from and return to the lower-right lattice perimeter.
 
 ### Typographic Dot Precision (`lib/drone-config.ts`, `hooks/use-flight-geometry.ts`)
-- Preserves literal semantic `<h1>Core Oinam</h1>` typography, kerning, width, text selection, and assistive technology output.
+- Preserves literal semantic `<h1>H3X Oinam</h1>` typography, kerning, width, text selection, and assistive technology output.
 - Empirically calibrated against Chromium `Instrument Serif` rasterization (`dotCenterXRatio = 0.49`, `dotCenterYRatio = 0.145`, `dotDiameterRatio = 0.107`).
 - Visual dot mask (`#09090B`, `maskTopRatio = 0.02`, `maskHeightRatio = 0.24`) mounts strictly during delivery detachment (`PREPARING` → `DELIVERING`) and unmounts immediately upon landing or cancellation—guaranteeing zero missing or duplicate dots.
 

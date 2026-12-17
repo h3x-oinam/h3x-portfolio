@@ -1,7 +1,14 @@
 {
-  "name": "mister-oinam",
-  "version": "0.2.0",
+  "name": "h3x-oinam",
+  "version": "0.3.0",
   "private": true,
+  "license": "MIT",
+  "description": "An AI-native developer portfolio built with Next.js, blending Terminal Editorial minimalism, Quiet Intelligence motion, and static-first engineering.",
+  "homepage": "https://github.com/h3x-oinam/h3x-oinam",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/h3x-oinam/h3x-oinam.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,4 +1,4 @@
-# Architecture — Mister Oinam
+# Architecture — H3X Oinam
 
 ## Overview
 
@@ -18,14 +18,15 @@ app/
 
 components/
   identity/
-    ai-brand-symbol.tsx  # Original 8-node AI lattice with one-time 450ms neural initialization
+    ai-brand-symbol.tsx  # Original 8-node AI lattice with ambient loop & concealed #09090B hex docking
+    autonomous-drone.tsx # Ultra-minimal micro-drone vector silhouette for Project I dot delivery
     code-backdrop.tsx    # Context-aware decorative source-code texture + contextual preview host
   motion/
     steam-icon.tsx       # Shared interruptible Steam Reveal emergence/dissolution wrapper
-    hero-entrance.tsx    # Non-blocking coordinated hero entrance choreography
+    hero-entrance.tsx    # Coordinated two-column hero entrance, dot delivery & right-column GitHub portrait
   navigation/
-    navigation-icon.tsx  # Four optically consistent 24x24 SVGs (Index, Email, Telegram, X)
-    primary-nav.tsx      # Exact 4-item nav with session-once staggered Steam Reveal & hover/focus
+    navigation-icon.tsx  # Five optically consistent 24x24 SVGs (Index, GitHub Octocat, Email, Telegram, X)
+    primary-nav.tsx      # 5-item nav ([ INDEX ] · GITHUB · EMAIL · TELEGRAM · X) with ambient Steam Reveal
   workspace/
     workspace-index.tsx  # $ ls ./workspace index with compact inline experiment cards
     experiment-graphic.tsx # Pure CSS-animated 88x70 SVG micro-graphics (Swarm, MCP Radar, Directive Emitter)
@@ -43,13 +44,16 @@ components/
 
 lib/
   motion-tokens.ts       # Centralized Quiet Intelligence durations, easing, Steam Reveal bounds
-  site-config.ts         # Centralized identity, bio, manifesto, verified contact/social profiles, build metadata
+  drone-config.ts        # Calibrated Project I Bézier flight curves, easing, and glyph dot metrics
+  site-config.ts         # Centralized identity, bio, manifesto, verified GitHub/contact/social profiles
   portfolio-data.ts      # Centralized project registry, workspace directories & project code snippets
-  portfolio-utils.ts     # Pure helpers (command filtering, project lookup by ID, workspace grouping)
+  portfolio-utils.ts     # Pure helpers (command filtering, project lookup, visibility & demo counts)
   clipboard.ts           # Truthful clipboard helper (Clipboard API + execCommand fallback, returns boolean)
   sound-engine.ts        # Throttled, voice-capped Web Audio synthesizer with node cleanup
 
 hooks/
+  use-drone-mission.ts   # RAF-driven Project I flight state machine, triggers, and interruption recovery
+  use-flight-geometry.ts # Measured glyph dot & docking hub geometry synchronized with fonts/resize
   use-timeout.ts         # Safe single/keyed timer hook that clears timeouts on unmount and re-trigger
   use-reduced-motion-safe.ts # SSR-safe prefers-reduced-motion media query hook via useSyncExternalStore
 ```
@@ -85,7 +89,7 @@ Only one dialog can be active at a time. `ModalDialog` renders a native `<dialog
 
 ## Audio Lifecycle
 
-- Default state: muted (`false`), persisted under `mister-oinam:sound-enabled` in `localStorage`.
+- Default state: muted (`false`), persisted under `h3x-oinam:sound-enabled` in `localStorage`.
 - `AudioContext` is instantiated lazily only after an explicit user click toggles sound on or triggers interaction while enabled.
 - Rapid sounds (e.g., slider/hover ticks) are throttled (`45ms` minimum interval per kind), concurrent voices are capped (`max 4`), and every `OscillatorNode` and `GainNode` disconnects in `osc.onended`.
 - All demo timers use `useTimeout` so closing a modal immediately cancels pending callbacks and prevents ghost sounds.
