@@ -71,7 +71,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
       data-dot-detached={mission.dotDetached ? 'true' : 'false'}
       data-missions-completed={mission.missionsCompleted}
       data-ambient-completed={mission.ambientCompleted ? 'true' : 'false'}
-      className="relative isolate space-y-5"
+      className="relative isolate grid grid-cols-1 gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-6"
     >
       {/* Concealed micro-drone & detached typographic dot layer (z-10 sits strictly behind z-20 neural logo) */}
       {isFlightActive ? (
@@ -100,31 +100,31 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
         </div>
       ) : null}
 
-      <div className="relative z-20 flex items-center gap-3">
-        <button
-          ref={logoRef}
-          type="button"
-          onClick={mission.triggerUserReplay}
-          aria-label="Replay autonomous assembly animation"
-          className="group relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-transparent transition-colors duration-150 hover:border-[#A6B8A0]/45"
-        >
-          <AiBrandSymbol className="h-7 w-7 shrink-0 text-[#A6B8A0] transition-opacity duration-150 group-hover:opacity-100" />
-        </button>
+      <div className="relative z-0 min-w-0 space-y-5">
+        <div className="relative z-20 flex items-center gap-3">
+          <button
+            ref={logoRef}
+            type="button"
+            onClick={mission.triggerUserReplay}
+            aria-label="Replay autonomous assembly animation"
+            className="group relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-transparent transition-colors duration-150 hover:border-[#A6B8A0]/45"
+          >
+            <AiBrandSymbol className="h-7 w-7 shrink-0 text-[#A6B8A0] transition-opacity duration-150 group-hover:opacity-100" />
+          </button>
 
-        <p className="font-mono text-[12px] tracking-[0.06em] text-[#A1A1AA] sm:text-[13px]">
-          {SITE_CONFIG.workspacePath.startsWith('~/') ? (
-            <>
-              <span className="text-[#A6B8A0]">~/</span>
-              {SITE_CONFIG.workspacePath.slice(2)}
-            </>
-          ) : (
-            SITE_CONFIG.workspacePath
-          )}
-        </p>
-      </div>
+          <p className="font-mono text-[12px] tracking-[0.06em] text-[#A1A1AA] sm:text-[13px]">
+            {SITE_CONFIG.workspacePath.startsWith('~/') ? (
+              <>
+                <span className="text-[#A6B8A0]">~/</span>
+                {SITE_CONFIG.workspacePath.slice(2)}
+              </>
+            ) : (
+              SITE_CONFIG.workspacePath
+            )}
+          </p>
+        </div>
 
-      <div className="relative z-0 space-y-2.5">
-        <div className="inline-flex flex-wrap items-end gap-x-2.5 gap-y-1">
+        <div className="relative z-0 space-y-2.5">
           <motion.h1
             aria-label={SITE_CONFIG.name}
             className="font-serif font-normal leading-[1.08] tracking-[-0.005em] text-[#F4F4F5]"
@@ -169,42 +169,48 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
             )}
           </motion.h1>
 
-          <Image
-            src="/assets/h3x-oinam-droid.png"
-            alt="H3X Oinam pixel-art droid"
-            width={514}
-            height={565}
-            unoptimized
-            priority
-            data-testid="identity-droid"
-            style={{ imageRendering: 'pixelated' }}
-            className="mb-0.5 h-[40px] w-auto shrink-0 select-none sm:h-[44px] lg:h-[46px]"
-          />
+          <motion.p
+            className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#A6B8A0] sm:text-[12px]"
+            initial={
+              reducedMotion ? false : { opacity: 0.88, y: subtleShift * 0.6 }
+            }
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : {
+                    duration: MOTION_DURATION.reveal,
+                    delay: HERO_CHOREOGRAPHY.descriptorDelay,
+                    ease: MOTION_EASE.primary,
+                  }
+            }
+          >
+            {SITE_CONFIG.descriptor}
+          </motion.p>
         </div>
 
         <motion.p
-          className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#A6B8A0] sm:text-[12px]"
-          initial={
-            reducedMotion ? false : { opacity: 0.88, y: subtleShift * 0.6 }
-          }
+          data-testid="hero-bio"
+          className="relative z-0 max-w-[38ch] font-sans text-[15px] leading-[1.68] text-[#D4D4D8] sm:text-[16px] lg:text-[16.5px]"
+          initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
           animate={{ opacity: 1, y: 0 }}
           transition={
             reducedMotion
               ? { duration: 0 }
               : {
                   duration: MOTION_DURATION.reveal,
-                  delay: HERO_CHOREOGRAPHY.descriptorDelay,
+                  delay: HERO_CHOREOGRAPHY.bioDelay,
                   ease: MOTION_EASE.primary,
                 }
           }
         >
-          {SITE_CONFIG.descriptor}
+          {SITE_CONFIG.bio}
         </motion.p>
       </div>
 
-      <motion.p
-        className="relative z-0 max-w-[50ch] font-sans text-[15px] leading-[1.68] text-[#D4D4D8] sm:text-[16px] lg:text-[16.5px]"
-        initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
+      <motion.div
+        className="relative z-0 justify-self-start sm:justify-self-end sm:self-end"
+        initial={reducedMotion ? false : { opacity: 0.9, y: subtleShift }}
         animate={{ opacity: 1, y: 0 }}
         transition={
           reducedMotion
@@ -216,8 +222,18 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
               }
         }
       >
-        {SITE_CONFIG.bio}
-      </motion.p>
+        <Image
+          src="/assets/h3x-oinam-coding-droid.png"
+          alt="H3X Oinam pixel-art coding droid"
+          width={539}
+          height={455}
+          unoptimized
+          priority
+          data-testid="identity-droid"
+          style={{ imageRendering: 'pixelated' }}
+          className="h-auto w-[144px] select-none mix-blend-lighten min-[380px]:w-[156px] sm:w-[164px] lg:w-[174px]"
+        />
+      </motion.div>
     </header>
   );
 }

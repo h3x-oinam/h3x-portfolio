@@ -15,7 +15,7 @@ const TARGET_VIEWPORTS = [
 ] as const;
 
 test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite', () => {
-  test('renders Terminal Editorial identity, inline pixel-art droid, exact 4-item navigation, and Personal Manifest footer without legacy relics', async ({
+  test('renders Terminal Editorial identity, two-column far-right coding droid, exact 4-item navigation, and Personal Manifest footer without legacy relics', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -23,23 +23,39 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       if (msg.type() === 'error') consoleErrors.push(msg.text());
     });
 
+    await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
     const heading = page.getByRole('heading', { level: 1, name: 'H3X Oinam' });
     await expect(heading).toBeVisible();
     const droid = page.getByTestId('identity-droid');
     await expect(droid).toBeVisible();
+    const bio = page.getByTestId('hero-bio');
+    const swarmCard = page.getByTestId('experiment-row-swarm-orchestrator');
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
 
-    const h1Box = await heading.boundingBox();
-    const droidBox = await droid.boundingBox();
+    const [h1Box, droidBox, bioBox, cardBox, navBox] = await Promise.all([
+      heading.boundingBox(),
+      droid.boundingBox(),
+      bio.boundingBox(),
+      swarmCard.boundingBox(),
+      nav.boundingBox(),
+    ]);
     expect(h1Box).not.toBeNull();
     expect(droidBox).not.toBeNull();
-    expect(droidBox!.height).toBeGreaterThanOrEqual(38);
-    expect(droidBox!.height).toBeLessThanOrEqual(50);
-    expect(droidBox!.x).toBeGreaterThanOrEqual(h1Box!.x + h1Box!.width + 6);
-    expect(droidBox!.x).toBeLessThanOrEqual(h1Box!.x + h1Box!.width + 16);
-    expect(droidBox!.y + droidBox!.height).toBeGreaterThan(h1Box!.y);
-    expect(droidBox!.y).toBeLessThan(h1Box!.y + h1Box!.height);
+    expect(bioBox).not.toBeNull();
+    expect(cardBox).not.toBeNull();
+    expect(navBox).not.toBeNull();
+
+    // Two-column desktop hero: droid width ~160-185px, far right, flush with workspace cards below
+    expect(droidBox!.width).toBeGreaterThanOrEqual(155);
+    expect(droidBox!.width).toBeLessThanOrEqual(190);
+    expect(droidBox!.x).toBeGreaterThan(h1Box!.x + h1Box!.width + 20);
+    expect(droidBox!.x).toBeGreaterThanOrEqual(bioBox!.x + bioBox!.width - 2);
+    expect(
+      Math.abs(droidBox!.x + droidBox!.width - (cardBox!.x + cardBox!.width))
+    ).toBeLessThanOrEqual(6);
+    expect(droidBox!.y + droidBox!.height).toBeLessThanOrEqual(navBox!.y + 4);
 
     await expect(page.getByTestId('ai-brand-symbol')).toHaveAttribute('data-logo-mode', 'loop');
     await expect(page.getByText('h3xoinam', { exact: true })).toBeVisible();
@@ -48,7 +64,6 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       page.getByText('Building at the intersection of artificial intelligence, technology, design and human curiosity.')
     ).toBeVisible();
 
-    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     await expect(nav.getByRole('button', { name: /index/i })).toBeVisible();
     await expect(nav.getByRole('button', { name: /copy email address/i })).toBeVisible();
     await expect(nav.getByRole('button', { name: /telegram/i })).toBeVisible();
