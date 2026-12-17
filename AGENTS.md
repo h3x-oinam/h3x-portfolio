@@ -49,7 +49,7 @@ Every substantive change must pass all checks before completion:
 ```sh
 bun run typecheck   # tsc --noEmit
 bun run lint        # eslint .
-bun test            # unit tests (tests/unit/)
+bun run test        # unit tests (tests/unit/)
 bun run build       # next build (production)
 bun run test:e2e    # Playwright regression tests (tests/e2e/)
 ```

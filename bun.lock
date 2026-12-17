@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "mister-oinam",
+      "name": "h3x-oinam",
       "dependencies": {
         "@phosphor-icons/react": "^2.1.10",
         "framer-motion": "^12.23.24",

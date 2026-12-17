@@ -112,7 +112,7 @@ bun run dev
 ```sh
 bun run typecheck   # TypeScript strict check
 bun run lint        # ESLint 9 flat config check
-bun test            # Unit test suite (tests/unit/)
+bun run test        # Unit test suite (tests/unit/)
 bun run build       # Production static build
 bun run verify      # Runs typecheck + lint + test + build
 bun run test:e2e    # Playwright E2E regression tests (Chromium)
