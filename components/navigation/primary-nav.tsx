@@ -3,14 +3,11 @@
 import {
   useCallback,
   useEffect,
-  useRef,
   useState,
   type PointerEvent,
 } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { SITE_CONFIG, type ProfileChannel } from '@/lib/site-config';
 import { copyTextToClipboard } from '@/lib/clipboard';
-import { STEAM_REVEAL } from '@/lib/motion-tokens';
 import { useTimeout } from '@/hooks/use-timeout';
 import { useSound } from '@/components/shared/sound-provider';
 import { SteamIcon } from '@/components/motion/steam-icon';
@@ -27,90 +24,27 @@ interface PrimaryNavProps {
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
-const INITIAL_ORDER: readonly NavIconKind[] = [
-  'index',
-  'email',
-  'telegram',
-  'x',
-];
-
-let introPlayedInMemory = false;
-
 export function PrimaryNav({
   onOpenPalette,
   onOpenPlaceholder,
 }: PrimaryNavProps) {
   const { triggerSound } = useSound();
-  const reducedMotion = useReducedMotion();
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const [hoveredItem, setHoveredItem] = useState<NavIconKind | null>(null);
   const [focusedItem, setFocusedItem] = useState<NavIconKind | null>(null);
-  const [introVisible, setIntroVisible] = useState<
-    Partial<Record<NavIconKind, boolean>>
-  >({});
+  const [pageVisible, setPageVisible] = useState(true);
   const resetTimer = useTimeout();
-  const introTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
-    if (reducedMotion || typeof window === 'undefined') return;
-    if (document.hidden) return;
-
-    let alreadyPlayed = introPlayedInMemory;
-    try {
-      if (window.sessionStorage.getItem(STEAM_REVEAL.sessionStorageKey) === '1') {
-        alreadyPlayed = true;
-      }
-    } catch {
-      // Ignore storage access errors in restricted browsing contexts
-    }
-
-    if (alreadyPlayed) return;
-
-    const timers: number[] = [];
-    introTimersRef.current = timers;
-
-    INITIAL_ORDER.forEach((kind, index) => {
-      const enterAt =
-        STEAM_REVEAL.initialStartDelayMs + index * STEAM_REVEAL.staggerMs;
-      const exitAt = enterAt + STEAM_REVEAL.holdMs;
-
-      timers.push(
-        window.setTimeout(() => {
-          setIntroVisible((prev) => ({ ...prev, [kind]: true }));
-        }, enterAt)
-      );
-
-      timers.push(
-        window.setTimeout(() => {
-          setIntroVisible((prev) => ({ ...prev, [kind]: false }));
-        }, exitAt)
-      );
-    });
-
-    const completeAt =
-      STEAM_REVEAL.initialStartDelayMs +
-      (INITIAL_ORDER.length - 1) * STEAM_REVEAL.staggerMs +
-      STEAM_REVEAL.holdMs +
-      40;
-
-    timers.push(
-      window.setTimeout(() => {
-        introPlayedInMemory = true;
-        try {
-          window.sessionStorage.setItem(STEAM_REVEAL.sessionStorageKey, '1');
-        } catch {
-          // Ignore storage write errors
-        }
-      }, completeAt)
-    );
-
-    return () => {
-      for (const id of timers) {
-        window.clearTimeout(id);
-      }
-      introTimersRef.current = [];
+    if (typeof document === 'undefined') return;
+    const handleVisibility = () => {
+      setPageVisible(!document.hidden);
     };
-  }, [reducedMotion]);
+    handleVisibility();
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () =>
+      document.removeEventListener('visibilitychange', handleVisibility);
+  }, []);
 
   const handlePointerEnter =
     (kind: NavIconKind) => (event: PointerEvent<HTMLElement>) => {
@@ -124,10 +58,8 @@ export function PrimaryNav({
       setHoveredItem((prev) => (prev === kind ? null : prev));
     };
 
-  const isIconVisible = (kind: NavIconKind) =>
-    hoveredItem === kind ||
-    focusedItem === kind ||
-    Boolean(introVisible[kind]);
+  const isItemActive = (kind: NavIconKind) =>
+    hoveredItem === kind || focusedItem === kind;
 
   const handleCopyEmail = useCallback(async () => {
     const ok = await copyTextToClipboard(SITE_CONFIG.email.address);
@@ -162,7 +94,12 @@ export function PrimaryNav({
         className="flex flex-wrap items-center gap-x-1.5 gap-y-2 font-mono text-[11.5px] uppercase tracking-[0.06em] min-[360px]:gap-x-2.5 min-[360px]:text-[12px] min-[360px]:tracking-[0.08em] sm:gap-x-3 sm:text-[13px]"
       >
         <span className="relative inline-flex items-center">
-          <SteamIcon kind="index" visible={isIconVisible('index')} />
+          <SteamIcon
+            kind="index"
+            index={0}
+            active={isItemActive('index')}
+            pageVisible={pageVisible}
+          />
           <button
             type="button"
             onClick={() => {
@@ -187,7 +124,12 @@ export function PrimaryNav({
         </span>
 
         <span className="relative inline-flex items-center">
-          <SteamIcon kind="email" visible={isIconVisible('email')} />
+          <SteamIcon
+            kind="email"
+            index={1}
+            active={isItemActive('email')}
+            pageVisible={pageVisible}
+          />
           <button
             type="button"
             onClick={handleCopyEmail}
@@ -212,7 +154,7 @@ export function PrimaryNav({
           </button>
         </span>
 
-        {visibleChannels.map((channel) => (
+        {visibleChannels.map((channel, idx) => (
           <span
             key={channel.id}
             className="inline-flex items-center gap-1.5 min-[360px]:gap-2.5 sm:gap-3"
@@ -223,7 +165,9 @@ export function PrimaryNav({
             <span className="relative inline-flex items-center">
               <SteamIcon
                 kind={channel.id}
-                visible={isIconVisible(channel.id)}
+                index={idx + 2}
+                active={isItemActive(channel.id)}
+                pageVisible={pageVisible}
               />
               {channel.status === 'available' && channel.href ? (
                 <a

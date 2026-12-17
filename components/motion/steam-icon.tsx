@@ -1,6 +1,7 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useSyncExternalStore } from 'react';
+import { motion } from 'framer-motion';
 import {
   MOTION_DURATION,
   MOTION_EASE,
@@ -13,61 +14,126 @@ import {
 
 interface SteamIconProps {
   kind: NavIconKind;
-  visible: boolean;
+  index: number;
+  active: boolean;
+  pageVisible: boolean;
 }
 
-export function SteamIcon({ kind, visible }: SteamIconProps) {
-  const reducedMotion = useReducedMotion();
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
-  const initialState = reducedMotion
-    ? { opacity: 0 }
-    : {
-        opacity: 0,
-        y: STEAM_REVEAL.risePx,
-        scale: 0.9,
-      };
+function subscribeReducedMotion(onStoreChange: () => void): () => void {
+  if (typeof window === 'undefined' || !window.matchMedia) {
+    return () => {};
+  }
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  mql.addEventListener('change', onStoreChange);
+  return () => mql.removeEventListener('change', onStoreChange);
+}
 
-  const activeState = reducedMotion
-    ? { opacity: 1 }
-    : {
-        opacity: 1,
+function getReducedMotionSnapshot(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) {
+    return false;
+  }
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerReducedMotionSnapshot(): boolean {
+  return false;
+}
+
+export function SteamIcon({
+  kind,
+  index,
+  active,
+  pageVisible,
+}: SteamIconProps) {
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getServerReducedMotionSnapshot
+  );
+
+  const shouldLoop = !reducedMotion && !active && pageVisible;
+  const phaseDelay = index * STEAM_REVEAL.loopStaggerSeconds;
+
+  const animateProps = reducedMotion
+    ? {
+        opacity: active ? 1 : 0.72,
         y: 0,
         scale: 1,
-      };
+      }
+    : active
+      ? {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+        }
+      : shouldLoop
+        ? {
+            opacity: [
+              0,
+              STEAM_REVEAL.idlePeakOpacity,
+              STEAM_REVEAL.idlePeakOpacity,
+              0,
+              0,
+            ],
+            y: [
+              STEAM_REVEAL.risePx,
+              0,
+              -2,
+              -STEAM_REVEAL.dissolveExtraPx,
+              STEAM_REVEAL.risePx,
+            ],
+            scale: [0.9, 1, 1, 0.96, 0.9],
+          }
+        : {
+            opacity: 0,
+            y: STEAM_REVEAL.risePx,
+            scale: 0.9,
+          };
 
-  const exitState = reducedMotion
-    ? { opacity: 0 }
-    : {
-        opacity: 0,
-        y: -STEAM_REVEAL.dissolveExtraPx,
-        scale: 0.96,
-      };
+  const transitionProps = reducedMotion
+    ? { duration: MOTION_DURATION.immediate }
+    : active
+      ? {
+          duration: MOTION_DURATION.reveal,
+          ease: MOTION_EASE.primary,
+        }
+      : shouldLoop
+        ? {
+            duration: STEAM_REVEAL.cycleSeconds,
+            times: [0, 0.24, 0.56, 0.78, 1],
+            delay: phaseDelay,
+            repeat: Infinity,
+            ease: MOTION_EASE.primary,
+          }
+        : {
+            duration: MOTION_DURATION.micro,
+          };
 
   return (
     <span
       aria-hidden="true"
       className="pointer-events-none absolute -top-4 left-1/2 flex h-4 w-5 -translate-x-1/2 items-center justify-center sm:-top-5"
     >
-      <AnimatePresence initial={false}>
-        {visible ? (
-          <motion.span
-            key={kind}
-            data-testid={`steam-icon-${kind}`}
-            initial={initialState}
-            animate={activeState}
-            exit={exitState}
-            transition={{
-              duration: reducedMotion
-                ? MOTION_DURATION.immediate
-                : MOTION_DURATION.steamReveal,
-              ease: MOTION_EASE.primary,
-            }}
-            className="inline-flex items-center justify-center"
-          >
-            <NavigationIcon kind={kind} />
-          </motion.span>
-        ) : null}
-      </AnimatePresence>
+      <motion.span
+        data-testid={`steam-icon-${kind}`}
+        data-steam-mode={
+          reducedMotion
+            ? 'reduced'
+            : active
+              ? 'active'
+              : shouldLoop
+                ? 'loop'
+                : 'paused'
+        }
+        initial={{ opacity: 0, y: STEAM_REVEAL.risePx, scale: 0.9 }}
+        animate={animateProps}
+        transition={transitionProps}
+        className="inline-flex items-center justify-center"
+      >
+        <NavigationIcon kind={kind} />
+      </motion.span>
     </span>
   );
 }

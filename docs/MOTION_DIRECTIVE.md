@@ -67,12 +67,12 @@ Four visually cohesive geometric SVG icons (`24×24` viewBox, `15px` display siz
 | **TELEGRAM** | Recognizable paper-plane mark | Rises with a subtle `-3deg` upward tilt before settling level |
 | **X** | Recognizable X diagonal brand mark | Primary diagonal pair reveals progressively upward |
 
-### States & Triggers
-- **States:** `idle` → `entering` → `active` → `exiting` (interruptible and reversible without animation queues).
-- **Initial session entry:** Staggers left-to-right (`75ms` per item) starting at `~320ms`, holds briefly for recognition, then dissolves to quiet idle unless hovered/focused. Stored in `sessionStorage` so ordinary rerenders never replay the sequence.
-- **Desktop / Keyboard:** Independent hover or `:focus-visible` reveals only that item's icon and settles it cleanly; pointer leave / blur dissolves upward by `+4px` and fades to `0`.
+### States & Triggers (Owner Override — Ambient Loop)
+- **Idle default (ambient loop):** All four icons automatically rise and dissolve in a calm, staggered continuous loop (`3.4s` cycle, `0.75s` phase offset per item: `INDEX` → `EMAIL` → `TELEGRAM` → `X`, peak idle opacity `0.86`, `11px` rise + `4px` gentle dissolution) so the Steam Reveal signature is immediately perceptible without requiring hover.
+- **Desktop / Keyboard active hold:** Hovering or focusing a specific nav item smoothly settles its icon at full `opacity: 1`, `y: 0`, `scale: 1` for crisp legibility, then resumes the ambient loop on pointer leave/blur.
+- **Visibility & Reduced Motion:** Loop pauses automatically when `document.hidden` is true, and disables completely under `prefers-reduced-motion: reduce` (rendering static `opacity: 0.72` / `1` icons with zero vertical movement).
 - **Mobile / Touch:** Taps execute navigation immediately on the first tap—never gated behind a decorative reveal.
-- **Layout Stability:** Icons live inside an `aria-hidden="true"`, `pointer-events-none` absolute overhead layer (`h-5` reserved clearance) so zero CLS occurs.
+- **Layout Stability:** Icons live inside an `aria-hidden="true"`, `pointer-events-none` absolute overhead layer (`pt-4 sm:pt-5` reserved clearance) so zero CLS occurs.
 
 ---
 

@@ -44,3 +44,8 @@
 - **Context:** Section 23 proposes an optional, visually subordinate `Inspect workspace` experience if core motion phases are stable.
 - **Decision:** Ship a lightweight static `InspectModal` accessible solely via the `Cmd/Ctrl+K` command palette (`INSPECT WORKSPACE`), exposing verified stack, Terminal Editorial color tokens, and Quiet Intelligence motion tokens with zero secrets, environment variables, or backend dependencies.
 - **Trade-off:** Zero impact on primary page visual stillness while rewarding curious engineers exploring the command palette.
+
+## ADR-010: Owner Override — Ambient Looping Steam Reveal on Navigation Icons
+- **Context:** After live preview review at `http://localhost:3005`, the owner explicitly directed that the four Steam Reveal navigation icons (`INDEX`, `EMAIL`, `TELEGRAM`, `X`) should steam upward automatically in a loop by default in the idle state rather than waiting for pointer hover.
+- **Decision:** Run a restrained, staggered `3.4s` ambient loop (`0.75s` phase offset per icon, GPU-composited `transform`/`opacity` only) across all four navigation icons by default. Hover or keyboard focus settles the active item crisply at full opacity, `visibilitychange` pauses hidden tabs, and `prefers-reduced-motion: reduce` disables looping in favor of static icons.
+- **Trade-off:** Intentionally overrides the earlier "no idle decorative loop" rule for the signature navigation motif alone while keeping all other page surfaces calm and static.

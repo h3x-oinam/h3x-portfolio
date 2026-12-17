@@ -58,18 +58,11 @@ test.describe('Mister Oinam — Terminal Editorial & Quiet Intelligence E2E Suit
     expect(consoleErrors).toEqual([]);
   });
 
-  test('Steam Reveal icons emerge on hover & keyboard focus with zero label layout shift, and session intro plays once', async ({
+  test('Steam Reveal icons loop automatically at idle, settle on hover & focus with zero label layout shift', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
-
-    // Wait for initial session intro to record completion in sessionStorage
-    await page.waitForFunction(
-      () => window.sessionStorage.getItem('mister-oinam:steam-intro-played') === '1',
-      undefined,
-      { timeout: 4000 }
-    );
 
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     const items = [
@@ -79,13 +72,24 @@ test.describe('Mister Oinam — Terminal Editorial & Quiet Intelligence E2E Suit
       { kind: 'x', locator: nav.getByRole('button', { name: /^x /i }) },
     ] as const;
 
+    // In default idle state, all 4 icons are mounted in continuous ambient loop mode
+    for (const item of items) {
+      await expect(page.getByTestId(`steam-icon-${item.kind}`)).toHaveAttribute(
+        'data-steam-mode',
+        'loop'
+      );
+    }
+
     // Record idle bounding boxes of all four nav labels
     const idleBoxes = await Promise.all(items.map((item) => item.locator.boundingBox()));
 
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i];
       await item.locator.hover();
-      await expect(page.getByTestId(`steam-icon-${item.kind}`)).toBeVisible();
+      await expect(page.getByTestId(`steam-icon-${item.kind}`)).toHaveAttribute(
+        'data-steam-mode',
+        'active'
+      );
 
       // Verify zero layout shift on any nav button during hover
       const activeBox = await item.locator.boundingBox();
@@ -93,20 +97,24 @@ test.describe('Mister Oinam — Terminal Editorial & Quiet Intelligence E2E Suit
       expect(activeBox?.y).toBeCloseTo(idleBoxes[i]!.y, 0);
     }
 
-    // Move pointer away and verify icons dissolve back to quiet idle
+    // Move pointer away and verify icons return to ambient loop mode
     await page.mouse.move(10, 10);
-    await expect(page.getByTestId('steam-icon-x')).toHaveCount(0);
+    await expect(page.getByTestId('steam-icon-x')).toHaveAttribute(
+      'data-steam-mode',
+      'loop'
+    );
 
-    // Keyboard focus reveals matching icon cleanly
+    // Keyboard focus settles matching icon cleanly, then resumes loop on blur
     await items[1].locator.focus();
-    await expect(page.getByTestId('steam-icon-email')).toBeVisible();
+    await expect(page.getByTestId('steam-icon-email')).toHaveAttribute(
+      'data-steam-mode',
+      'active'
+    );
     await items[1].locator.blur();
-    await expect(page.getByTestId('steam-icon-email')).toHaveCount(0);
-
-    // Reload within same session: sessionStorage flag prevents replaying initial stagger
-    await page.reload();
-    await page.waitForTimeout(450);
-    await expect(page.getByTestId('steam-icon-index')).toHaveCount(0);
+    await expect(page.getByTestId('steam-icon-email')).toHaveAttribute(
+      'data-steam-mode',
+      'loop'
+    );
   });
 
   test('reactive workspace reveals contextual SVG previews and switches source-code backdrop on hover & focus', async ({
@@ -316,9 +324,11 @@ test.describe('Mister Oinam — Terminal Editorial & Quiet Intelligence E2E Suit
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
-    // Under reduced motion, initial Steam Reveal stagger is skipped
-    await page.waitForTimeout(450);
-    await expect(page.getByTestId('steam-icon-index')).toHaveCount(0);
+    // Under reduced motion, ambient loop disables into static reduced mode
+    await expect(page.getByTestId('steam-icon-index')).toHaveAttribute(
+      'data-steam-mode',
+      'reduced'
+    );
 
     // First tap on Telegram opens placeholder immediately (never gated behind hover reveal)
     await page.getByRole('button', { name: /telegram/i }).click();
