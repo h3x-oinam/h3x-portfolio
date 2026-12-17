@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant ultrawide (@media (min-width: 1536px) and (min-height: 820px));
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -9,12 +6,16 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-canvas: #09090B;
-  --color-elevated: #121215;
-  --color-border-hairline: rgba(255, 255, 255, 0.08);
-  --color-text-primary: #F4F4F5;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #71717A;
-  --color-accent-underline: rgba(244, 244, 245, 0.35);
+  --color-surface: #111113;
+  --color-fg-primary: #F4F4F5;
+  --color-fg-secondary: #D4D4D8;
+  --color-fg-muted: #A1A1AA;
+  --color-accent-syntax: #A6B8A0;
+  --color-border-structural: #27272A;
+}
+
+:root {
+  --text-identity: clamp(1.625rem, 1.55rem + 0.52vw, 2.5rem);
 }
 
 @layer base {
@@ -31,27 +32,43 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(244, 244, 245, 0.16);
-    color: #FFFFFF;
+    background-color: rgba(166, 184, 160, 0.24);
+    color: #F4F4F5;
   }
 
   :focus-visible {
-    outline: 1px solid rgba(244, 244, 245, 0.55);
-    outline-offset: 2px;
+    outline: 2px solid #A6B8A0;
+    outline-offset: 3px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+/* Native <dialog> modal scroll containment and restrained entry reveal */
+dialog.terminal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.terminal-dialog::backdrop {
+  background-color: rgba(9, 9, 11, 0.8);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.terminal-dialog[open] {
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    dialog.terminal-dialog[open] {
+      opacity: 0;
+      transform: translateY(6px);
+    }
   }
 }

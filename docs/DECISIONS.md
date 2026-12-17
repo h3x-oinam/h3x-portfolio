@@ -1,0 +1,36 @@
+# Architectural & Creative Decisions (ADR Log)
+
+## ADR-001: Standardize on Next.js 16, React 19, and Bun
+- **Context:** The inherited prototype ran Next.js 15.4.9 with a mismatched `eslint-config-next` 16.0.8, a `lockfileVersion: 2` `bun.lock` incompatible with local Bun 1.3.14, 11 unused template dependencies, and `eslint.ignoreDuringBuilds: true`.
+- **Decision:** Upgrade to patched stable Next.js 16.x (`16.5.3`) with matching `eslint-config-next` (`16.5.3`), standardize on Bun for install/scripts/unit tests, remove all verified unused dependencies, delete legacy `.eslintrc.json`, and enforce lint and TypeScript checks cleanly.
+- **Trade-off:** Requires removing the legacy Next 15 `eslint` key and `webpack` override from `next.config.ts` to embrace Next 16 Turbopack cleanly.
+
+## ADR-002: Remove AMA Submission Form Instead of Building a Backend
+- **Context:** Audit Finding 01 identified that the inherited AMA modal stored submissions in local React state while telling users their questions were "queued".
+- **Decision:** Remove AMA completely per the Master Directive (Sections 07 and 16). Maintain a static-first architecture with zero unnecessary backend or database dependencies.
+- **Trade-off:** Visitors contact Mister Oinam via the verified Email action (and Telegram/X once configured) rather than an in-page form.
+
+## ADR-003: Native `<dialog>` + Single Discriminated Modal State
+- **Context:** Audit Finding 06 showed three independent boolean modal states could overlap at `z-50`, lacked focus traps, and leaked stale search state.
+- **Decision:** Consolidate all modals into a single `ActiveDialog` union state rendered inside a shared native `<dialog>` component using `showModal()`, paired with CSS `overscroll-behavior: contain` scroll containment and a lightweight `closedBy` click-outside fallback.
+- **Trade-off:** Native `<dialog>` top-layer animation uses CSS transitions rather than Framer Motion `AnimatePresence` exit unmount wrappers, trading flashy bounce exits for rock-solid browser accessibility, focus containment, and focus return.
+
+## ADR-004: Remove Third-Party Reference Motifs & Clouded Leopard Mascot
+- **Context:** Section 12 directs removing the handwritten signature, rotating diamond, decorative underlines, floating bird icon, and third-party-inspired telemetry footer, and reviewing the clouded leopard sticker.
+- **Decision:** Remove all third-party-inspired elements, including the clouded leopard sticker from the main composition, because the cartoon laptop-cat sticker conflicts with the calm Terminal Editorial aesthetic and original geometric AI symbol.
+- **Trade-off:** Main page becomes more restrained and cohesive; any future mascot experiment can live inside `experiments/` if desired later.
+
+## ADR-005: Preserve All 5 Working Experiments + Honest Placeholders for 3 Pending Ones
+- **Context:** Audit Findings 02 and 05 found placeholder `https://vercel.com` URLs on all 8 projects and a stub intensity slider shared by `Magnetic Dock`, `Sonic Scrubber`, and `Dial-a-Shader`.
+- **Decision:** Extract each working experiment (`Construct`, `Flip Tip`, `Hot Slice`, `Impossible Toggle`, `Make It Pop`) into an isolated component with cleanup and keyboard support (fixing Hot Slice keyboard accessibility and timer leaks), and replace the 3 unfinished stubs with the shared `// INITIALIZATION PENDING` placeholder state. Keep `selected-work/` and `field-notes/` in `$ ls ./workspace` as honest coming-soon directories while surfacing direct one-click access to all 5 working experiments.
+- **Trade-off:** Clicking `Magnetic Dock`, `Sonic Scrubber`, or `Dial-a-Shader` shows an honest status screen instead of a non-functional slider.
+
+## ADR-006: Replace Telemetry Footer with Personal Manifest
+- **Context:** Audit Finding 11 and Section 20 identified hardcoded fake weather (`24.2°C`), fake gaming status, and hardcoded git hash (`REV 8C5B83A`) copied from a third-party reference.
+- **Decision:** Replace the telemetry footer with the `// PERSONAL MANIFEST` footer (`Human by nature. Curious by default. Building with AI.`), an actual build-time date, Changelog modal trigger, optional sound toggle, `⌘K` index trigger, and `EOF_` marker.
+- **Trade-off:** Drops the IST clock and viewport readout in favor of an original, non-derivative identity footer with zero fake data.
+
+## ADR-007: Owner-Unverified External Profiles Stay Intentionally Pending
+- **Context:** No verified personal email, Telegram URL, X profile URL, production domain, or external project demo URLs have been confirmed by the owner beyond placeholder values in the starter repo (`hello@misteroinam.dev`, `https://x.com/misteroinam`).
+- **Decision:** Mark Telegram and X as `coming-soon` in `lib/site-config.ts` until verified URLs are provided, and clearly mark the contact email in `lib/site-config.ts` as pending owner verification while keeping the truthful copy-to-clipboard behavior fully functional (with honest fallback error messaging if clipboard access fails). Document every pending owner input in `docs/IMPLEMENTATION_STATUS.md`.
+- **Trade-off:** External profile clicks open the shared `// INITIALIZATION PENDING` dialog instead of risking broken 404s or unverified third-party handles.

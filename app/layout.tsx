@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { SITE_CONFIG } from '@/lib/site-config';
 import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-inter',
   display: 'swap',
 });
@@ -12,7 +13,7 @@ const inter = Inter({
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
   weight: ['400'],
-  style: ['normal', 'italic'],
+  style: ['normal'],
   variable: '--font-instrument-serif',
   display: 'swap',
 });
@@ -24,21 +25,25 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const metadataBase = SITE_CONFIG.metadata.siteUrl
+  ? new URL(SITE_CONFIG.metadata.siteUrl)
+  : undefined;
+
 export const metadata: Metadata = {
-  title: 'Mister Oinam — Developer, Builder & Maker',
-  description:
-    'Minimalist editorial developer portfolio for Mister Oinam — crafting AI web & mobile apps, interactive prototypes, and kinetic experiments from Manipur, India.',
+  ...(metadataBase ? { metadataBase } : {}),
+  title: SITE_CONFIG.metadata.title,
+  description: SITE_CONFIG.metadata.description,
+  ...(metadataBase ? { alternates: { canonical: '/' } } : {}),
   openGraph: {
-    title: 'Mister Oinam — Developer, Builder & Maker',
-    description:
-      'Crafting web & mobile interfaces, prototypes, and playful experiments with AI tools. Hosted on Vercel.',
+    title: SITE_CONFIG.metadata.title,
+    description: SITE_CONFIG.metadata.description,
     type: 'website',
+    siteName: SITE_CONFIG.name,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mister Oinam — Developer, Builder & Maker',
-    description:
-      'Crafting web & mobile interfaces, prototypes, and playful experiments with AI tools. Hosted on Vercel.',
+    title: SITE_CONFIG.metadata.title,
+    description: SITE_CONFIG.metadata.description,
   },
 };
 
@@ -57,10 +62,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body
-        suppressHydrationWarning
-        className="min-h-dvh bg-[#09090B] font-sans text-[#F4F4F5] antialiased"
-      >
+      <body className="min-h-dvh bg-[#09090B] font-sans text-[#F4F4F5] antialiased">
         {children}
       </body>
     </html>

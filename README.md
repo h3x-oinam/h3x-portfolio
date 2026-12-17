@@ -1,20 +1,45 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Mister Oinam
 
-# Run and deploy your AI Studio app
+Personal digital workspace for Mister Oinam, designed with the **Terminal Editorial** system on a static-first Next.js 16 + React 19 + Tailwind CSS v4 + Bun stack.
 
-This contains everything you need to run your app locally.
+> Human by nature. Curious by default. Building with AI.
 
-View your app in AI Studio: https://ai.studio/apps/9ec78739-879d-4a28-92ff-e8ea037733f9
+## Prerequisites
 
-## Run Locally
+- [Bun](https://bun.sh/) (`>= 1.3`)
 
-**Prerequisites:**  Node.js
+## Setup & Commands
 
+```sh
+# Install dependencies
+bun install
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+# Start development server
+bun run dev
+
+# Run checks individually
+bun run typecheck
+bun run lint
+bun run test
+bun run build
+
+# Run Playwright browser regression tests
+bun run test:e2e
+```
+
+## Documentation
+
+Before making changes, review the architecture and design specifications in order:
+
+1. [AGENTS.md](./AGENTS.md)
+2. [docs/DESIGN_DIRECTIVE.md](./docs/DESIGN_DIRECTIVE.md)
+3. [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
+4. [docs/DECISIONS.md](./docs/DECISIONS.md)
+5. [docs/IMPLEMENTATION_STATUS.md](./docs/IMPLEMENTATION_STATUS.md)
+
+## Configuration
+
+All profile details, navigation availability (`available` / `coming-soon` / `hidden`), manifesto copy, and workspace items are centralized in:
+
+- `lib/site-config.ts`
+- `lib/portfolio-data.ts`
