@@ -19,8 +19,14 @@ export function HeroEntrance() {
       <div className="flex items-center gap-3">
         <AiBrandSymbol className="h-7 w-7 shrink-0 text-[#A6B8A0]" />
         <p className="font-mono text-[12px] tracking-[0.06em] text-[#A1A1AA] sm:text-[13px]">
-          <span className="text-[#A6B8A0]">~/</span>
-          {SITE_CONFIG.workspacePath.replace(/^~\//, '')}
+          {SITE_CONFIG.workspacePath.startsWith('~/') ? (
+            <>
+              <span className="text-[#A6B8A0]">~/</span>
+              {SITE_CONFIG.workspacePath.slice(2)}
+            </>
+          ) : (
+            SITE_CONFIG.workspacePath
+          )}
         </p>
       </div>
 

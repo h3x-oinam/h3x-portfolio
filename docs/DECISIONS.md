@@ -49,3 +49,8 @@
 - **Context:** After live preview review at `http://localhost:3005`, the owner explicitly directed that the four Steam Reveal navigation icons (`INDEX`, `EMAIL`, `TELEGRAM`, `X`) should steam upward automatically in a loop by default in the idle state rather than waiting for pointer hover.
 - **Decision:** Run a restrained, staggered `3.4s` ambient loop (`0.75s` phase offset per icon, GPU-composited `transform`/`opacity` only) across all four navigation icons by default. Hover or keyboard focus settles the active item crisply at full opacity, `visibilitychange` pauses hidden tabs, and `prefers-reduced-motion: reduce` disables looping in favor of static icons.
 - **Trade-off:** Intentionally overrides the earlier "no idle decorative loop" rule for the signature navigation motif alone while keeping all other page surfaces calm and static.
+
+## ADR-011: Brand Rename to Core Oinam & Ambient Looping Neural Symbol
+- **Context:** The owner updated the personal display identity from "Mister Oinam" (`~/misteroinam`) to **Core Oinam** (`coreoinam`) and directed the 8-node AI lattice logo to animate continuously in a calm loop.
+- **Decision:** Updated centralized identity/metadata strings in `lib/site-config.ts`, updated `HeroEntrance` to render `coreoinam` cleanly, and updated `AiBrandSymbol` with a restrained `3.6s` sequential node-and-lattice pulse loop that pauses in hidden tabs (`visibilitychange`) and renders statically under `prefers-reduced-motion: reduce`.
+- **Trade-off:** Kept `hello@misteroinam.dev` unchanged until the owner confirms a new email domain rather than inventing an unverified address.

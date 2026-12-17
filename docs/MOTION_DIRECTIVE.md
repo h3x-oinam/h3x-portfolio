@@ -78,7 +78,7 @@ Four visually cohesive geometric SVG icons (`24×24` viewBox, `15px` display siz
 
 ## 5. Additional Choreographed Surfaces
 
-1. **AI Brand Symbol — Neural Initialization (`450ms`):** Center core node activates first, lattice paths propagate outward, peripheral nodes resolve sequentially, then settle permanently static. Favicon remains static.
+1. **AI Brand Symbol — Ambient Neural Pulse Loop (`3.6s`, Owner Override ADR-011):** Core node, internal pathways, outer hexagonal lattice, and 6 peripheral constellation nodes pulse gently in a continuous staggered wave (`3.6s` cycle). Pauses automatically when `document.hidden` is true, renders statically under `prefers-reduced-motion: reduce`, and keeps the favicon static.
 2. **Coordinated Non-Blocking Hero Entrance (`0–850ms`):** Server-rendered identity and biography are immediately visible (`opacity` never starts at `0` hiding critical text from SSR/LCP); subtle `4px` refinement and staged decorative cues complete within `900ms`.
 3. **Reactive Workspace Previews & Context-Aware Code Backdrop (`300–350ms`):** On viewports with ample desktop/ultrawide negative space (`lg:`+ and fine hover/keyboard focus), hovering or focusing any project row crossfades the right-side illustrative code snippet to project-specific code with 1–2 sage-highlighted lines and reveals a lightweight geometric SVG preview aligned with that experiment's real behavior (or an honest `// INITIALIZATION PENDING` wireframe for the 3 deferred experiments).
 4. **Dialogs & Command Palette (`180–240ms`):** Native `<dialog>` (`showModal()`) with restrained opacity + `6px` / `0.985 → 1` reveal, immediate keyboard focus, zero per-keystroke list re-animation, and deterministic cleanup.

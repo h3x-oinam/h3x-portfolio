@@ -18,8 +18,8 @@ export interface ChangelogEntry {
 }
 
 export const SITE_CONFIG = {
-  workspacePath: '~/misteroinam',
-  name: 'Mister Oinam',
+  workspacePath: 'coreoinam',
+  name: 'Core Oinam',
   descriptor: 'BUILDER / AI-NATIVE / EXPLORER',
   bio: 'Building at the intersection of artificial intelligence, technology, design and human curiosity.',
   email: {
@@ -53,13 +53,13 @@ export const SITE_CONFIG = {
       'Building with AI.',
     ] as const,
   },
-  copyright: '© 2026 Mister Oinam',
+  copyright: '© 2026 Core Oinam',
   eofMarker: 'EOF_',
   buildDate: process.env.NEXT_PUBLIC_BUILD_DATE || null,
   metadata: {
-    title: 'Mister Oinam | Builder, AI-Native, Explorer',
+    title: 'Core Oinam | Builder, AI-Native, Explorer',
     description:
-      'Personal digital workspace of Mister Oinam: building at the intersection of artificial intelligence, technology, design, and human curiosity.',
+      'Personal digital workspace of Core Oinam: building at the intersection of artificial intelligence, technology, design, and human curiosity.',
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   },
   changelog: [

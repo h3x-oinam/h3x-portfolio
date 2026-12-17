@@ -14,7 +14,7 @@ const TARGET_VIEWPORTS = [
   { name: 'ultrawide-3440x1440', width: 3440, height: 1440, minH1: 36, maxH1: 41 },
 ] as const;
 
-test.describe('Mister Oinam — Terminal Editorial & Quiet Intelligence E2E Suite', () => {
+test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite', () => {
   test('renders Terminal Editorial identity, exact 4-item navigation, and Personal Manifest footer without legacy relics', async ({
     page,
   }) => {
@@ -25,9 +25,9 @@ test.describe('Mister Oinam — Terminal Editorial & Quiet Intelligence E2E Suit
 
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Mister Oinam' })).toBeVisible();
-    await expect(page.getByTestId('ai-brand-symbol')).toBeVisible();
-    await expect(page.getByText('~/misteroinam')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Core Oinam' })).toBeVisible();
+    await expect(page.getByTestId('ai-brand-symbol')).toHaveAttribute('data-logo-mode', 'loop');
+    await expect(page.getByText('coreoinam', { exact: true })).toBeVisible();
     await expect(page.getByText('BUILDER / AI-NATIVE / EXPLORER')).toBeVisible();
     await expect(
       page.getByText('Building at the intersection of artificial intelligence, technology, design and human curiosity.')
@@ -324,9 +324,13 @@ test.describe('Mister Oinam — Terminal Editorial & Quiet Intelligence E2E Suit
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
-    // Under reduced motion, ambient loop disables into static reduced mode
+    // Under reduced motion, ambient loops disable into static reduced mode
     await expect(page.getByTestId('steam-icon-index')).toHaveAttribute(
       'data-steam-mode',
+      'reduced'
+    );
+    await expect(page.getByTestId('ai-brand-symbol')).toHaveAttribute(
+      'data-logo-mode',
       'reduced'
     );
 
