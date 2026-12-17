@@ -16,46 +16,44 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       open={Boolean(project)}
       onClose={onClose}
       ariaLabelledBy={project ? `project-title-${project.id}` : undefined}
-      className="max-w-[54ch]"
+      className="max-w-[60ch]"
     >
       {project ? (
-        <div className="flex max-h-[86dvh] flex-col overflow-y-auto p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-4">
+        <div className="flex max-h-[86dvh] flex-col overflow-hidden">
+          {/* Header — quiet, airy, zero box clutter */}
+          <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
             <div className="min-w-0">
-              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
-                {project.category} · {project.year}
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#A6B8A0]">
+                ./experiments/{project.slug} · {project.year}
               </p>
               <h1
                 id={`project-title-${project.id}`}
-                className="mt-1.5 font-mono text-[15px] font-medium uppercase tracking-[0.06em] text-[#F4F4F5]"
+                className="mt-1 font-serif text-[23px] font-normal leading-tight text-[#F4F4F5] sm:text-[25px]"
               >
                 {project.title}
               </h1>
+              <p className="mt-1.5 max-w-[52ch] font-sans text-[13.5px] leading-[1.6] text-[#A1A1AA]">
+                {project.description}
+              </p>
             </div>
 
             <button
               type="button"
               onClick={onClose}
               aria-label={`Close ${project.title} preview`}
-              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-[#27272A] text-[#A1A1AA] transition-colors hover:border-[#A6B8A0] hover:text-[#F4F4F5]"
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[#27272A] text-[#A1A1AA] transition-colors duration-150 hover:border-[#A6B8A0] hover:text-[#F4F4F5]"
             >
-              <X size={15} weight="light" aria-hidden="true" />
+              <X size={14} weight="light" aria-hidden="true" />
             </button>
           </div>
 
-          <p className="mt-3 font-sans text-[14.5px] leading-[1.65] text-[#D4D4D8]">
-            {project.description}
-          </p>
-
-          <p className="mt-2 font-mono text-[11.5px] leading-[1.6] text-[#A1A1AA]">
-            {project.technicalNote}
-          </p>
-
-          <div className="mt-5 border border-[#27272A] bg-[#09090B] px-3">
+          {/* Open full-bleed stage canvas — hairline top/bottom instead of nested boxes */}
+          <div className="flex-1 overflow-y-auto border-y border-[#27272A] bg-[#09090B] px-5 py-5 sm:px-6">
             <ExperimentStage key={project.id} project={project} />
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#27272A] pt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA]">
+          {/* Compact editorial footer */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#A1A1AA] sm:px-6">
             <span>{project.stack.join(' · ')}</span>
 
             {project.liveUrlStatus === 'available' && project.liveUrl ? (
@@ -69,7 +67,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <ArrowUpRight size={13} weight="light" aria-hidden="true" />
               </a>
             ) : (
-              <span className="text-[#A1A1AA]">EXTERNAL URL: PENDING</span>
+              <span>EXTERNAL URL: PENDING</span>
             )}
           </div>
         </div>

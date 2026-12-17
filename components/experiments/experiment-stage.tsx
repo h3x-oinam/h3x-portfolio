@@ -4,9 +4,9 @@ import { lazy, Suspense, type ComponentType } from 'react';
 import type { ExperimentId, PortfolioProject } from '@/lib/portfolio-data';
 
 const EXPERIMENT_LOADERS: Partial<Record<ExperimentId, ComponentType>> = {
-  'agent-workflow': lazy(() => import('./demos/agent-workflow-sim')),
-  'prompt-svg': lazy(() => import('./demos/prompt-svg-studio')),
-  'refactor-lab': lazy(() => import('./demos/code-refactor-lab')),
+  'swarm-orchestrator': lazy(() => import('./demos/swarm-orchestrator')),
+  'mcp-skill-runtime': lazy(() => import('./demos/mcp-skill-runtime')),
+  'md-directive-engine': lazy(() => import('./demos/md-directive-engine')),
 };
 
 interface ExperimentStageProps {
@@ -23,7 +23,7 @@ export function ExperimentStage({ project }: ExperimentStageProps) {
     return (
       <div
         data-testid="experiment-placeholder"
-        className="flex flex-col items-start gap-2 px-4 py-6 font-mono"
+        className="flex flex-col items-start gap-2 py-4 font-mono"
       >
         <p className="text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
           {'// INITIALIZATION PENDING'}
@@ -45,7 +45,7 @@ export function ExperimentStage({ project }: ExperimentStageProps) {
           role="status"
           className="flex items-center justify-center py-8 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA]"
         >
-          Loading interactive experiment...
+          Initializing interactive stage...
         </div>
       }
     >

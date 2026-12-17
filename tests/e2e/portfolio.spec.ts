@@ -128,22 +128,22 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await expect(backdrop).toHaveAttribute('data-code-context', 'idle');
     await expect(preview).toHaveAttribute('data-preview-project', 'idle');
 
-    // Hover Agent Workflow Visualizer -> updates both contextual preview and source-code backdrop
-    const agentRow = page.getByTestId('experiment-row-agent-workflow-visualizer');
-    await agentRow.hover();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'agent-workflow-visualizer');
-    await expect(preview).toHaveAttribute('data-preview-project', 'agent-workflow-visualizer');
+    // Hover Swarm Orchestrator -> updates both contextual preview and source-code backdrop
+    const swarmRow = page.getByTestId('experiment-row-swarm-orchestrator');
+    await swarmRow.hover();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'swarm-orchestrator');
+    await expect(preview).toHaveAttribute('data-preview-project', 'swarm-orchestrator');
 
-    // Focus Prompt-to-SVG Studio -> switches cleanly via keyboard
-    const svgRow = page.getByTestId('experiment-row-prompt-to-svg-studio');
-    await svgRow.focus();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'prompt-to-svg-studio');
-    await expect(preview).toHaveAttribute('data-preview-project', 'prompt-to-svg-studio');
+    // Focus MCP × Skill Runtime -> switches cleanly via keyboard
+    const mcpRow = page.getByTestId('experiment-row-mcp-skill-runtime');
+    await mcpRow.focus();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'mcp-skill-runtime');
+    await expect(preview).toHaveAttribute('data-preview-project', 'mcp-skill-runtime');
 
-    // Hover Contextual Refactor Lab -> switches cleanly
-    await page.getByTestId('experiment-row-contextual-refactor-lab').hover();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'contextual-refactor-lab');
-    await expect(preview).toHaveAttribute('data-preview-project', 'contextual-refactor-lab');
+    // Hover MD Directive Engine -> switches cleanly
+    await page.getByTestId('experiment-row-md-directive-engine').hover();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'md-directive-engine');
+    await expect(preview).toHaveAttribute('data-preview-project', 'md-directive-engine');
   });
 
   test('opens coming-soon placeholder for Telegram, X, selected-work/, and field-notes/', async ({
@@ -235,40 +235,55 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   });
 
-  test('all 3 original Core Oinam AI-native tools function end-to-end inside native dialogs', async ({
+  test('all 3 modern Core Oinam agentic stages function end-to-end inside minimalist native dialogs', async ({
     page,
   }) => {
+    fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+    await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
-    // 1. Agent Workflow Visualizer — run pipeline with retry edge case
-    await page.getByTestId('experiment-row-agent-workflow-visualizer').click();
+    // 1. Swarm Orchestrator — select stall recovery topology and dispatch
+    await page.getByTestId('experiment-row-swarm-orchestrator').click();
     let dialog = page.locator('dialog[open]');
     await expect(dialog.getByText('EXTERNAL URL: PENDING')).toBeVisible();
-    await dialog.getByRole('button', { name: /retry edge case: off/i }).click();
-    await dialog.getByRole('button', { name: /run pipeline/i }).click();
-    await expect(dialog.getByTestId('agent-workflow-trace')).toContainText(
-      'All checks passed after 1 autonomous retry.',
+    await dialog.getByRole('button', { name: 'STALL RECOVERY' }).click();
+    await dialog.getByRole('button', { name: /dispatch swarm/i }).click();
+    await expect(dialog.getByTestId('swarm-board-trace')).toContainText(
+      'recovered after 1 monitor nudge',
       { timeout: 5000 }
     );
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, 'modal-swarm-orchestrator-1366x768.png'),
+      fullPage: false,
+    });
     await page.keyboard.press('Escape');
 
-    // 2. Prompt-to-SVG Studio — switch prompt seed and verify live vector synthesis
-    await page.getByTestId('experiment-row-prompt-to-svg-studio').click();
+    // 2. MCP × Skill Runtime — switch runtime intent and expand JSON-RPC payload
+    await page.getByTestId('experiment-row-mcp-skill-runtime').click();
     dialog = page.locator('dialog[open]');
-    await dialog.getByRole('button', { name: 'orbital signal rings' }).click();
-    await expect(
-      dialog.getByRole('img', { name: /generated orbit svg mark/i })
-    ).toBeVisible();
-    await page.keyboard.press('Escape');
-
-    // 3. Contextual Refactor Lab — switch refactor case and After view mode
-    await page.getByTestId('experiment-row-contextual-refactor-lab').click();
-    dialog = page.locator('dialog[open]');
-    await dialog.getByRole('button', { name: /array index/i }).click();
-    await dialog.getByRole('button', { name: 'after', exact: true }).click();
-    await expect(dialog.getByTestId('refactor-code-output')).toContainText(
-      'getProjectById'
+    await dialog.getByRole('button', { name: 'db.audit' }).click();
+    await expect(dialog.getByTestId('mcp-runtime-readout')).toContainText(
+      'supabase-postgres-best-practices/SKILL.md',
+      { timeout: 4000 }
     );
+    await dialog.getByRole('button', { name: /json-rpc/i }).click();
+    await expect(dialog.locator('pre')).toContainText('"name":"get_advisors"');
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, 'modal-mcp-skill-runtime-1366x768.png'),
+      fullPage: false,
+    });
+    await page.keyboard.press('Escape');
+
+    // 3. MD Directive Engine — toggle a layer off and verify compiled count updates
+    await page.getByTestId('experiment-row-md-directive-engine').click();
+    dialog = page.locator('dialog[open]');
+    await expect(dialog.getByTestId('directive-layer-count')).toContainText('5/5 LAYERS ACTIVE');
+    await dialog.getByRole('switch', { name: /toggle hooks/i }).click();
+    await expect(dialog.getByTestId('directive-layer-count')).toContainText('4/5 LAYERS ACTIVE');
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, 'modal-md-directive-engine-1366x768.png'),
+      fullPage: false,
+    });
     await page.keyboard.press('Escape');
   });
 
@@ -386,7 +401,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(950);
-    await page.getByTestId('experiment-row-agent-workflow-visualizer').focus();
+    await page.getByTestId('experiment-row-swarm-orchestrator').focus();
     await page.getByRole('button', { name: /telegram/i }).hover();
     await page.waitForTimeout(420);
     await page.screenshot({
@@ -425,11 +440,11 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.waitForTimeout(450);
 
     // 4 & 5: Contextual project previews + code backdrop transitions
-    await page.getByTestId('experiment-row-agent-workflow-visualizer').hover();
+    await page.getByTestId('experiment-row-swarm-orchestrator').hover();
     await page.waitForTimeout(500);
-    await page.getByTestId('experiment-row-prompt-to-svg-studio').hover();
+    await page.getByTestId('experiment-row-mcp-skill-runtime').hover();
     await page.waitForTimeout(500);
-    await page.getByTestId('experiment-row-contextual-refactor-lab').hover();
+    await page.getByTestId('experiment-row-md-directive-engine').hover();
     await page.waitForTimeout(500);
 
     // 6: Command palette open & close
@@ -438,11 +453,11 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
 
-    // 7: Project dialog interaction (Agent Workflow Visualizer)
-    await page.getByTestId('experiment-row-agent-workflow-visualizer').click();
+    // 7: Project dialog interaction (Swarm Orchestrator)
+    await page.getByTestId('experiment-row-swarm-orchestrator').click();
     await page.waitForTimeout(350);
-    await page.locator('dialog[open]').getByRole('button', { name: /run pipeline/i }).click();
-    await page.waitForTimeout(1200);
+    await page.locator('dialog[open]').getByRole('button', { name: /dispatch swarm/i }).click();
+    await page.waitForTimeout(1300);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
 

@@ -6,9 +6,9 @@ export type WorkspaceDirectoryId =
   | 'field-notes';
 
 export type ExperimentId =
-  | 'agent-workflow'
-  | 'prompt-svg'
-  | 'refactor-lab';
+  | 'swarm-orchestrator'
+  | 'mcp-skill-runtime'
+  | 'md-directive-engine';
 
 export interface WorkspaceDirectory {
   id: WorkspaceDirectoryId;
@@ -43,48 +43,43 @@ export interface ProjectCodeSnippet {
 }
 
 export const PROJECT_CODE_SNIPPETS: Record<ExperimentId, ProjectCodeSnippet> = {
-  'agent-workflow': {
-    highlightLines: [4, 8],
-    lines: [
-      '// experiment: agent-workflow-visualizer',
-      '',
-      'const routeTransition = (node: NodeId, ok: boolean) => {',
-      '  if (!ok) return { next: "planner", status: "retrying" };',
-      '  const order = ["intent", "planner", "executor", "verifier"];',
-      '  return {',
-      '    next: order[order.indexOf(node) + 1] ?? "done",',
-      '    status: "passed",',
-      '  };',
-      '};',
-    ],
-  },
-  'prompt-svg': {
+  'swarm-orchestrator': {
     highlightLines: [4, 7],
     lines: [
-      '// experiment: prompt-to-svg-studio',
+      '// experiment: swarm-orchestrator',
       '',
-      'const synthesizeMark = (seed: string, nodes: number) => {',
-      '  const motif = resolveMotif(seed);',
-      '  const vertices = plotRegularLattice(nodes, hashSeed(seed));',
-      '  return {',
-      '    markup: renderVectorSvg(motif, vertices),',
-      '    deterministic: true,',
-      '  };',
-      '};',
+      'await swarm.dispatch({',
+      '  coordinator: "core-lead",',
+      '  workers: ["arch", "build", "verify"],',
+      '  workspace: "share",',
+      '  board: "@mention + monitor",',
+      '});',
     ],
   },
-  'refactor-lab': {
+  'mcp-skill-runtime': {
+    highlightLines: [4, 7],
+    lines: [
+      '// experiment: mcp-skill-runtime',
+      '',
+      'const runtime = await resolve(intent, {',
+      '  skill: "SKILL.md (lazy load)",',
+      '  plugin: "plugin://core-ui",',
+      '  mcp: { transport: "stdio" },',
+      '  call: "tools/call -> verified",',
+      '});',
+    ],
+  },
+  'md-directive-engine': {
     highlightLines: [4, 8],
     lines: [
-      '// experiment: contextual-refactor-lab',
+      '// experiment: md-directive-engine',
       '',
-      'const applyTransform = (source: RefactorCase) => ({',
-      '  removedLines: source.before.length,',
-      '  addedLines: source.after.length,',
-      '  preservesBehavior: true,',
-      '  diff: computeLineDiff(source.before, source.after),',
-      '  copyable: true,',
-      '});',
+      'const policy = compileDirectives([',
+      '  "AGENTS.md",',
+      '  "docs/DESIGN_DIRECTIVE.md",',
+      '  "docs/MOTION_DIRECTIVE.md",',
+      '  "plugins/*.json + hooks",',
+      ']);',
     ],
   },
 };
@@ -104,7 +99,7 @@ export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
     path: 'experiments/',
     label: 'Experiments',
     summary:
-      'Original AI-native engineering tools, workflow visualizers, and interactive studios.',
+      'Interactive multi-agent swarm topologies, MCP skill runtimes, and Markdown directive systems.',
     status: 'available',
     placeholderDetail:
       'Interactive experiments are available directly in the workspace.',
@@ -122,57 +117,57 @@ export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
 
 export const PROJECTS: readonly PortfolioProject[] = [
   {
-    id: 'agent-workflow-visualizer',
-    slug: 'agent-workflow-visualizer',
-    title: 'AGENT WORKFLOW VISUALIZER',
+    id: 'swarm-orchestrator',
+    slug: 'swarm-orchestrator',
+    title: 'SWARM ORCHESTRATOR',
     year: '2026',
     directory: 'experiments',
-    category: 'Agent Systems',
+    category: 'Multi-Agent Swarm',
     description:
-      'Interactive multi-stage orchestration simulator tracing an autonomous Intent, Planner, Executor, and Verifier pipeline with injectable retry recovery.',
+      'Live multi-agent topology where a coordinator dispatches parallel workers in isolated workspaces over a shared @mention message board.',
     technicalNote:
-      'Deterministic finite-state runner with tracked timer cleanup and live status trace.',
-    stack: ['Next.js 16', 'State Machine', 'TypeScript'],
+      'Interactive SVG signal routing with parallel, sharded, and stall-recovery modes.',
+    stack: ['Swarm', 'Worktrees', 'Message Board'],
     featured: true,
     publicationStatus: 'available',
     demoStatus: 'available',
-    demoType: 'agent-workflow',
+    demoType: 'swarm-orchestrator',
     liveUrlStatus: 'coming-soon',
   },
   {
-    id: 'prompt-to-svg-studio',
-    slug: 'prompt-to-svg-studio',
-    title: 'PROMPT-TO-SVG STUDIO',
+    id: 'mcp-skill-runtime',
+    slug: 'mcp-skill-runtime',
+    title: 'MCP × SKILL RUNTIME',
     year: '2026',
     directory: 'experiments',
-    category: 'Generative Vector',
+    category: 'Protocol Runtime',
     description:
-      'Deterministic parametric SVG synthesizer that converts prompt keywords, node counts, and topology density into clean geometric vector marks ready to copy.',
+      'Interactive execution rail tracing progressive SKILL.md disclosure, plugin resolution, lazy MCP tool schemas, and verified JSON-RPC calls.',
     technicalNote:
-      'Zero external API calls; seeded vector geometry updates in real time with truthful clipboard export.',
-    stack: ['SVG Geometry', 'React 19', 'TypeScript'],
+      'Zero external requests; inspect real-time token budgets and tool bindings per intent.',
+    stack: ['MCP', 'SKILL.md', 'Plugins'],
     featured: true,
     publicationStatus: 'available',
     demoStatus: 'available',
-    demoType: 'prompt-svg',
+    demoType: 'mcp-skill-runtime',
     liveUrlStatus: 'coming-soon',
   },
   {
-    id: 'contextual-refactor-lab',
-    slug: 'contextual-refactor-lab',
-    title: 'CONTEXTUAL REFACTOR LAB',
+    id: 'md-directive-engine',
+    slug: 'md-directive-engine',
+    title: 'MD DIRECTIVE ENGINE',
     year: '2026',
     directory: 'experiments',
-    category: 'Code Engineering',
+    category: 'Agent Architecture',
     description:
-      'Side-by-side refactoring playground demonstrating real frontend architecture upgrades across timer safety, stable registries, and discriminated modal state.',
+      'Layered Markdown instruction compiler combining AGENTS.md, design directives, motion specs, plugins, and hooks into deterministic agent guardrails.',
     technicalNote:
-      'Switch between Before, Diff, and After views and copy clean TypeScript implementations directly.',
-    stack: ['TypeScript', 'Diff Inspector', 'React 19'],
+      'Toggle instruction layers to trace compiled constraints and copy the active manifest.',
+    stack: ['AGENTS.md', 'Rules', 'Hooks'],
     featured: true,
     publicationStatus: 'available',
     demoStatus: 'available',
-    demoType: 'refactor-lab',
+    demoType: 'md-directive-engine',
     liveUrlStatus: 'coming-soon',
   },
 ] as const;

@@ -16,10 +16,10 @@ describe('portfolio-utils & data integrity', () => {
     const items: CommandItem[] = [
       {
         id: '1',
-        label: 'AGENT WORKFLOW VISUALIZER',
+        label: 'SWARM ORCHESTRATOR',
         group: 'EXPERIMENTS',
-        hint: 'Agent Systems · 2026',
-        keywords: ['agent', 'pipeline', 'orchestration'],
+        hint: 'Multi-Agent Swarm · 2026',
+        keywords: ['swarm', 'coordinator', 'worktrees'],
       },
       {
         id: '2',
@@ -32,7 +32,7 @@ describe('portfolio-utils & data integrity', () => {
 
     assert.equal(filterCommandItems(items, '').length, 2);
     assert.deepEqual(
-      filterCommandItems(items, 'agent').map((i) => i.id),
+      filterCommandItems(items, 'swarm').map((i) => i.id),
       ['1']
     );
     assert.deepEqual(
@@ -43,12 +43,12 @@ describe('portfolio-utils & data integrity', () => {
   });
 
   test('getProjectById resolves stable IDs without falling back to unrelated projects', () => {
-    const found = getProjectById(PROJECTS, 'agent-workflow-visualizer');
-    assert.equal(found?.title, 'AGENT WORKFLOW VISUALIZER');
+    const found = getProjectById(PROJECTS, 'swarm-orchestrator');
+    assert.equal(found?.title, 'SWARM ORCHESTRATOR');
     assert.equal(getProjectById(PROJECTS, 'does-not-exist'), undefined);
   });
 
-  test('getVisibleProjects returns the 3 original AI-native experiments', () => {
+  test('getVisibleProjects returns the 3 modern Core Oinam agentic experiments', () => {
     const featured = getVisibleProjects(PROJECTS, false);
     const all = getVisibleProjects(PROJECTS, true);
     assert.equal(featured.length, 3);

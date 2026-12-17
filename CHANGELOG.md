@@ -1,6 +1,12 @@
 # Changelog
 
-All notable changes to the **Mister Oinam** personal digital workspace are documented in this file.
+All notable changes to the **Core Oinam** personal digital workspace are documented in this file.
+
+## [0.5.0] - 2026-12-17
+
+### Changed
+- Overhauled `./workspace/experiments/` around Core Oinam's modern AI-native engineering stack: **Swarm Orchestrator** (multi-agent topology, isolated `share` worktrees, `@mention` board, stall recovery), **MCP × Skill Runtime** (progressive `SKILL.md` disclosure, plugin bundles, lazy MCP tool schemas, JSON-RPC inspector), and **MD Directive Engine** (`AGENTS.md`, design/motion directives, plugins, hooks compiler).
+- Stripped nested-box clutter from `ProjectModal` in favor of an airy hairline-framed Terminal Editorial layout (`Instrument Serif` title, `./experiments/<slug>` eyebrow, full-bleed stage canvas) with Framer Motion `layoutId` gliding indicators, kinetic SVG signal beams, and SSR-safe `useReducedMotionSafe` support.
 
 ## [0.4.0] - 2026-12-17
 
