@@ -109,22 +109,176 @@ dialog.terminal-dialog::backdrop {
   }
 }
 
-/* Lab timeline scrubber precision square thumb */
-.lab-scrubber::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 10px;
-  height: 14px;
-  background-color: #A6B8A0;
-  border: 1px solid #F4F4F5;
-  cursor: pointer;
+/* Inline Macroscope-inspired SVG micro-animations for ./workspace/experiments/ */
+@keyframes exp-swarm-orbit-cw {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
-.lab-scrubber::-moz-range-thumb {
-  width: 10px;
-  height: 14px;
-  border-radius: 0;
-  background-color: #A6B8A0;
-  border: 1px solid #F4F4F5;
-  cursor: pointer;
+@keyframes exp-swarm-orbit-ccw {
+  to {
+    transform: rotate(-1turn);
+  }
+}
+
+@keyframes exp-swarm-pulse {
+  0%, 100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes exp-radar-sweep {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes exp-radar-blip {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  1.2% {
+    opacity: 1;
+    transform: scale(1.42);
+  }
+  6% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  48% {
+    opacity: 0.42;
+    transform: scale(0.95);
+  }
+  88% {
+    opacity: 0.14;
+    transform: scale(0.88);
+  }
+  98%, 100% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+}
+
+@keyframes exp-emitter-turn {
+  0%, 2% {
+    transform: rotate(0deg);
+    opacity: 0.78;
+  }
+  8%, 25% {
+    transform: rotate(90deg);
+    opacity: 1;
+  }
+  33%, 50% {
+    transform: rotate(180deg);
+    opacity: 0.84;
+  }
+  58%, 75% {
+    transform: rotate(270deg);
+    opacity: 1;
+  }
+  83%, 100% {
+    transform: rotate(1turn);
+    opacity: 0.78;
+  }
+}
+
+@keyframes exp-ripple-push {
+  0% {
+    transform: scale(0.44);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.88;
+  }
+  42% {
+    transform: scale(1);
+    opacity: 0.62;
+  }
+  78%, 100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.exp-origin-center {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.exp-self-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.exp-swarm-ring-outer {
+  animation: exp-swarm-orbit-cw 18s linear infinite;
+}
+
+.exp-swarm-ring-inner {
+  animation: exp-swarm-orbit-ccw 24s linear infinite;
+}
+
+.exp-swarm-dot {
+  animation: exp-swarm-pulse 4.8s ease-in-out infinite;
+}
+
+.exp-radar-arm {
+  animation: exp-radar-sweep 6s linear infinite;
+}
+
+.exp-radar-blip {
+  opacity: 0;
+  animation: exp-radar-blip 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.exp-emitter-core {
+  animation: exp-emitter-turn 9.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.exp-ripple-ring {
+  opacity: 0;
+  animation: exp-ripple-push 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+[data-anim-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-swarm-ring-outer,
+  .exp-swarm-ring-inner,
+  .exp-swarm-dot,
+  .exp-radar-arm,
+  .exp-radar-blip,
+  .exp-emitter-core,
+  .exp-ripple-ring {
+    animation: none !important;
+  }
+
+  .exp-radar-arm {
+    transform: rotate(42deg);
+  }
+
+  .exp-radar-blip {
+    opacity: 0;
+  }
+
+  .exp-radar-blip-primary {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+
+  .exp-ripple-primary {
+    opacity: 0.56;
+    transform: scale(1);
+  }
+
+  .exp-ripple-secondary {
+    opacity: 0;
+  }
 }

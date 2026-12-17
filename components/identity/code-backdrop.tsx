@@ -7,7 +7,6 @@ import {
   type PortfolioProject,
 } from '@/lib/portfolio-data';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
-import { ContextualPreview } from '@/components/workspace/contextual-preview';
 
 interface CodeBackdropProps {
   activeProject: PortfolioProject | null;
@@ -30,12 +29,8 @@ export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
       aria-hidden="true"
       data-testid="code-backdrop"
       data-code-context={contextKey}
-      className="pointer-events-none absolute inset-y-0 right-6 z-0 hidden select-none flex-col items-end justify-start gap-8 pt-20 lg:flex xl:right-12 xl:pt-24 2xl:right-16"
+      className="pointer-events-none absolute inset-y-0 right-6 z-0 hidden select-none flex-col items-end justify-start pt-24 lg:flex xl:right-12 xl:pt-28 2xl:right-16"
     >
-      <div className="min-h-[176px]">
-        <ContextualPreview project={activeProject} />
-      </div>
-
       <div
         className="w-[300px] overflow-hidden pr-3 font-mono text-[11.5px] leading-[1.85] xl:w-[340px] xl:text-[12.5px]"
         style={{

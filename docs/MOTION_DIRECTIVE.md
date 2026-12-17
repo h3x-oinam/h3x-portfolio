@@ -153,19 +153,13 @@ Matrix rain, full-screen loaders, scroll hijacking, custom cursors, constant log
 
 ---
 
-## 11. Terminal Intelligence Lab V5.0 (Experiment Environment)
+## 11. Minimalistic Inline Experiment Micro-Animations
 
-Complementing homepage **Terminal Editorial** stillness, opened experiment dialogs transition into the **Terminal Intelligence Lab** environment (`#0D0E10` stage, `#111113` inspector, `JetBrains Mono` throughout):
+Inside `$ ls ./workspace -> experiments/`, each concept renders inline directly within the `58ch` column (no oversized experiment modals), pairing a concise 1–2 line summary with a `70×56px`–`76×60px` pure SVG + CSS `@keyframes` graphic (`components/workspace/experiment-graphic.tsx`, inspired by Macroscope's calm looping motifs):
 
-- **Library Ownership Boundary:** Framer Motion handles modal entrances and crisp `layoutId` tab indicators. **GSAP 3.15+ (`DrawSVGPlugin`, `MotionPathPlugin`, `@gsap/react`)** is lazy-loaded strictly inside the dynamically imported experiment modules (`lib/lab/gsap-setup.ts`), never shipped in the homepage initial chunk.
-- **Canonical Clock Sync:** `hooks/use-simulation-player.ts` drives packet coordinates via direct `MotionPathPlugin` tween `.progress()` inside `requestAnimationFrame` subscribers so scrubber rewinds, pauses, and steps stay 100% deterministic with zero per-frame React state churn.
-- **Semantic State Palette (subordinate to `#09090B` / `#F4F4F5`):**
-  - `Idle`: `#A1A1AA` (`○`)
-  - `Executing / Queued`: `#91B8D6` (`●` / `◌`)
-  - `Complete`: `#A6B8A0` (`✓`)
-  - `Warning / Stalled / Conflict`: `#E6B16C` (`▲`)
-  - `Resolving / Waiting`: `#C2AEDC` (`◆` / `◷`)
-  - `Failed`: `#E58A8A` (`✕`)
-- **Hidden-Tab & Reduced Motion:** `document.visibilitychange` automatically pauses active playback when the tab hides, and `prefers-reduced-motion: reduce` disables DrawSVG/packet motion and resolves scenarios immediately.
+- **Swarm Orchestrator:** Counter-rotating concentric micro-agent rings (`18s` outer clockwise, `24s` inner counter-clockwise, staggered opacity pulses) orbiting a central coordinator dot.
+- **MCP × Skill Runtime:** `6s` linear radial radar sweep arm with SVG sector gradient and `1.5s`-staggered quadrant pings (`cubic-bezier(0.16, 1, 0.3, 1)`).
+- **MD Directive Engine:** Central 5-dot `+` emitter snapping `90°` every quarter-cycle (`9.6s`) inside two staggered concentric hairline pulse rings (`4.8s`, `vector-effect="non-scaling-stroke"`).
+- **Pause & Reduced Motion:** Automatically pauses animations when `document.hidden` is true, and freezes cleanly into calm static positions under `prefers-reduced-motion: reduce`.
 
 

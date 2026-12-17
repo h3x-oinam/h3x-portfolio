@@ -2,6 +2,12 @@
 
 All notable changes to the **Core Oinam** personal digital workspace are documented in this file.
 
+## [0.7.0] - 2026-12-17
+
+### Changed
+- **Minimalistic Inline Experiment Cards:** Removed large experiment modal dialogs (`ProjectModal`, `LabShell`, interactive simulation runners) and uninstalled `gsap` / `@gsap/react`. Replaced them with compact inline cards inside `./workspace/experiments/` fitting cleanly within the `58ch` column (`70×56px`–`76×60px` pure SVG + CSS `@keyframes` loops inspired by Macroscope's calm hero cards, paired with 1–2 line plain-English descriptions).
+- Selecting an experiment in the `Cmd/Ctrl+K` Command Palette now focuses and highlights its inline card smoothly without opening any overlay dialog.
+
 ## [0.6.0] - 2026-12-17
 
 ### Added

@@ -7,13 +7,13 @@ import { getProjectById } from '@/lib/portfolio-utils';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { copyTextToClipboard } from '@/lib/clipboard';
 import { useTimeout } from '@/hooks/use-timeout';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import { CodeBackdrop } from '@/components/identity/code-backdrop';
 import { HeroEntrance } from '@/components/motion/hero-entrance';
 import { PrimaryNav } from '@/components/navigation/primary-nav';
 import { WorkspaceIndex } from '@/components/workspace/workspace-index';
 import { ManifestFooter } from '@/components/footer/manifest-footer';
 import { CommandPalette } from '@/components/dialogs/command-palette';
-import { ProjectModal } from '@/components/dialogs/project-modal';
 import { ComingSoonModal } from '@/components/dialogs/coming-soon-modal';
 import { ChangelogModal } from '@/components/dialogs/changelog-modal';
 import { InspectModal } from '@/components/dialogs/inspect-modal';
@@ -22,7 +22,6 @@ import { SoundProvider, useSound } from './sound-provider';
 type ActiveDialog =
   | null
   | { type: 'palette' }
-  | { type: 'project'; projectId: string }
   | {
       type: 'placeholder';
       label: string;
@@ -34,6 +33,7 @@ type ActiveDialog =
 
 function PortfolioShellInner() {
   const { triggerSound } = useSound();
+  const reducedMotion = useReducedMotionSafe();
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
   const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
   const [paletteCopyStatus, setPaletteCopyStatus] = useState<
@@ -49,9 +49,24 @@ function PortfolioShellInner() {
     setActiveDialog({ type: 'palette' });
   }, []);
 
-  const openProject = useCallback((projectId: string) => {
-    setActiveDialog({ type: 'project', projectId });
-  }, []);
+  // Experiments live inline — selecting from Command Palette focuses the card instead of opening a dialog
+  const focusProjectCard = useCallback(
+    (projectId: string) => {
+      setActiveDialog(null);
+      setActivePreviewId(projectId);
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById(`experiment-card-${projectId}`);
+        if (el) {
+          el.scrollIntoView({
+            behavior: reducedMotion ? 'auto' : 'smooth',
+            block: 'center',
+          });
+          el.focus({ preventScroll: true });
+        }
+      });
+    },
+    [reducedMotion]
+  );
 
   const openPlaceholder = useCallback(
     (payload: { title: string; label: string; detail: string }) => {
@@ -95,11 +110,6 @@ function PortfolioShellInner() {
     }
   }, [toastTimer, triggerSound]);
 
-  const activeProject =
-    activeDialog?.type === 'project'
-      ? (getProjectById(PROJECTS, activeDialog.projectId) ?? null)
-      : null;
-
   const previewProject = activePreviewId
     ? (getProjectById(PROJECTS, activePreviewId) ?? null)
     : null;
@@ -142,7 +152,7 @@ function PortfolioShellInner() {
           <WorkspaceIndex
             activePreviewId={activePreviewId}
             onPreviewChange={setActivePreviewId}
-            onSelectProject={openProject}
+            onFocusProject={focusProjectCard}
             onOpenPlaceholder={openPlaceholder}
           />
 
@@ -156,14 +166,12 @@ function PortfolioShellInner() {
       <CommandPalette
         open={activeDialog?.type === 'palette'}
         onClose={closeDialog}
-        onSelectProject={openProject}
+        onSelectProject={focusProjectCard}
         onOpenPlaceholder={openPlaceholder}
         onOpenChangelog={openChangelog}
         onOpenInspect={openInspect}
         onCopyEmail={handleCopyEmailFromPalette}
       />
-
-      <ProjectModal project={activeProject} onClose={closeDialog} />
 
       <ComingSoonModal
         open={activeDialog?.type === 'placeholder'}

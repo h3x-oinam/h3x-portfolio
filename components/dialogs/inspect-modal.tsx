@@ -23,8 +23,7 @@ const STACK_ITEMS = [
   'Next.js 16 (App Router, Static-First, Turbopack)',
   'React 19 + Strict TypeScript',
   'Tailwind CSS v4 (Semantic Design Tokens)',
-  'Framer Motion (Quiet Intelligence Motion System)',
-  'GSAP 3 + DrawSVG & MotionPath (Lazy-Loaded Terminal Intelligence Lab)',
+  'Framer Motion + Pure SVG/CSS Micro-Animations',
   'Native <dialog> Top-Layer Architecture + Web Audio API',
 ] as const;
 

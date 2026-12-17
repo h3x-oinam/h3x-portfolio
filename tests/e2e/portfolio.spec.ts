@@ -117,33 +117,28 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     );
   });
 
-  test('reactive workspace reveals contextual SVG previews and switches source-code backdrop on hover & focus', async ({
+  test('reactive workspace switches source-code backdrop on experiment card hover & focus', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
     const backdrop = page.getByTestId('code-backdrop');
-    const preview = page.getByTestId('contextual-preview');
     await expect(backdrop).toHaveAttribute('data-code-context', 'idle');
-    await expect(preview).toHaveAttribute('data-preview-project', 'idle');
 
-    // Hover Swarm Orchestrator -> updates both contextual preview and source-code backdrop
-    const swarmRow = page.getByTestId('experiment-row-swarm-orchestrator');
-    await swarmRow.hover();
+    // Hover Swarm Orchestrator -> updates source-code backdrop
+    const swarmCard = page.getByTestId('experiment-row-swarm-orchestrator');
+    await swarmCard.hover();
     await expect(backdrop).toHaveAttribute('data-code-context', 'swarm-orchestrator');
-    await expect(preview).toHaveAttribute('data-preview-project', 'swarm-orchestrator');
 
     // Focus MCP × Skill Runtime -> switches cleanly via keyboard
-    const mcpRow = page.getByTestId('experiment-row-mcp-skill-runtime');
-    await mcpRow.focus();
+    const mcpCard = page.getByTestId('experiment-row-mcp-skill-runtime');
+    await mcpCard.focus();
     await expect(backdrop).toHaveAttribute('data-code-context', 'mcp-skill-runtime');
-    await expect(preview).toHaveAttribute('data-preview-project', 'mcp-skill-runtime');
 
     // Hover MD Directive Engine -> switches cleanly
     await page.getByTestId('experiment-row-md-directive-engine').hover();
     await expect(backdrop).toHaveAttribute('data-code-context', 'md-directive-engine');
-    await expect(preview).toHaveAttribute('data-preview-project', 'md-directive-engine');
   });
 
   test('opens coming-soon placeholder for Telegram, X, selected-work/, and field-notes/', async ({
@@ -235,30 +230,45 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   });
 
-  test('all 3 modern Core Oinam agentic labs open inside Terminal Intelligence Lab native dialogs', async ({
+  test('inline experiment cards render compact SVG loops directly on page without opening modal dialogs', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
-    // 1. Swarm Orchestrator
-    await page.getByTestId('experiment-row-swarm-orchestrator').click();
-    let dialog = page.locator('dialog[open]');
-    await expect(dialog.getByText('DETERMINISTIC FRONTEND SIMULATION · NO LIVE BACKEND')).toBeVisible();
-    await expect(dialog.getByTestId('swarm-node-coordinator')).toBeVisible();
-    await page.keyboard.press('Escape');
+    const cardIds = [
+      'swarm-orchestrator',
+      'mcp-skill-runtime',
+      'md-directive-engine',
+    ] as const;
 
-    // 2. MCP × Skill Runtime
-    await page.getByTestId('experiment-row-mcp-skill-runtime').click();
-    dialog = page.locator('dialog[open]');
-    await expect(dialog.getByTestId('mcp-stage-intent')).toBeVisible();
-    await page.keyboard.press('Escape');
+    for (const id of cardIds) {
+      const card = page.getByTestId(`experiment-row-${id}`);
+      await expect(card).toBeVisible();
+      await expect(page.getByTestId(`experiment-graphic-${id}`)).toHaveAttribute(
+        'data-graphic-mode',
+        'loop'
+      );
 
-    // 3. MD Directive Engine
-    await page.getByTestId('experiment-row-md-directive-engine').click();
-    dialog = page.locator('dialog[open]');
-    await expect(dialog.getByTestId('md-layers-included')).toContainText('5/5');
-    await page.keyboard.press('Escape');
+      // Verify compact inline sizing (never opens a large dialog box)
+      const box = await card.boundingBox();
+      expect(box?.width ?? 9999).toBeLessThan(640);
+      expect(box?.height ?? 9999).toBeLessThan(150);
+
+      await card.click();
+      await expect(page.locator('dialog[open]')).toHaveCount(0);
+    }
+
+    // Selecting an experiment from Command Palette focuses inline card without opening a modal
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('dialog[open]')).toBeVisible();
+    await page
+      .locator('dialog[open]')
+      .getByRole('textbox', { name: /filter workspace/i })
+      .fill('mcp');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(page.getByTestId('experiment-row-mcp-skill-runtime')).toBeFocused();
   });
 
   test('audio preference persists in localStorage and Changelog dialog opens cleanly', async ({
@@ -294,7 +304,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
-    // Under reduced motion, ambient loops and drone missions disable cleanly
+    // Under reduced motion, ambient loops, experiment SVGs, and drone missions disable cleanly
     await expect(page.getByTestId('steam-icon-index')).toHaveAttribute(
       'data-steam-mode',
       'reduced'
@@ -303,6 +313,9 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
       'data-logo-mode',
       'reduced'
     );
+    await expect(
+      page.getByTestId('experiment-graphic-swarm-orchestrator')
+    ).toHaveAttribute('data-graphic-mode', 'reduced');
     const hero = page.getByTestId('hero-assembly');
     await page.waitForTimeout(950);
     await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
@@ -428,13 +441,13 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
 
-    // 7: Project dialog interaction (Swarm Orchestrator Lab)
+    // 7: Clicking inline card highlights code backdrop cleanly with zero dialog popups
     await page.getByTestId('experiment-row-swarm-orchestrator').click();
-    await page.waitForTimeout(900);
-    await page.locator('dialog[open]').getByRole('tab', { name: 'STALL RECOVERY' }).click();
-    await page.waitForTimeout(1600);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(600);
+    await page.getByTestId('experiment-row-mcp-skill-runtime').click();
+    await page.waitForTimeout(600);
+    await page.getByTestId('experiment-row-md-directive-engine').click();
+    await page.waitForTimeout(600);
 
     // 8: Footer one-time activation
     await page.getByTestId('manifest-footer').scrollIntoViewIfNeeded();

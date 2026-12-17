@@ -99,10 +99,10 @@ export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
     path: 'experiments/',
     label: 'Experiments',
     summary:
-      'Interactive multi-agent swarm topologies, MCP skill runtimes, and Markdown directive systems.',
+      'Minimalist multi-agent swarm, MCP skill runtime, and Markdown directive concepts.',
     status: 'available',
     placeholderDetail:
-      'Interactive experiments are available directly in the workspace.',
+      'Experiments are displayed directly inside the workspace.',
   },
   {
     id: 'field-notes',
@@ -124,9 +124,9 @@ export const PROJECTS: readonly PortfolioProject[] = [
     directory: 'experiments',
     category: 'Multi-Agent Swarm',
     description:
-      'Live multi-agent topology where a coordinator dispatches parallel workers in isolated workspaces over a shared @mention message board.',
+      'Coordinate autonomous coding agents across isolated worktrees over a shared message board.',
     technicalNote:
-      'Interactive SVG signal routing with parallel, sharded, and stall-recovery modes.',
+      'Coordinator, specialist workers, stall watchdog, and @mention handoffs.',
     stack: ['Swarm', 'Worktrees', 'Message Board'],
     featured: true,
     publicationStatus: 'available',
@@ -142,9 +142,9 @@ export const PROJECTS: readonly PortfolioProject[] = [
     directory: 'experiments',
     category: 'Protocol Runtime',
     description:
-      'Interactive execution rail tracing progressive SKILL.md disclosure, plugin resolution, lazy MCP tool schemas, and verified JSON-RPC calls.',
+      'Discover scoped SKILL.md instructions and bind lazy MCP tool schemas on demand.',
     technicalNote:
-      'Zero external requests; inspect real-time token budgets and tool bindings per intent.',
+      'Progressive skill loading paired with scoped JSON-RPC tool discovery.',
     stack: ['MCP', 'SKILL.md', 'Plugins'],
     featured: true,
     publicationStatus: 'available',
@@ -160,9 +160,9 @@ export const PROJECTS: readonly PortfolioProject[] = [
     directory: 'experiments',
     category: 'Agent Architecture',
     description:
-      'Layered Markdown instruction compiler combining AGENTS.md, design directives, motion specs, plugins, and hooks into deterministic agent guardrails.',
+      'Compile AGENTS.md, design specs, and hooks into layered engineering rules.',
     technicalNote:
-      'Toggle instruction layers to trace compiled constraints and copy the active manifest.',
+      'Deterministic instruction precedence across docs, skills, and checks.',
     stack: ['AGENTS.md', 'Rules', 'Hooks'],
     featured: true,
     publicationStatus: 'available',

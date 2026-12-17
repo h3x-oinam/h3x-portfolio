@@ -1,0 +1,265 @@
+'use client';
+
+import { useId, useSyncExternalStore } from 'react';
+import type { ExperimentId } from '@/lib/portfolio-data';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+
+interface ExperimentGraphicProps {
+  kind: ExperimentId;
+}
+
+function subscribeVisibility(callback: () => void) {
+  if (typeof document === 'undefined') return () => {};
+  document.addEventListener('visibilitychange', callback);
+  return () => document.removeEventListener('visibilitychange', callback);
+}
+
+function getHiddenSnapshot() {
+  if (typeof document === 'undefined') return false;
+  return document.hidden;
+}
+
+export function ExperimentGraphic({ kind }: ExperimentGraphicProps) {
+  const uid = useId();
+  const reducedMotion = useReducedMotionSafe();
+  const isHidden = useSyncExternalStore(
+    subscribeVisibility,
+    getHiddenSnapshot,
+    () => false
+  );
+
+  return (
+    <span
+      data-testid={`experiment-graphic-${kind}`}
+      data-graphic-mode={reducedMotion ? 'reduced' : 'loop'}
+      data-anim-paused={isHidden ? 'true' : 'false'}
+      aria-hidden="true"
+      className="relative flex h-[56px] w-[70px] shrink-0 items-center justify-center sm:h-[60px] sm:w-[76px]"
+    >
+      {kind === 'swarm-orchestrator' ? (
+        <svg
+          viewBox="0 0 88 70"
+          focusable="false"
+          className="h-full w-full overflow-visible"
+        >
+          {/* Faint orbital guide rings */}
+          <circle
+            cx="44"
+            cy="35"
+            r="23"
+            fill="none"
+            stroke="#A6B8A0"
+            strokeOpacity="0.18"
+            strokeWidth="0.9"
+            strokeDasharray="2 3"
+          />
+          <circle
+            cx="44"
+            cy="35"
+            r="13.5"
+            fill="none"
+            stroke="#A6B8A0"
+            strokeOpacity="0.24"
+            strokeWidth="0.9"
+          />
+
+          {/* Outer counter-clockwise / clockwise micro-agent swarm dots */}
+          <g className="exp-origin-center exp-swarm-ring-outer">
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => {
+              const rad = (deg * Math.PI) / 180;
+              const cx = Number((44 + 23 * Math.cos(rad)).toFixed(2));
+              const cy = Number((35 + 23 * Math.sin(rad)).toFixed(2));
+              return (
+                <circle
+                  key={deg}
+                  cx={cx}
+                  cy={cy}
+                  r={idx % 2 === 0 ? 1.55 : 1.15}
+                  fill="#A6B8A0"
+                  className="exp-swarm-dot"
+                  style={{ animationDelay: `${idx * -0.55}s` }}
+                />
+              );
+            })}
+          </g>
+
+          {/* Inner agent ring */}
+          <g className="exp-origin-center exp-swarm-ring-inner">
+            {[24, 96, 168, 240, 312].map((deg, idx) => {
+              const rad = (deg * Math.PI) / 180;
+              const cx = Number((44 + 13.5 * Math.cos(rad)).toFixed(2));
+              const cy = Number((35 + 13.5 * Math.sin(rad)).toFixed(2));
+              return (
+                <circle
+                  key={deg}
+                  cx={cx}
+                  cy={cy}
+                  r="1.35"
+                  fill="#D4D4D8"
+                  fillOpacity="0.82"
+                  className="exp-swarm-dot"
+                  style={{ animationDelay: `${idx * -0.9}s` }}
+                />
+              );
+            })}
+          </g>
+
+          {/* Coordinator core */}
+          <circle cx="44" cy="35" r="2.2" fill="#F4F4F5" />
+        </svg>
+      ) : kind === 'mcp-skill-runtime' ? (
+        <svg
+          viewBox="0 0 88 70"
+          focusable="false"
+          className="h-full w-full overflow-visible"
+        >
+          <defs>
+            <linearGradient
+              id={`${uid}-radar-wedge`}
+              x1="44"
+              y1="10"
+              x2="19"
+              y2="35"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#A6B8A0" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#A6B8A0" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Static scope grid */}
+          <g stroke="#A6B8A0" strokeOpacity="0.24" strokeWidth="1" fill="none">
+            <circle cx="44" cy="35" r="25" vectorEffect="non-scaling-stroke" />
+            <circle cx="44" cy="35" r="16.5" vectorEffect="non-scaling-stroke" />
+            <circle cx="44" cy="35" r="8.2" vectorEffect="non-scaling-stroke" />
+            <line x1="19" y1="35" x2="69" y2="35" strokeOpacity="0.16" />
+            <line x1="44" y1="10" x2="44" y2="60" strokeOpacity="0.16" />
+            <line x1="26.3" y1="17.3" x2="61.7" y2="52.7" strokeOpacity="0.12" />
+            <line x1="61.7" y1="17.3" x2="26.3" y2="52.7" strokeOpacity="0.12" />
+          </g>
+
+          {/* Origin point */}
+          <circle cx="44" cy="35" r="1.65" fill="#F4F4F5" fillOpacity="0.85" />
+
+          {/* Sweeping beam + sector fade */}
+          <g className="exp-origin-center exp-radar-arm">
+            <path
+              d="M 44 35 L 44 10 A 25 25 0 0 0 19.8 28.5 Z"
+              fill={`url(#${uid}-radar-wedge)`}
+            />
+            <line
+              x1="44"
+              y1="35"
+              x2="44"
+              y2="10"
+              stroke="#A6B8A0"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              strokeOpacity="0.92"
+            />
+          </g>
+
+          {/* Staggered skill/tool radar blips synced to 6s sweep */}
+          <circle
+            cx="55.7"
+            cy="23.3"
+            r="1.7"
+            fill="#A6B8A0"
+            className="exp-self-center exp-radar-blip exp-radar-blip-primary"
+            style={{ animationDelay: '0.75s' }}
+          />
+          <circle
+            cx="60.2"
+            cy="46.6"
+            r="1.7"
+            fill="#A6B8A0"
+            className="exp-self-center exp-radar-blip"
+            style={{ animationDelay: '2.15s' }}
+          />
+          <circle
+            cx="32.3"
+            cy="46.7"
+            r="1.7"
+            fill="#A6B8A0"
+            className="exp-self-center exp-radar-blip"
+            style={{ animationDelay: '3.75s' }}
+          />
+          <circle
+            cx="31.8"
+            cy="22.8"
+            r="1.7"
+            fill="#A6B8A0"
+            className="exp-self-center exp-radar-blip"
+            style={{ animationDelay: '5.15s' }}
+          />
+        </svg>
+      ) : (
+        <svg
+          viewBox="0 0 88 70"
+          focusable="false"
+          className="h-full w-full overflow-visible"
+        >
+          {/* Pulse Pair 1 (Concentric double hairline rings) */}
+          <g className="exp-origin-center exp-ripple-ring exp-ripple-primary">
+            <circle
+              cx="44"
+              cy="35"
+              r="16.5"
+              fill="none"
+              stroke="#A6B8A0"
+              strokeWidth="1.05"
+              strokeOpacity="0.58"
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle
+              cx="44"
+              cy="35"
+              r="25"
+              fill="none"
+              stroke="#A6B8A0"
+              strokeWidth="1.15"
+              strokeOpacity="0.88"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+
+          {/* Pulse Pair 2 (Staggered half-cycle wave) */}
+          <g
+            className="exp-origin-center exp-ripple-ring exp-ripple-secondary"
+            style={{ animationDelay: '-2.4s' }}
+          >
+            <circle
+              cx="44"
+              cy="35"
+              r="16.5"
+              fill="none"
+              stroke="#A6B8A0"
+              strokeWidth="1.05"
+              strokeOpacity="0.58"
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle
+              cx="44"
+              cy="35"
+              r="25"
+              fill="none"
+              stroke="#A6B8A0"
+              strokeWidth="1.15"
+              strokeOpacity="0.88"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+
+          {/* Central 5-dot '+' Directive Emitter with 9.6s mechanical quarter-turns */}
+          <g className="exp-origin-center exp-emitter-core">
+            <circle cx="44" cy="35" r="1.75" fill="#F4F4F5" />
+            <circle cx="44" cy="29.5" r="1.5" fill="#A6B8A0" fillOpacity="0.62" />
+            <circle cx="49.5" cy="35" r="1.5" fill="#A6B8A0" fillOpacity="0.62" />
+            <circle cx="44" cy="40.5" r="1.5" fill="#A6B8A0" fillOpacity="0.62" />
+            <circle cx="38.5" cy="35" r="1.5" fill="#A6B8A0" fillOpacity="0.62" />
+          </g>
+        </svg>
+      )}
+    </span>
+  );
+}

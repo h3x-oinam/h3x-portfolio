@@ -27,17 +27,11 @@ components/
     navigation-icon.tsx  # Four optically consistent 24x24 SVGs (Index, Email, Telegram, X)
     primary-nav.tsx      # Exact 4-item nav with session-once staggered Steam Reveal & hover/focus
   workspace/
-    workspace-index.tsx  # $ ls ./workspace index with reactive row cues & direct experiment access
-    contextual-preview.tsx # Lightweight deterministic geometric SVG previews per project
-  experiments/
-    experiment-stage.tsx # Registry-backed lazy experiment loader + genuine placeholder state
-    lab/
-      lab-shell.tsx      # Shared 7-part Terminal Intelligence Lab shell (header, playback, 2-col stage+inspector, scrubber, trace, footer)
-    demos/               # Isolated interactive lab modules (swarm-orchestrator, mcp-skill-runtime, md-directive-engine)
+    workspace-index.tsx  # $ ls ./workspace index with Macroscope-inspired inline experiment cards
+    experiment-graphic.tsx # Pure CSS-animated 88x70 SVG micro-graphics (Swarm, MCP Radar, Directive Emitter)
   dialogs/
     modal-dialog.tsx     # Shared native <dialog> wrapper (showModal, light dismiss fallback, scroll containment)
-    command-palette.tsx  # Cmd/Ctrl+K searchable index + Inspect workspace command
-    project-modal.tsx    # Project & experiment preview dialog
+    command-palette.tsx  # Cmd/Ctrl+K searchable index + Inspect workspace command (focuses inline experiment cards)
     coming-soon-modal.tsx# Shared // INITIALIZATION PENDING dialog with [ RETURN TO INDEX ]
     changelog-modal.tsx  # Verified release notes dialog
     inspect-modal.tsx    # Optional developer workspace inspection modal (stack, tokens, motion)
@@ -45,16 +39,9 @@ components/
     manifest-footer.tsx  # // PERSONAL MANIFEST footer with one-time IntersectionObserver activation
   shared/
     sound-provider.tsx   # React context managing localStorage-persisted mute/unmute state
-    portfolio-shell.tsx  # Top-level client coordinator owning single modal & preview state
+    portfolio-shell.tsx  # Top-level client coordinator owning utility dialogs & code backdrop preview state
 
 lib/
-  lab/
-    lab-tokens.ts        # Semantic experiment state tokens (#91B8D6, #E6B16C, #C2AEDC, #E58A8A) + stage timing constants
-    gsap-setup.ts        # Lazy-only GSAP + DrawSVGPlugin + MotionPathPlugin registration for lab modules
-    simulation-engine.ts # Canonical deterministic event reducer, state folding, backward seek & step helpers
-    swarm-scenarios.ts   # Swarm Orchestrator graph coordinates & Parallel / Sharded / Stall Recovery timelines
-    mcp-scenarios.ts     # MCP x Skill Runtime 8-stage fixtures, real UTF-8 byte counts & WCAG contrast check
-    directive-compiler.ts# MD Directive Engine 5-rank precedence compiler, conflict resolver & diff generator
   motion-tokens.ts       # Centralized Quiet Intelligence durations, easing, Steam Reveal bounds
   site-config.ts         # Centralized identity, bio, manifesto, verified contact/social profiles, build metadata
   portfolio-data.ts      # Centralized project registry, workspace directories & project code snippets
@@ -65,7 +52,6 @@ lib/
 hooks/
   use-timeout.ts         # Safe single/keyed timer hook that clears timeouts on unmount and re-trigger
   use-reduced-motion-safe.ts # SSR-safe prefers-reduced-motion media query hook via useSyncExternalStore
-  use-simulation-player.ts # Canonical RAF simulation clock with pause/resume/step/scrub & zero per-frame React renders
 ```
 
 ## Centralized Availability & Placeholder Model
@@ -90,9 +76,9 @@ Activating a verified Telegram handle, X handle, email, or external project URL 
 type ActiveDialog =
   | null
   | { type: 'palette' }
-  | { type: 'project'; projectId: string }
   | { type: 'placeholder'; title: string; label: string; detail: string }
-  | { type: 'changelog' };
+  | { type: 'changelog' }
+  | { type: 'inspect' };
 ```
 
 Only one dialog can be active at a time. `ModalDialog` renders a native `<dialog>` element opened via `showModal()`, providing browser-native top-layer rendering, inert background, focus trapping, `Escape` dismissal, and focus restoration to the triggering control.
