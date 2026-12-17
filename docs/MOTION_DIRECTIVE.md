@@ -151,3 +151,21 @@ Matrix rain, full-screen loaders, scroll hijacking, custom cursors, constant log
   3. One-time ambient maintenance inspection (`ambient-inspection`, after `35s` continuous idle, inspects completed `i` without hiding the dot).
 - **Interruption Rules:** Automatically cancels and restores the complete heading on open dialog, hidden tab, hero leaving viewport, scroll/typing during automatic missions, viewport resize mid-flight, or `prefers-reduced-motion: reduce`.
 
+---
+
+## 11. Terminal Intelligence Lab V5.0 (Experiment Environment)
+
+Complementing homepage **Terminal Editorial** stillness, opened experiment dialogs transition into the **Terminal Intelligence Lab** environment (`#0D0E10` stage, `#111113` inspector, `JetBrains Mono` throughout):
+
+- **Library Ownership Boundary:** Framer Motion handles modal entrances and crisp `layoutId` tab indicators. **GSAP 3.15+ (`DrawSVGPlugin`, `MotionPathPlugin`, `@gsap/react`)** is lazy-loaded strictly inside the dynamically imported experiment modules (`lib/lab/gsap-setup.ts`), never shipped in the homepage initial chunk.
+- **Canonical Clock Sync:** `hooks/use-simulation-player.ts` drives packet coordinates via direct `MotionPathPlugin` tween `.progress()` inside `requestAnimationFrame` subscribers so scrubber rewinds, pauses, and steps stay 100% deterministic with zero per-frame React state churn.
+- **Semantic State Palette (subordinate to `#09090B` / `#F4F4F5`):**
+  - `Idle`: `#A1A1AA` (`○`)
+  - `Executing / Queued`: `#91B8D6` (`●` / `◌`)
+  - `Complete`: `#A6B8A0` (`✓`)
+  - `Warning / Stalled / Conflict`: `#E6B16C` (`▲`)
+  - `Resolving / Waiting`: `#C2AEDC` (`◆` / `◷`)
+  - `Failed`: `#E58A8A` (`✕`)
+- **Hidden-Tab & Reduced Motion:** `document.visibilitychange` automatically pauses active playback when the tab hides, and `prefers-reduced-motion: reduce` disables DrawSVG/packet motion and resolves scenarios immediately.
+
+

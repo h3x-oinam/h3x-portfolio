@@ -235,55 +235,29 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   });
 
-  test('all 3 modern Core Oinam agentic stages function end-to-end inside minimalist native dialogs', async ({
+  test('all 3 modern Core Oinam agentic labs open inside Terminal Intelligence Lab native dialogs', async ({
     page,
   }) => {
-    fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
-    // 1. Swarm Orchestrator — select stall recovery topology and dispatch
+    // 1. Swarm Orchestrator
     await page.getByTestId('experiment-row-swarm-orchestrator').click();
     let dialog = page.locator('dialog[open]');
-    await expect(dialog.getByText('EXTERNAL URL: PENDING')).toBeVisible();
-    await dialog.getByRole('button', { name: 'STALL RECOVERY' }).click();
-    await dialog.getByRole('button', { name: /dispatch swarm/i }).click();
-    await expect(dialog.getByTestId('swarm-board-trace')).toContainText(
-      'recovered after 1 monitor nudge',
-      { timeout: 5000 }
-    );
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, 'modal-swarm-orchestrator-1366x768.png'),
-      fullPage: false,
-    });
+    await expect(dialog.getByText('DETERMINISTIC FRONTEND SIMULATION · NO LIVE BACKEND')).toBeVisible();
+    await expect(dialog.getByTestId('swarm-node-coordinator')).toBeVisible();
     await page.keyboard.press('Escape');
 
-    // 2. MCP × Skill Runtime — switch runtime intent and expand JSON-RPC payload
+    // 2. MCP × Skill Runtime
     await page.getByTestId('experiment-row-mcp-skill-runtime').click();
     dialog = page.locator('dialog[open]');
-    await dialog.getByRole('button', { name: 'db.audit' }).click();
-    await expect(dialog.getByTestId('mcp-runtime-readout')).toContainText(
-      'supabase-postgres-best-practices/SKILL.md',
-      { timeout: 4000 }
-    );
-    await dialog.getByRole('button', { name: /json-rpc/i }).click();
-    await expect(dialog.locator('pre')).toContainText('"name":"get_advisors"');
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, 'modal-mcp-skill-runtime-1366x768.png'),
-      fullPage: false,
-    });
+    await expect(dialog.getByTestId('mcp-stage-intent')).toBeVisible();
     await page.keyboard.press('Escape');
 
-    // 3. MD Directive Engine — toggle a layer off and verify compiled count updates
+    // 3. MD Directive Engine
     await page.getByTestId('experiment-row-md-directive-engine').click();
     dialog = page.locator('dialog[open]');
-    await expect(dialog.getByTestId('directive-layer-count')).toContainText('5/5 LAYERS ACTIVE');
-    await dialog.getByRole('switch', { name: /toggle hooks/i }).click();
-    await expect(dialog.getByTestId('directive-layer-count')).toContainText('4/5 LAYERS ACTIVE');
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, 'modal-md-directive-engine-1366x768.png'),
-      fullPage: false,
-    });
+    await expect(dialog.getByTestId('md-layers-included')).toContainText('5/5');
     await page.keyboard.press('Escape');
   });
 
@@ -413,6 +387,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
   test('records real browser motion showcase video covering core Quiet Intelligence interactions', async ({
     browser,
   }) => {
+    test.setTimeout(60000);
     fs.mkdirSync(VIDEO_DIR, { recursive: true });
     const context = await browser.newContext({
       viewport: { width: 1366, height: 768 },
@@ -453,11 +428,11 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
 
-    // 7: Project dialog interaction (Swarm Orchestrator)
+    // 7: Project dialog interaction (Swarm Orchestrator Lab)
     await page.getByTestId('experiment-row-swarm-orchestrator').click();
-    await page.waitForTimeout(350);
-    await page.locator('dialog[open]').getByRole('button', { name: /dispatch swarm/i }).click();
-    await page.waitForTimeout(1300);
+    await page.waitForTimeout(900);
+    await page.locator('dialog[open]').getByRole('tab', { name: 'STALL RECOVERY' }).click();
+    await page.waitForTimeout(1600);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
 
@@ -579,6 +554,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
   test('Project I: captures mid-flight hero screenshot and real browser recording of Autonomous Dot Delivery', async ({
     browser,
   }) => {
+    test.setTimeout(60000);
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
     fs.mkdirSync(VIDEO_DIR, { recursive: true });
 

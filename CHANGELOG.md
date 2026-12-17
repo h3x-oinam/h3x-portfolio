@@ -2,6 +2,14 @@
 
 All notable changes to the **Core Oinam** personal digital workspace are documented in this file.
 
+## [0.6.0] - 2026-12-17
+
+### Added
+- **Terminal Intelligence Lab V5.0:** Shared 7-part computational lab shell (`components/experiments/lab/lab-shell.tsx`), canonical deterministic simulation clock (`lib/lab/simulation-engine.ts`, `hooks/use-simulation-player.ts`), and lazy-loaded **GSAP 3.15+** (`DrawSVGPlugin`, `MotionPathPlugin`) isolated strictly inside experiment chunks.
+- **Swarm Orchestrator V5.0:** 6-node SVG/HTML network (`720×300`) supporting `PARALLEL`, `SHARDED` (isolated git worktrees), and signature `STALL RECOVERY` (`stalled` watchdog alert -> `@monitor` escalation -> `recovering` retry worktree -> `completed`), live `@mention` board feed, and full timeline scrubbing.
+- **MCP × Skill Runtime V5.0:** 8-stage S-circuit execution engine (`INTENT` -> `DISCOVERY` -> `SKILL.MD` -> `PLUGIN` -> `SCHEMA` -> `JSON-RPC` -> `RESPONSE` -> `VALIDATE`) with mathematical sample byte-size comparison and genuine browser-executed WCAG relative luminance check alongside clearly labeled simulated MCP payloads.
+- **MD Directive Engine V5.0:** Interactive 5-layer instruction compiler (`AGENTS.md`, `DESIGN_DIRECTIVE.md`, `MOTION_DIRECTIVE.md`, `SKILL.md + plugins`, `hooks / checks`) with precedence conflict resolution, cross-layer dependency checks, live contract inspector, and baseline diff view.
+
 ## [0.5.0] - 2026-12-17
 
 ### Changed

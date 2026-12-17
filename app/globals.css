@@ -108,3 +108,23 @@ dialog.terminal-dialog::backdrop {
     }
   }
 }
+
+/* Lab timeline scrubber precision square thumb */
+.lab-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  background-color: #A6B8A0;
+  border: 1px solid #F4F4F5;
+  cursor: pointer;
+}
+
+.lab-scrubber::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  border-radius: 0;
+  background-color: #A6B8A0;
+  border: 1px solid #F4F4F5;
+  cursor: pointer;
+}

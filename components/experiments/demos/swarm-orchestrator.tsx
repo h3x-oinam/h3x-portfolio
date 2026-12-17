@@ -1,488 +1,558 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useTimeout } from '@/hooks/use-timeout';
+import type { ExperimentDemoProps } from '@/components/experiments/experiment-stage';
 import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+import { useSimulationPlayer } from '@/hooks/use-simulation-player';
+import { gsap, MotionPathPlugin, useGSAP } from '@/lib/lab/gsap-setup';
+import { LAB_STATE_META, LAB_TIMING } from '@/lib/lab/lab-tokens';
+import { formatSimTime } from '@/lib/lab/simulation-engine';
+import {
+  SWARM_EDGES,
+  SWARM_NODES,
+  SWARM_SCENARIOS,
+  type SwarmNodeId,
+  type SwarmScenarioId,
+} from '@/lib/lab/swarm-scenarios';
+import { LabShell } from '@/components/experiments/lab/lab-shell';
 import { useSound } from '@/components/shared/sound-provider';
-import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
 
-type SwarmMode = 'parallel' | 'sharded' | 'recovery';
-type AgentNodeId = 'coordinator' | 'architect' | 'builder' | 'verifier' | 'board';
-type NodeState = 'idle' | 'active' | 'done' | 'stalled';
-
-interface AgentMeta {
-  id: AgentNodeId;
-  label: string;
-  workspace: string;
-  x: number;
-  y: number;
-  summary: string;
-}
-
-const AGENTS: readonly AgentMeta[] = [
-  {
-    id: 'coordinator',
-    label: 'COORDINATOR',
-    workspace: 'inherit',
-    x: 72,
-    y: 84,
-    summary: 'Posts scoped @mention briefs and lands verified work.',
-  },
-  {
-    id: 'architect',
-    label: 'ARCHITECT',
-    workspace: 'share',
-    x: 240,
-    y: 30,
-    summary: 'Audits tokens, contracts, and module boundaries.',
-  },
-  {
-    id: 'builder',
-    label: 'BUILDER',
-    workspace: 'share',
-    x: 240,
-    y: 84,
-    summary: 'Edits components inside an isolated git worktree.',
-  },
-  {
-    id: 'verifier',
-    label: 'VERIFIER',
-    workspace: 'inherit',
-    x: 240,
-    y: 138,
-    summary: 'Runs typecheck, lint, unit, and Chromium E2E checks.',
-  },
-  {
-    id: 'board',
-    label: 'BOARD',
-    workspace: 'shared',
-    x: 408,
-    y: 84,
-    summary: 'Public message log coordinating handoffs and merges.',
-  },
-];
-
-const EDGES: readonly { id: string; from: AgentNodeId; to: AgentNodeId; d: string }[] = [
-  { id: 'c-a', from: 'coordinator', to: 'architect', d: 'M 72 84 C 138 84, 152 30, 240 30' },
-  { id: 'c-b', from: 'coordinator', to: 'builder', d: 'M 72 84 L 240 84' },
-  { id: 'c-v', from: 'coordinator', to: 'verifier', d: 'M 72 84 C 138 84, 152 138, 240 138' },
-  { id: 'a-m', from: 'architect', to: 'board', d: 'M 240 30 C 328 30, 342 84, 408 84' },
-  { id: 'b-m', from: 'builder', to: 'board', d: 'M 240 84 L 408 84' },
-  { id: 'v-m', from: 'verifier', to: 'board', d: 'M 240 138 C 328 138, 342 84, 408 84' },
-];
-
-const MODES: readonly { id: SwarmMode; label: string; desc: string }[] = [
-  { id: 'parallel', label: 'PARALLEL', desc: 'Simultaneous specialist fan-out' },
-  { id: 'sharded', label: 'SHARDED', desc: 'Sliced tasks across isolated worktrees' },
-  { id: 'recovery', label: 'STALL RECOVERY', desc: 'Monitor nudges stalled worker' },
-];
-
-const IDLE_STATES: Record<AgentNodeId, NodeState> = {
-  coordinator: 'idle',
-  architect: 'idle',
-  builder: 'idle',
-  verifier: 'idle',
-  board: 'idle',
-};
-
-interface DispatchFrame {
-  delayMs: number;
-  states: Record<AgentNodeId, NodeState>;
-  edges: readonly string[];
-  event: string;
-  done?: boolean;
-}
-
-function buildSequence(mode: SwarmMode): readonly DispatchFrame[] {
-  if (mode === 'recovery') {
-    return [
-      {
-        delayMs: 0,
-        states: { coordinator: 'active', architect: 'idle', builder: 'idle', verifier: 'idle', board: 'idle' },
-        edges: ['c-a', 'c-b'],
-        event: '@coordinator -> @architect @builder: brief posted [workspace: share]',
-      },
-      {
-        delayMs: 360,
-        states: { coordinator: 'done', architect: 'done', builder: 'stalled', verifier: 'idle', board: 'idle' },
-        edges: ['a-m'],
-        event: '@monitor -> @builder: worker stalled, reassigning slice cleanly',
-      },
-      {
-        delayMs: 780,
-        states: { coordinator: 'active', architect: 'done', builder: 'active', verifier: 'active', board: 'idle' },
-        edges: ['c-b', 'c-v'],
-        event: '@builder -> @verifier: patch ready on share branch, verifying',
-      },
-      {
-        delayMs: 1180,
-        states: { coordinator: 'done', architect: 'done', builder: 'done', verifier: 'done', board: 'done' },
-        edges: ['b-m', 'v-m'],
-        event: '@verifier -> @board: recovered after 1 monitor nudge, merged to main',
-        done: true,
-      },
-    ];
-  }
-
-  if (mode === 'sharded') {
-    return [
-      {
-        delayMs: 0,
-        states: { coordinator: 'active', architect: 'idle', builder: 'idle', verifier: 'idle', board: 'idle' },
-        edges: ['c-a', 'c-b', 'c-v'],
-        event: '@coordinator -> shard[1..3]: dispatched independent file slices',
-      },
-      {
-        delayMs: 380,
-        states: { coordinator: 'done', architect: 'active', builder: 'active', verifier: 'active', board: 'idle' },
-        edges: ['c-a', 'c-b', 'c-v'],
-        event: 'workers running concurrently in isolated worktrees [zero lock conflict]',
-      },
-      {
-        delayMs: 820,
-        states: { coordinator: 'done', architect: 'done', builder: 'done', verifier: 'done', board: 'done' },
-        edges: ['a-m', 'b-m', 'v-m'],
-        event: '@board: all 3 sharded slices verified and landed cleanly',
-        done: true,
-      },
-    ];
-  }
-
-  return [
-    {
-      delayMs: 0,
-      states: { coordinator: 'active', architect: 'idle', builder: 'idle', verifier: 'idle', board: 'idle' },
-      edges: ['c-a', 'c-b'],
-      event: '@coordinator -> @architect @builder: brief posted [workspace: share]',
-    },
-    {
-      delayMs: 360,
-      states: { coordinator: 'done', architect: 'active', builder: 'active', verifier: 'idle', board: 'idle' },
-      edges: ['a-m', 'b-m'],
-      event: '@architect @builder -> @board: specs and diff published',
-    },
-    {
-      delayMs: 740,
-      states: { coordinator: 'done', architect: 'done', builder: 'done', verifier: 'active', board: 'idle' },
-      edges: ['c-v', 'v-m'],
-      event: '@verifier: typecheck, lint, unit and Chromium E2E running',
-    },
-    {
-      delayMs: 1120,
-      states: { coordinator: 'done', architect: 'done', builder: 'done', verifier: 'done', board: 'done' },
-      edges: ['a-m', 'b-m', 'v-m'],
-      event: '@coordinator -> @board: swarm converged, 0 regressions',
-      done: true,
-    },
-  ];
-}
-
-export default function SwarmOrchestrator() {
+export default function SwarmOrchestrator({
+  project,
+  onClose,
+}: ExperimentDemoProps) {
   const { triggerSound } = useSound();
   const reducedMotion = useReducedMotionSafe();
-  const [mode, setMode] = useState<SwarmMode>('parallel');
-  const [selectedAgent, setSelectedAgent] = useState<AgentNodeId>('coordinator');
-  const [nodeStates, setNodeStates] = useState<Record<AgentNodeId, NodeState>>(IDLE_STATES);
-  const [activeEdges, setActiveEdges] = useState<readonly string[]>([]);
-  const [isRunning, setIsRunning] = useState(false);
-  const [eventLine, setEventLine] = useState(
-    'Ready. Dispatch swarm or inspect any node on the graph.'
+  const markerUid = useId();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const pathRefs = useRef<Record<string, SVGPathElement | null>>({});
+  const packetRefs = useRef<Record<string, SVGGElement | null>>({});
+  const packetTweensRef = useRef<Record<string, gsap.core.Tween>>({});
+
+  const [scenarioId, setScenarioId] = useState<SwarmScenarioId>('parallel');
+  const [selectedNodeId, setSelectedNodeId] =
+    useState<SwarmNodeId>('coordinator');
+  const [inspectorTab, setInspectorTab] = useState<'node' | 'board'>('node');
+
+  const scenario =
+    SWARM_SCENARIOS.find((item) => item.id === scenarioId) ?? SWARM_SCENARIOS[0];
+
+  const player = useSimulationPlayer({
+    scenario,
+    autoPlay: true,
+    reducedMotion,
+  });
+
+  const { snapshot, subscribeFrame } = player;
+
+  // Assemble SVG connectors via GSAP DrawSVG and prebuild reusable MotionPath tweens
+  useGSAP(
+    () => {
+      for (const key of Object.keys(packetTweensRef.current)) {
+        packetTweensRef.current[key]?.kill();
+      }
+      packetTweensRef.current = {};
+
+      if (!reducedMotion) {
+        gsap.fromTo(
+          '.swarm-edge-base',
+          { drawSVG: '0%' },
+          {
+            drawSVG: '100%',
+            duration: LAB_TIMING.graphAssemblySec,
+            stagger: 0.04,
+            ease: 'power2.out',
+          }
+        );
+      } else {
+        gsap.set('.swarm-edge-base', { drawSVG: '100%' });
+      }
+
+      // Guard against headless edge cases where plugin isn't needed under reduced motion
+      void MotionPathPlugin;
+      for (const edge of SWARM_EDGES) {
+        const pathEl = pathRefs.current[edge.id];
+        const packetEl = packetRefs.current[edge.id];
+        if (!pathEl || !packetEl) continue;
+
+        const tween = gsap.to(packetEl, {
+          motionPath: {
+            path: pathEl,
+            align: pathEl,
+            alignOrigin: [0.5, 0.5],
+          },
+          duration: 1,
+          ease: 'none',
+          paused: true,
+        });
+        packetTweensRef.current[edge.id] = tween;
+      }
+    },
+    { scope: stageRef, dependencies: [scenario.id, reducedMotion] }
   );
-  const timer = useTimeout();
 
-  const inspected = AGENTS.find((a) => a.id === selectedAgent) ?? AGENTS[0];
+  // Sync 60fps packet progress cleanly with zero React state updates per frame
+  useEffect(() => {
+    return subscribeFrame(({ timeMs }) => {
+      const durationMs = Math.max(1, scenario.durationMs);
+      const activeByEdge = new Map<string, { progress: number; color: string }>();
 
-  const reset = () => {
-    timer.cancel();
-    setIsRunning(false);
-    setNodeStates(IDLE_STATES);
-    setActiveEdges([]);
-    setEventLine('Ready. Dispatch swarm or inspect any node on the graph.');
-  };
-
-  const dispatchSwarm = () => {
-    if (isRunning) return;
-    triggerSound('pop');
-    setIsRunning(true);
-    const frames = buildSequence(mode);
-
-    const step = (index: number) => {
-      const frame = frames[index];
-      if (!frame) return;
-      setNodeStates(frame.states);
-      setActiveEdges(frame.edges);
-      setEventLine(frame.event);
-
-      if (frame.done) {
-        triggerSound('confirm');
-        setIsRunning(false);
-        return;
+      if (!reducedMotion && timeMs < durationMs) {
+        for (const ev of scenario.events) {
+          if (!ev.edgeId) continue;
+          const evDuration = Math.max(1, ev.durationMs);
+          if (ev.atMs <= timeMs && timeMs < ev.atMs + evDuration) {
+            const rawProgress = (timeMs - ev.atMs) / evDuration;
+            activeByEdge.set(ev.edgeId, {
+              progress: Math.max(0, Math.min(1, rawProgress)),
+              color: LAB_STATE_META[ev.resultingState].color,
+            });
+          }
+        }
       }
 
-      const next = frames[index + 1];
-      if (next) {
-        const delay = reducedMotion ? 160 : next.delayMs - frame.delayMs;
-        timer.schedule(() => step(index + 1), delay);
+      for (const edge of SWARM_EDGES) {
+        const packetEl = packetRefs.current[edge.id];
+        const tween = packetTweensRef.current[edge.id];
+        if (!packetEl) continue;
+
+        const active = activeByEdge.get(edge.id);
+        if (active && tween) {
+          tween.progress(active.progress);
+          packetEl.style.opacity = '1';
+          packetEl.style.color = active.color;
+        } else {
+          packetEl.style.opacity = '0';
+        }
       }
-    };
+    });
+  }, [reducedMotion, scenario, subscribeFrame]);
 
-    step(0);
-  };
+  const activeNode = snapshot.state.nodes[selectedNodeId];
+  const activeNodeMeta =
+    SWARM_NODES.find((node) => node.id === selectedNodeId) ?? SWARM_NODES[0];
+  const activeNodeStateMeta = LAB_STATE_META[activeNode.state];
 
-  return (
-    <div className="space-y-5">
-      {/* Minimal mode selector with layoutId hairline glide */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272A] pb-3">
-        <div
-          role="group"
-          aria-label="Swarm execution topology"
-          className="flex items-center gap-4 font-mono text-[11px]"
-        >
-          {MODES.map((item) => {
-            const active = mode === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                disabled={isRunning}
-                aria-pressed={active}
-                onClick={() => {
-                  triggerSound('tick');
-                  setMode(item.id);
-                  setNodeStates(IDLE_STATES);
-                  setActiveEdges([]);
-                  setEventLine(`Topology set to ${item.label.toLowerCase()}: ${item.desc}.`);
-                }}
-                className={`relative cursor-pointer pb-1 tracking-[0.08em] transition-colors disabled:opacity-50 ${
-                  active ? 'text-[#F4F4F5]' : 'text-[#A1A1AA] hover:text-[#D4D4D8]'
-                }`}
-              >
-                {item.label}
-                {active ? (
-                  <motion.span
-                    layoutId="swarm-mode-indicator"
-                    transition={{
-                      duration: reducedMotion ? 0 : MOTION_DURATION.standard,
-                      ease: MOTION_EASE.primary,
-                    }}
-                    className="absolute inset-x-0 -bottom-[13px] h-[1.5px] bg-[#A6B8A0]"
-                  />
-                ) : null}
-              </button>
-            );
-          })}
-        </div>
+  const nodeHistory = snapshot.reachedEvents.filter(
+    (ev) => ev.source === selectedNodeId || ev.destination === selectedNodeId
+  );
 
-        <div className="flex items-center gap-3 font-mono text-[11px]">
-          <button
-            type="button"
-            disabled={isRunning}
-            onClick={dispatchSwarm}
-            className="cursor-pointer text-[#A6B8A0] transition-colors hover:text-[#F4F4F5] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {isRunning ? '[ DISPATCHING... ]' : '[ DISPATCH SWARM ]'}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              triggerSound('tick');
-              reset();
-            }}
-            className="cursor-pointer text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]"
-          >
-            RESET
-          </button>
-        </div>
+  const visibleNodes = SWARM_NODES.filter(
+    (node) => scenario.id === 'recovery' || node.id !== 'monitor'
+  );
+
+  const stage = (
+    <div ref={stageRef} className="space-y-3">
+      {/* Stage Status Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#A1A1AA]">
+        <span>TOPOLOGY: 720x300 VECTOR GRAPH</span>
+        {snapshot.state.activeShards.length > 0 ? (
+          <span className="text-[#A6B8A0]">
+            SHARDS: {snapshot.state.activeShards.join(' | ')}
+          </span>
+        ) : (
+          <span>CLICK NODE TO INSPECT STATE &amp; MESSAGES</span>
+        )}
       </div>
 
-      {/* Pure vector architectural topology — zero boxes, kinetic signal paths */}
-      <div className="relative py-1">
+      {/* Desktop Graph (720x300 coordinate system) */}
+      <div className="relative hidden aspect-[720/300] w-full overflow-hidden border border-[#27272A] bg-[#09090B] md:block">
+        {/* Corner precision alignment ticks */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2 left-2 h-2 w-2 border-t border-l border-[#3F3F46]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2 right-2 h-2 w-2 border-t border-r border-[#3F3F46]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2 left-2 h-2 w-2 border-b border-l border-[#3F3F46]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2 bottom-2 h-2 w-2 border-r border-b border-[#3F3F46]"
+        />
+
+        {/* SVG Vector Connector Layer */}
         <svg
-          viewBox="0 0 480 168"
-          className="h-auto w-full select-none"
-          role="img"
-          aria-label="Swarm multi-agent topology connecting coordinator, architect, builder, verifier, and shared board"
+          viewBox="0 0 720 300"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
         >
-          {/* Base structural hairlines */}
-          {EDGES.map((edge) => {
-            const isHighlighted =
-              activeEdges.includes(edge.id) ||
-              edge.from === selectedAgent ||
-              edge.to === selectedAgent;
-            const isHot = activeEdges.includes(edge.id);
+          <defs>
+            <filter id={`${markerUid}-packet-glow`} x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {SWARM_EDGES.map((edge) => {
+            if (edge.kind === 'recovery' && scenario.id !== 'recovery') {
+              return null;
+            }
+            const edgeState = snapshot.state.activeEdgeStates[edge.id];
+            const isSelectedEdge =
+              edge.from === selectedNodeId || edge.to === selectedNodeId;
+            const strokeColor = edgeState
+              ? LAB_STATE_META[edgeState].color
+              : isSelectedEdge
+                ? '#3F3F46'
+                : '#27272A';
 
             return (
               <g key={edge.id}>
                 <path
+                  ref={(el) => {
+                    pathRefs.current[edge.id] = el;
+                  }}
+                  id={`swarm-path-${edge.id}`}
                   d={edge.d}
                   fill="none"
-                  stroke={isHighlighted ? '#A6B8A0' : '#27272A'}
-                  strokeOpacity={isHot ? 0.9 : isHighlighted ? 0.45 : 0.9}
-                  strokeWidth={isHot ? 1.35 : 1}
-                />
-                {isHot && !reducedMotion ? (
-                  <motion.path
-                    d={edge.d}
-                    fill="none"
-                    stroke="#F4F4F5"
-                    strokeWidth={1.6}
-                    strokeDasharray="10 170"
-                    initial={{ strokeDashoffset: 180, opacity: 0.95 }}
-                    animate={{ strokeDashoffset: 0, opacity: 0.95 }}
-                    transition={{
-                      duration: 0.72,
-                      repeat: Infinity,
-                      ease: 'linear',
-                    }}
-                  />
-                ) : null}
-              </g>
-            );
-          })}
-
-          {/* Interactive minimalist nodes */}
-          {AGENTS.map((agent) => {
-            const st = nodeStates[agent.id];
-            const isSelected = selectedAgent === agent.id;
-            const dotFill =
-              st === 'done'
-                ? '#A6B8A0'
-                : st === 'active'
-                  ? '#F4F4F5'
-                  : st === 'stalled'
-                    ? '#D4D4D8'
-                    : isSelected
-                      ? '#A6B8A0'
-                      : '#A1A1AA';
-
-            return (
-              <g
-                key={agent.id}
-                onClick={() => {
-                  triggerSound('tick');
-                  setSelectedAgent(agent.id);
-                }}
-                className="cursor-pointer"
-              >
-                {/* Quiet selection ring */}
-                <circle
-                  cx={agent.x}
-                  cy={agent.y}
-                  r={isSelected || st === 'active' ? 11 : 8}
-                  fill="#09090B"
-                  stroke={
-                    st === 'done' || isSelected
-                      ? '#A6B8A0'
-                      : st === 'active'
-                        ? '#F4F4F5'
-                        : '#27272A'
-                  }
-                  strokeWidth={isSelected || st === 'active' ? 1.25 : 1}
+                  stroke={strokeColor}
+                  strokeWidth={edgeState ? 1.5 : 1}
+                  strokeOpacity={edgeState ? 0.88 : isSelectedEdge ? 0.9 : 0.72}
+                  strokeDasharray={edge.kind === 'recovery' ? '4 4' : undefined}
+                  className="swarm-edge-base transition-colors duration-200"
                 />
 
-                {/* Subtle pulse ring only while actively working */}
-                {st === 'active' && !reducedMotion ? (
-                  <motion.circle
-                    cx={agent.x}
-                    cy={agent.y}
-                    r={11}
-                    fill="none"
-                    stroke="#A6B8A0"
-                    strokeWidth={1}
-                    initial={{ scale: 1, opacity: 0.7 }}
-                    animate={{ scale: 1.75, opacity: 0 }}
-                    transition={{ duration: 0.95, repeat: Infinity, ease: 'easeOut' }}
-                    style={{ transformOrigin: `${agent.x}px ${agent.y}px` }}
-                  />
-                ) : null}
-
-                <circle cx={agent.x} cy={agent.y} r={3} fill={dotFill} />
-
-                <text
-                  x={agent.x}
-                  y={agent.y + 22}
-                  textAnchor="middle"
-                  fill={st === 'done' || isSelected ? '#F4F4F5' : '#A1A1AA'}
-                  fontSize="8.5"
-                  fontFamily="var(--font-jetbrains-mono), monospace"
-                  letterSpacing="0.09em"
+                {/* Kinetic Packet driven at 60fps by MotionPathPlugin */}
+                <g
+                  ref={(el) => {
+                    packetRefs.current[edge.id] = el;
+                  }}
+                  data-packet-edge={edge.id}
+                  style={{ opacity: 0, color: '#91B8D6' }}
+                  filter={`url(#${markerUid}-packet-glow)`}
                 >
-                  {agent.label}
-                </text>
+                  <circle r="4" fill="currentColor" />
+                  <circle r="1.6" fill="#F4F4F5" />
+                </g>
               </g>
             );
           })}
         </svg>
 
-        {/* Keyboard-accessible node strip (zero visual clutter, hairline chips) */}
-        <div
-          role="group"
-          aria-label="Inspect swarm node"
-          className="mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[10px]"
-        >
-          {AGENTS.map((agent) => {
-            const st = nodeStates[agent.id];
-            const active = selectedAgent === agent.id;
-            return (
+        {/* Semantic Interactive HTML Nodes anchored in graph coordinates */}
+        {visibleNodes.map((meta) => {
+          const runtime = snapshot.state.nodes[meta.id];
+          const stateMeta = LAB_STATE_META[runtime.state];
+          const isSelected = selectedNodeId === meta.id;
+
+          return (
+            <button
+              key={meta.id}
+              type="button"
+              data-testid={`swarm-node-${meta.id}`}
+              data-node-state={runtime.state}
+              aria-pressed={isSelected}
+              onClick={() => {
+                triggerSound('tick');
+                setSelectedNodeId(meta.id);
+                setInspectorTab('node');
+              }}
+              style={{
+                left: `${(meta.x / 720) * 100}%`,
+                top: `${(meta.y / 300) * 100}%`,
+                borderColor: isSelected
+                  ? '#A6B8A0'
+                  : runtime.state === 'idle'
+                    ? '#27272A'
+                    : stateMeta.color,
+              }}
+              className="group absolute z-20 flex w-[138px] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col border bg-[#111113] text-left transition-colors duration-150 lg:w-[148px]"
+            >
+              {/* Left 2px semantic status indicator strip */}
+              <span
+                aria-hidden="true"
+                style={{ backgroundColor: stateMeta.color }}
+                className="absolute inset-y-0 left-0 w-[2px]"
+              />
+
+              <div className="flex items-center justify-between gap-1 px-2.5 pt-1.5 pb-1 pl-3">
+                <span className="truncate text-[10px] font-medium tracking-[0.06em] text-[#F4F4F5]">
+                  {meta.label}
+                </span>
+                <span
+                  style={{ color: stateMeta.color }}
+                  className="shrink-0 text-[10px]"
+                  aria-label={stateMeta.label}
+                >
+                  {stateMeta.symbol}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-1 border-t border-[#27272A] px-2.5 py-1 pl-3 text-[9px] text-[#A1A1AA]">
+                <span className="truncate">{runtime.workspace}</span>
+                <span
+                  style={{ color: stateMeta.color }}
+                  className="shrink-0 uppercase tracking-[0.05em]"
+                >
+                  {stateMeta.label}
+                </span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Mobile / Narrow Vertical Flow Reflow (<md) */}
+      <div className="space-y-2 md:hidden" data-testid="swarm-mobile-flow">
+        {visibleNodes.map((meta, idx) => {
+          const runtime = snapshot.state.nodes[meta.id];
+          const stateMeta = LAB_STATE_META[runtime.state];
+          const isSelected = selectedNodeId === meta.id;
+
+          return (
+            <div key={meta.id} className="space-y-1.5">
               <button
-                key={agent.id}
                 type="button"
-                data-node-status={st}
-                aria-pressed={active}
+                aria-pressed={isSelected}
+                data-mobile-node-state={runtime.state}
                 onClick={() => {
                   triggerSound('tick');
-                  setSelectedAgent(agent.id);
+                  setSelectedNodeId(meta.id);
+                  setInspectorTab('node');
                 }}
-                className={`cursor-pointer tracking-[0.06em] transition-colors ${
-                  active
-                    ? 'text-[#A6B8A0]'
-                    : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
-                }`}
+                style={{
+                  borderColor: isSelected ? '#A6B8A0' : stateMeta.color,
+                }}
+                className="relative flex w-full cursor-pointer items-center justify-between border bg-[#111113] px-3 py-2.5 pl-4 text-left"
               >
-                @{agent.id}
-                <span className="ml-1 text-[9.5px] text-[#A1A1AA]">
-                  [{st}]
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: stateMeta.color }}
+                  className="absolute inset-y-0 left-0 w-[2px]"
+                />
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium tracking-[0.06em] text-[#F4F4F5]">
+                    {meta.label}{' '}
+                    <span className="text-[#A1A1AA]">({meta.roleTitle})</span>
+                  </p>
+                  <p className="truncate text-[10px] text-[#A1A1AA]">
+                    {runtime.workspace} · {runtime.task}
+                  </p>
+                </div>
+                <span
+                  style={{ color: stateMeta.color }}
+                  className="ml-2 shrink-0 text-[10px] uppercase tracking-[0.06em]"
+                >
+                  {stateMeta.symbol} {stateMeta.label}
                 </span>
               </button>
-            );
-          })}
-        </div>
+              {idx < visibleNodes.length - 1 ? (
+                <div
+                  aria-hidden="true"
+                  className="flex justify-center text-[10px] text-[#3F3F46]"
+                >
+                  ↓
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
       </div>
 
-      {/* Hairline node inspector + live @mention board readout */}
-      <div className="space-y-2 border-t border-[#27272A] pt-3.5 font-mono text-[11px]">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 text-[#D4D4D8]">
-          <span>
-            <span className="text-[#A6B8A0]">@{inspected.id}</span> · workspace:{' '}
-            <span className="text-[#F4F4F5]">{inspected.workspace}</span>
-          </span>
-          <span className="text-[#A1A1AA]">{inspected.summary}</span>
-        </div>
-
-        <div className="min-h-[20px] overflow-hidden text-[#D4D4D8]">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={eventLine}
-              aria-live="polite"
-              data-testid="swarm-board-trace"
-              initial={reducedMotion ? false : { opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
-              transition={{
-                duration: reducedMotion ? 0 : MOTION_DURATION.micro,
-                ease: MOTION_EASE.primary,
-              }}
-              className="truncate text-[11px] text-[#A6B8A0]"
-            >
-              <span className="mr-2 text-[#A1A1AA]" aria-hidden="true">
-                &gt;
+      {/* State Legend Bar (non-color symbols + semantic colors) */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[9.5px] uppercase tracking-[0.08em] text-[#A1A1AA]">
+        {(
+          ['idle', 'running', 'completed', 'stalled', 'recovering'] as const
+        ).map((key) => {
+          const item = LAB_STATE_META[key];
+          return (
+            <span key={key} className="inline-flex items-center gap-1.5">
+              <span style={{ color: item.color }} aria-hidden="true">
+                {item.symbol}
               </span>
-              {eventLine}
-            </motion.p>
-          </AnimatePresence>
-        </div>
+              <span>{item.label}</span>
+            </span>
+          );
+        })}
       </div>
     </div>
+  );
+
+  const inspector = (
+    <div className="flex h-full flex-col justify-between gap-4">
+      <div className="space-y-3">
+        {/* Inspector Sub-Tabs: Node vs Shared Board */}
+        <div className="flex items-center justify-between border-b border-[#27272A] pb-2 text-[10.5px] uppercase tracking-[0.08em]">
+          <div className="flex gap-4">
+            <button
+              type="button"
+              aria-pressed={inspectorTab === 'node'}
+              onClick={() => {
+                triggerSound('tick');
+                setInspectorTab('node');
+              }}
+              className={`cursor-pointer ${
+                inspectorTab === 'node'
+                  ? 'text-[#A6B8A0]'
+                  : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+              }`}
+            >
+              NODE INSPECTOR
+            </button>
+            <button
+              type="button"
+              aria-pressed={inspectorTab === 'board'}
+              onClick={() => {
+                triggerSound('tick');
+                setInspectorTab('board');
+              }}
+              className={`cursor-pointer ${
+                inspectorTab === 'board'
+                  ? 'text-[#A6B8A0]'
+                  : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+              }`}
+            >
+              BOARD FEED ({snapshot.state.boardMessages.length})
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          {inspectorTab === 'node' ? (
+            <motion.div
+              key={`node-${selectedNodeId}`}
+              data-testid="swarm-node-inspector"
+              initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: reducedMotion ? 0 : LAB_TIMING.inspectorFadeSec }}
+              className="space-y-3"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <div>
+                  <p className="text-[12px] font-medium text-[#F4F4F5]">
+                    @{activeNodeMeta.id}
+                  </p>
+                  <p className="text-[10.5px] text-[#A1A1AA]">
+                    Role: {activeNodeMeta.roleTitle}
+                  </p>
+                </div>
+                <span
+                  style={{
+                    color: activeNodeStateMeta.color,
+                    backgroundColor: activeNodeStateMeta.bgTint,
+                    borderColor: activeNodeStateMeta.color,
+                  }}
+                  className="border px-2 py-0.5 text-[10px] uppercase tracking-[0.06em]"
+                >
+                  {activeNodeStateMeta.symbol} {activeNodeStateMeta.label}
+                </span>
+              </div>
+
+              <dl className="divide-y divide-[#27272A] border-y border-[#27272A] text-[11px]">
+                <div className="flex items-baseline justify-between gap-3 py-2">
+                  <dt className="text-[#A1A1AA]">WORKSPACE</dt>
+                  <dd className="text-[#D4D4D8]">{activeNode.workspace}</dd>
+                </div>
+                <div className="space-y-1 py-2">
+                  <dt className="text-[#A1A1AA]">ASSIGNED TASK</dt>
+                  <dd className="font-sans text-[12.5px] leading-[1.5] text-[#F4F4F5]">
+                    {activeNode.task}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="space-y-1.5">
+                <p className="text-[10px] uppercase tracking-[0.08em] text-[#A1A1AA]">
+                  RECENT NODE EVENTS ({nodeHistory.length})
+                </p>
+                {nodeHistory.length === 0 ? (
+                  <p className="text-[11px] text-[#A1A1AA]">
+                    No events dispatched for @{selectedNodeId} yet.
+                  </p>
+                ) : (
+                  <ul className="max-h-36 space-y-1.5 overflow-y-auto text-[10.5px]">
+                    {nodeHistory.map((ev) => (
+                      <li
+                        key={ev.id}
+                        className="border-l border-[#27272A] pl-2.5 text-[#D4D4D8]"
+                      >
+                        <span className="mr-1.5 text-[#A1A1AA] tabular-nums">
+                          {formatSimTime(ev.atMs)}
+                        </span>
+                        {ev.summary}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="board-feed"
+              data-testid="swarm-board-feed"
+              initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: reducedMotion ? 0 : LAB_TIMING.inspectorFadeSec }}
+              className="space-y-2"
+            >
+              {snapshot.state.boardMessages.length === 0 ? (
+                <p className="text-[11px] text-[#A1A1AA]">
+                  Shared @mention board is empty at 00:00.00.
+                </p>
+              ) : (
+                <ul className="max-h-60 space-y-2 overflow-y-auto text-[11px]">
+                  {snapshot.state.boardMessages.map((msg) => {
+                    const meta = LAB_STATE_META[msg.state];
+                    return (
+                      <li key={msg.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            triggerSound('tick');
+                            setSelectedNodeId(msg.from);
+                            setInspectorTab('node');
+                          }}
+                          className="w-full cursor-pointer border border-[#27272A] bg-[#09090B] px-2.5 py-2 text-left transition-colors hover:border-[#A6B8A0]"
+                        >
+                          <div className="flex items-center justify-between text-[10px]">
+                            <span style={{ color: meta.color }}>
+                              @{msg.from} -&gt; @{msg.to}
+                            </span>
+                            <span className="text-[#A1A1AA] tabular-nums">
+                              {formatSimTime(msg.atMs)}
+                            </span>
+                          </div>
+                          <p className="mt-1 font-sans text-[12px] text-[#D4D4D8]">
+                            {msg.text}
+                          </p>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+
+  return (
+    <LabShell
+      project={project}
+      scenarios={SWARM_SCENARIOS}
+      activeScenarioId={scenarioId}
+      onSelectScenario={(id) => setScenarioId(id as SwarmScenarioId)}
+      scenario={scenario}
+      player={player}
+      stage={stage}
+      inspector={inspector}
+      onClose={onClose}
+      reducedMotion={reducedMotion}
+      stageMeta={`ACTIVE NODES: ${visibleNodes.length}`}
+    />
   );
 }

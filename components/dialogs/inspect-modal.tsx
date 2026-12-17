@@ -24,6 +24,7 @@ const STACK_ITEMS = [
   'React 19 + Strict TypeScript',
   'Tailwind CSS v4 (Semantic Design Tokens)',
   'Framer Motion (Quiet Intelligence Motion System)',
+  'GSAP 3 + DrawSVG & MotionPath (Lazy-Loaded Terminal Intelligence Lab)',
   'Native <dialog> Top-Layer Architecture + Web Audio API',
 ] as const;
 
