@@ -54,3 +54,8 @@
 - **Context:** The owner updated the personal display identity from "Mister Oinam" (`~/misteroinam`) to **Core Oinam** (`coreoinam`) and directed the 8-node AI lattice logo to animate continuously in a calm loop.
 - **Decision:** Updated centralized identity/metadata strings in `lib/site-config.ts`, updated `HeroEntrance` to render `coreoinam` cleanly, and updated `AiBrandSymbol` with a restrained `3.6s` sequential node-and-lattice pulse loop that pauses in hidden tabs (`visibilitychange`) and renders statically under `prefers-reduced-motion: reduce`.
 - **Trade-off:** Kept `hello@misteroinam.dev` unchanged until the owner confirms a new email domain rather than inventing an unverified address.
+
+## ADR-012: Project I — Autonomous Dot Delivery via RAF Bézier Driver & Local Hex Occlusion
+- **Context:** Directive V4.0 introduces a signature autonomous micro-drone that emerges from behind the 8-node neural logo, transports the lowercase `i` dot in `Core Oinam` onto its exact Instrument Serif position, and returns behind the logo.
+- **Decision:** Keep the literal semantic `<h1>Core Oinam</h1>` intact with a calibrated temporary dot mask during detachment, add a `#09090B` hexagonal occlusion polygon inside `AiBrandSymbol` (`z-20`) so the `z-10` drone physically clears and enters the logo without a rectangular patch, and run cubic Bézier flight + gravity release through a `requestAnimationFrame` DOM-transform driver (`use-drone-mission.ts`) with zero per-frame React state updates and zero added dependencies.
+- **Trade-off:** Uses empirical Instrument Serif glyph-box ratios calibrated in Chromium rather than custom font path parsing, keeping bundle overhead tiny and text selection/accessibility 100% native.

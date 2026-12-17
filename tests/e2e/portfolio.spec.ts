@@ -324,7 +324,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
-    // Under reduced motion, ambient loops disable into static reduced mode
+    // Under reduced motion, ambient loops and drone missions disable cleanly
     await expect(page.getByTestId('steam-icon-index')).toHaveAttribute(
       'data-steam-mode',
       'reduced'
@@ -333,6 +333,15 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
       'data-logo-mode',
       'reduced'
     );
+    const hero = page.getByTestId('hero-assembly');
+    await page.waitForTimeout(950);
+    await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
+    await expect(hero).toHaveAttribute('data-missions-completed', '0');
+    await expect(page.getByTestId('drone-flight-layer')).toHaveCount(0);
+    await page
+      .getByRole('button', { name: /replay autonomous assembly animation/i })
+      .click();
+    await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
 
     // First tap on Telegram opens placeholder immediately (never gated behind hover reveal)
     await page.getByRole('button', { name: /telegram/i }).click();
@@ -466,6 +475,163 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     expect(savedPath).toBeTruthy();
     if (savedPath) {
       fs.copyFileSync(savedPath, path.join(VIDEO_DIR, 'motion-showcase.webm'));
+    }
+  });
+
+  test('Project I: autonomous drone delivers lowercase i dot on load & refresh, replays via logo click/keyboard, prevents overlap, and conceals cleanly', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/');
+
+    const hero = page.getByTestId('hero-assembly');
+    const heading = page.getByRole('heading', { level: 1, name: 'Core Oinam' });
+
+    // 1. Concealed before activation (after 400ms hero settle, before 750ms drone launch)
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(420);
+    await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
+    await expect(page.getByTestId('drone-flight-layer')).toHaveCount(0);
+    const boxBefore = await heading.boundingBox();
+
+    // 2. Initial arrival mission executes automatically and completes cleanly
+    await expect(hero).toHaveAttribute('data-missions-completed', '1', {
+      timeout: 5000,
+    });
+    await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
+    await expect(hero).toHaveAttribute('data-dot-detached', 'false');
+    await expect(page.getByTestId('drone-flight-layer')).toHaveCount(0);
+    await expect(page.getByTestId('identity-i-dot-mask')).toHaveCount(0);
+
+    // Heading dimensions & position never shifted
+    const boxAfter = await heading.boundingBox();
+    expect(boxAfter?.x).toBeCloseTo(boxBefore!.x, 0);
+    expect(boxAfter?.y).toBeCloseTo(boxBefore!.y, 0);
+    expect(boxAfter?.width).toBeCloseTo(boxBefore!.width, 0);
+
+    // 3. Browser refresh triggers automatic initial delivery again
+    await page.reload();
+    await expect(hero).toHaveAttribute('data-missions-completed', '1', {
+      timeout: 5000,
+    });
+
+    // 4. Logo click replays delivery & ignores overlapping rapid clicks
+    const logoBtn = page.getByRole('button', {
+      name: /replay autonomous assembly animation/i,
+    });
+    await logoBtn.click();
+    await expect(hero).not.toHaveAttribute('data-drone-phase', 'DOCKED');
+    await expect(page.getByTestId('autonomous-drone')).toHaveCount(1);
+    // Rapid second click during flight is ignored (no overlapping mission)
+    await logoBtn.click();
+    await expect(page.getByTestId('autonomous-drone')).toHaveCount(1);
+    await expect(hero).toHaveAttribute('data-missions-completed', '2', {
+      timeout: 4000,
+    });
+    await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
+
+    // 5. Keyboard activation on focused logo replays cleanly
+    await logoBtn.focus();
+    await page.keyboard.press('Enter');
+    await expect(hero).toHaveAttribute('data-missions-completed', '3', {
+      timeout: 4000,
+    });
+    await expect(hero).toHaveAttribute('data-dot-detached', 'false');
+  });
+
+  test('Project I: ambient maintenance mission runs at most once without removing dot, and interruptions always restore complete heading', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { __CORE_OINAM_IDLE_MS__?: number }).__CORE_OINAM_IDLE_MS__ = 3200;
+    });
+
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/');
+
+    const hero = page.getByTestId('hero-assembly');
+
+    // Initial delivery finishes (~2.65s), then ambient inspection fires once (~3.2s)
+    await expect(hero).toHaveAttribute('data-ambient-completed', 'true', {
+      timeout: 7000,
+    });
+    await expect(hero).toHaveAttribute('data-dot-detached', 'false');
+    await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
+
+    // Interruption check: launch user replay then immediately open Ctrl+K dialog
+    await page
+      .getByRole('button', { name: /replay autonomous assembly animation/i })
+      .click();
+    await expect(hero).not.toHaveAttribute('data-drone-phase', 'DOCKED');
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('dialog[open]')).toBeVisible();
+    await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
+    await expect(hero).toHaveAttribute('data-dot-detached', 'false');
+    await expect(page.getByTestId('identity-i-dot-mask')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+
+    // Interruption check: viewport resize mid-flight cancels safely & restores complete heading
+    await page
+      .getByRole('button', { name: /replay autonomous assembly animation/i })
+      .click();
+    await expect(hero).not.toHaveAttribute('data-drone-phase', 'DOCKED');
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
+    await expect(hero).toHaveAttribute('data-dot-detached', 'false');
+  });
+
+  test('Project I: captures mid-flight hero screenshot and real browser recording of Autonomous Dot Delivery', async ({
+    browser,
+  }) => {
+    fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+    fs.mkdirSync(VIDEO_DIR, { recursive: true });
+
+    const context = await browser.newContext({
+      viewport: { width: 1366, height: 768 },
+      recordVideo: {
+        dir: VIDEO_DIR,
+        size: { width: 1366, height: 768 },
+      },
+    });
+
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const hero = page.getByTestId('hero-assembly');
+    // Wait for initial automatic delivery to complete
+    await expect(hero).toHaveAttribute('data-missions-completed', '1', {
+      timeout: 5000,
+    });
+    await page.waitForTimeout(350);
+
+    // Trigger logo replay and capture an exact mid-flight hover/outbound frame
+    const logoBtn = page.getByRole('button', {
+      name: /replay autonomous assembly animation/i,
+    });
+    await logoBtn.click();
+    await expect(hero).toHaveAttribute('data-drone-phase', /OUTBOUND|HOVERING/, {
+      timeout: 2000,
+    });
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, 'project-i-drone-midflight-1366x768.png'),
+      fullPage: false,
+    });
+
+    await expect(hero).toHaveAttribute('data-missions-completed', '2', {
+      timeout: 4000,
+    });
+    await page.waitForTimeout(450);
+
+    const video = page.video();
+    await context.close();
+    const savedPath = await video?.path();
+    expect(savedPath).toBeTruthy();
+    if (savedPath) {
+      fs.copyFileSync(
+        savedPath,
+        path.join(VIDEO_DIR, 'autonomous-dot-delivery.webm')
+      );
     }
   });
 });

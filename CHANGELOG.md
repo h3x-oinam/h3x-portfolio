@@ -2,6 +2,16 @@
 
 All notable changes to the **Mister Oinam** personal digital workspace are documented in this file.
 
+## [0.4.0] - 2026-12-17
+
+### Added
+- **Project I — Autonomous Dot Delivery:** Ultra-minimal geometric micro-drone (`components/identity/autonomous-drone.tsx`) emerging from a concealed `#09090B` hexagonal docking station behind the neural logo, transporting and placing the calibrated lowercase `i` dot in `Core Oinam` along distinct outbound/return cubic Bézier trajectories (`1.9s` delivery, `1.46s` ambient inspection), with zero per-frame React re-renders.
+- Dynamic hero-local coordinate tracking (`hooks/use-flight-geometry.ts`) via `document.fonts.ready` and `ResizeObserver`, plus interruptible mission state machine (`hooks/use-drone-mission.ts`) supporting initial/refresh load, logo click/tap/keyboard replay (`aria-label="Replay autonomous assembly animation"`), one-time `35s` ambient inspection, and safe interruption recovery.
+- Unit tests (`tests/unit/drone-config.test.ts`) and Playwright E2E regression tests + real browser recording (`autonomous-dot-delivery.webm`).
+
+### Changed
+- Renamed personal display identity from Mister Oinam (`~/misteroinam`) to **Core Oinam** (`coreoinam`) and enabled calm continuous looping on the 8-node neural symbol (`3.6s`) and Steam Reveal navigation icons (`3.4s`) per owner direction.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

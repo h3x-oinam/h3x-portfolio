@@ -119,3 +119,35 @@ Four visually cohesive geometric SVG icons (`24×24` viewBox, `15px` display siz
 ## 9. Prohibited Patterns
 
 Matrix rain, full-screen loaders, scroll hijacking, custom cursors, constant logo rotation, continuous floating/bouncing icons, literal smoke/particle effects, neon glow, excessive blur, repetitive typewriter effects, oversized animated headlines, or layout-shifting hovers.
+
+---
+
+## 10. Project I — Autonomous Dot Delivery (V4.0)
+
+**Creative Direction:** Ambient Autonomy × Quiet Intelligence  
+**Motto:** *Invisible when idle. Intelligent when active. Precise by design.*
+
+### Micro-Drone Design (`components/identity/autonomous-drone.tsx`)
+- Ultra-minimal 5-primitive geometric vector SVG (`24×14` viewBox, `18px` desktop / `14px` compact mobile, `0.95–1.0px` stroke, `#A6B8A0` primary sage chassis + thruster fins, `#A1A1AA` outriggers, `#F4F4F5` miniature optical core).
+- Zero robotic arms, claws, wires, propellers, smoke, trails, shadows, or automatic audio.
+- Completely unmounted/invisible when `DOCKED`.
+
+### Concealed Docking Station (`components/identity/ai-brand-symbol.tsx`)
+- Uses a canvas-matched `#09090B` hexagonal occlusion polygon directly behind the 8-node lattice strokes inside the `z-20` neural logo button.
+- The `z-10` flight layer passes physically behind the `z-20` logo without any visible rectangular patch, creating continuous spatial departure from and return to the lower-right lattice perimeter.
+
+### Typographic Dot Precision (`lib/drone-config.ts`, `hooks/use-flight-geometry.ts`)
+- Preserves literal semantic `<h1>Core Oinam</h1>` typography, kerning, width, text selection, and assistive technology output.
+- Empirically calibrated against Chromium `Instrument Serif` rasterization (`dotCenterXRatio = 0.49`, `dotCenterYRatio = 0.145`, `dotDiameterRatio = 0.107`).
+- Visual dot mask (`#09090B`, `maskTopRatio = 0.02`, `maskHeightRatio = 0.24`) mounts strictly during delivery detachment (`PREPARING` → `DELIVERING`) and unmounts immediately upon landing or cancellation—guaranteeing zero missing or duplicate dots.
+
+### Mission State Machine & Triggers (`hooks/use-drone-mission.ts`)
+- States: `DOCKED` → `PREPARING` → `EMERGING` → `OUTBOUND` → `HOVERING` → `DELIVERING` / `INSPECTING` → `RETURNING` → `DOCKING` → `DOCKED`.
+- Driven via `requestAnimationFrame` direct DOM transforms (`translate3d` + `rotate` + `scale` + `opacity`) on refs for zero per-frame React re-renders.
+- **Timings:** Delivery `1900ms` (with `750ms` initial delay); ambient inspection `1460ms`. Distinct cubic Bézier outbound and return curves with clamped `±5.5°` directional tilt and `easeInQuad` vertical payload release.
+- **Activations:**
+  1. Initial arrival & browser refresh (`initial-delivery`, once per document load).
+  2. Neural logo click, tap, or keyboard activation (`user-delivery`, `aria-label="Replay autonomous assembly animation"`, overlapping clicks ignored).
+  3. One-time ambient maintenance inspection (`ambient-inspection`, after `35s` continuous idle, inspects completed `i` without hiding the dot).
+- **Interruption Rules:** Automatically cancels and restores the complete heading on open dialog, hidden tab, hero leaving viewport, scroll/typing during automatic missions, viewport resize mid-flight, or `prefers-reduced-motion: reduce`.
+

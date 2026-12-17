@@ -71,6 +71,12 @@ export function AiBrandSymbol({ className = 'h-7 w-7' }: AiBrandSymbolProps) {
         reducedMotion ? 'reduced' : shouldLoop ? 'loop' : 'paused'
       }
     >
+      {/* Canvas-matched local docking occlusion polygon (conceals micro-drone behind logo without rectangular patch) */}
+      <polygon
+        points="16,4 26.5,10 26.5,22 16,28 5.5,22 5.5,10"
+        fill="#09090B"
+      />
+
       {/* Outer neural lattice edges */}
       <motion.path
         d="M16 4L26.5 10V22L16 28L5.5 22V10L16 4Z"
