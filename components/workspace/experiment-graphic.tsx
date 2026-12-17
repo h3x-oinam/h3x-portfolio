@@ -34,7 +34,7 @@ export function ExperimentGraphic({ kind }: ExperimentGraphicProps) {
       data-graphic-mode={reducedMotion ? 'reduced' : 'loop'}
       data-anim-paused={isHidden ? 'true' : 'false'}
       aria-hidden="true"
-      className="relative flex h-[56px] w-[70px] shrink-0 items-center justify-center sm:h-[60px] sm:w-[76px]"
+      className="relative flex h-[48px] w-[56px] shrink-0 items-center justify-center min-[380px]:h-[56px] min-[380px]:w-[70px] sm:h-[58px] sm:w-[74px]"
     >
       {kind === 'swarm-orchestrator' ? (
         <svg

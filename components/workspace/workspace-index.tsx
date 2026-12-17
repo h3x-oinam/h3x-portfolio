@@ -141,7 +141,7 @@ export function WorkspaceIndex({
               {/* Clean Macroscope-inspired inline cards strictly inside the 58ch workspace width */}
               <ul
                 data-testid="experiments-list"
-                className="space-y-2.5"
+                className="space-y-2"
               >
                 {activeExperiments.map((project) => {
                   const isPreviewActive = activePreviewId === project.id;
@@ -162,7 +162,7 @@ export function WorkspaceIndex({
                             onPreviewChange(null);
                           }
                         }}
-                        className={`group flex w-full cursor-pointer items-center gap-3.5 border px-3 py-2.5 text-left transition-all duration-200 motion-safe:hover:-translate-x-0.5 sm:gap-4 sm:px-4 sm:py-3 ${
+                        className={`group flex w-full cursor-pointer items-center gap-2.5 border px-2.5 py-2 text-left transition-all duration-200 motion-safe:hover:-translate-x-0.5 min-[380px]:gap-3.5 min-[380px]:px-3 sm:gap-4 sm:px-4 sm:py-2.5 ${
                           isPreviewActive
                             ? 'border-[#A6B8A0]/50 bg-[#111113]'
                             : 'border-[#27272A]/90 bg-[#09090B] hover:border-[#A6B8A0]/45 hover:bg-[#111113]'

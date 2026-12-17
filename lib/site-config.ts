@@ -64,6 +64,34 @@ export const SITE_CONFIG = {
   },
   changelog: [
     {
+      version: '0.7.0',
+      date: '2026-12-17',
+      summary: 'Macroscope-inspired inline SVG experiment cards replacing modal dialogs.',
+      highlights: [
+        'Replaced heavy experiment modal dialogs and GSAP simulation runners with compact inline cards inside ./workspace/experiments/.',
+        'Authored three pure CSS and inline SVG loops (Swarm Orchestrator orbits, MCP radar sweep, MD Directive pulse emitter) honoring prefers-reduced-motion and hidden-tab pause.',
+        'Tightened copy to concise 1 to 2 line descriptions focused on Core Oinam multi-agent workflows.',
+      ],
+    },
+    {
+      version: '0.4.0',
+      date: '2026-12-17',
+      summary: 'Core Oinam identity refresh and Project I Autonomous Dot Delivery.',
+      highlights: [
+        'Renamed display identity to Core Oinam (coreoinam) and added concealed hexagonal docking behind the looping neural brand symbol.',
+        'Implemented RAF cubic Bezier micro-drone dot delivery for the lowercase i glyph with logo replay and automatic ambient inspection.',
+      ],
+    },
+    {
+      version: '0.3.0',
+      date: '2026-12-17',
+      summary: 'Quiet Intelligence motion system and ambient Steam Reveal navigation.',
+      highlights: [
+        'Added staggered looping 24x24 Steam Reveal icons above the 4-item primary navigation with zero layout shift.',
+        'Introduced one-time IntersectionObserver activation for the Personal Manifest footer and context-aware background code crossfades.',
+      ],
+    },
+    {
       version: '0.2.0',
       date: '2026-12-17',
       summary: 'Terminal Editorial redesign and production architecture baseline.',
