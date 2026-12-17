@@ -18,8 +18,8 @@ export interface ChangelogEntry {
 }
 
 export const SITE_CONFIG = {
-  workspacePath: 'coreoinam',
-  name: 'Core Oinam',
+  workspacePath: 'h3xoinam',
+  name: 'H3X Oinam',
   descriptor: 'BUILDER / AI-NATIVE / EXPLORER',
   bio: 'Building at the intersection of artificial intelligence, technology, design and human curiosity.',
   email: {
@@ -53,22 +53,22 @@ export const SITE_CONFIG = {
       'Building with AI.',
     ] as const,
   },
-  copyright: '© 2026 Core Oinam',
+  copyright: '© 2026 H3X Oinam',
   eofMarker: 'EOF_',
   buildDate: process.env.NEXT_PUBLIC_BUILD_DATE || null,
   metadata: {
-    title: 'Core Oinam | Builder, AI-Native, Explorer',
+    title: 'H3X Oinam | Builder, AI-Native, Explorer',
     description:
-      'Personal digital workspace of Core Oinam: building at the intersection of artificial intelligence, technology, design, and human curiosity.',
+      'Personal digital workspace of H3X Oinam: building at the intersection of artificial intelligence, technology, design, and human curiosity.',
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   },
   changelog: [
     {
       version: '0.3.0',
       date: '2026-12-17',
-      summary: 'Core Oinam identity, autonomous motion, and inline concept cards.',
+      summary: 'H3X Oinam identity, autonomous motion, and inline concept cards.',
       highlights: [
-        'Established the Core Oinam identity with an original 8-node lattice symbol and autonomous micro-drone dot delivery.',
+        'Established the H3X Oinam identity with an original 8-node lattice symbol and autonomous micro-drone dot delivery.',
         'Introduced ambient Steam Reveal navigation cues and context-aware background code crossfades with full reduced-motion parity.',
         'Crafted three inline SVG concept cards (Swarm Orchestrator, MCP x Skill Runtime, MD Directive Engine) directly inside ./workspace/experiments/.',
       ],

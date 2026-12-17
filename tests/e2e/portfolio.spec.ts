@@ -14,8 +14,8 @@ const TARGET_VIEWPORTS = [
   { name: 'ultrawide-3440x1440', width: 3440, height: 1440, minH1: 36, maxH1: 41 },
 ] as const;
 
-test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite', () => {
-  test('renders Terminal Editorial identity, exact 4-item navigation, and Personal Manifest footer without legacy relics', async ({
+test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite', () => {
+  test('renders Terminal Editorial identity, inline pixel-art droid, exact 4-item navigation, and Personal Manifest footer without legacy relics', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -25,9 +25,24 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
 
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { level: 1, name: 'Core Oinam' })).toBeVisible();
+    const heading = page.getByRole('heading', { level: 1, name: 'H3X Oinam' });
+    await expect(heading).toBeVisible();
+    const droid = page.getByTestId('identity-droid');
+    await expect(droid).toBeVisible();
+
+    const h1Box = await heading.boundingBox();
+    const droidBox = await droid.boundingBox();
+    expect(h1Box).not.toBeNull();
+    expect(droidBox).not.toBeNull();
+    expect(droidBox!.height).toBeGreaterThanOrEqual(38);
+    expect(droidBox!.height).toBeLessThanOrEqual(50);
+    expect(droidBox!.x).toBeGreaterThanOrEqual(h1Box!.x + h1Box!.width + 6);
+    expect(droidBox!.x).toBeLessThanOrEqual(h1Box!.x + h1Box!.width + 16);
+    expect(droidBox!.y + droidBox!.height).toBeGreaterThan(h1Box!.y);
+    expect(droidBox!.y).toBeLessThan(h1Box!.y + h1Box!.height);
+
     await expect(page.getByTestId('ai-brand-symbol')).toHaveAttribute('data-logo-mode', 'loop');
-    await expect(page.getByText('coreoinam', { exact: true })).toBeVisible();
+    await expect(page.getByText('h3xoinam', { exact: true })).toBeVisible();
     await expect(page.getByText('BUILDER / AI-NATIVE / EXPLORER')).toBeVisible();
     await expect(
       page.getByText('Building at the intersection of artificial intelligence, technology, design and human curiosity.')
@@ -469,7 +484,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.goto('/');
 
     const hero = page.getByTestId('hero-assembly');
-    const heading = page.getByRole('heading', { level: 1, name: 'Core Oinam' });
+    const heading = page.getByRole('heading', { level: 1, name: 'H3X Oinam' });
 
     // 1. Concealed before activation (after 400ms hero settle, before 750ms drone launch)
     await page.evaluate(() => document.fonts.ready);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   HERO_CHOREOGRAPHY,
@@ -55,7 +56,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
   const isFlightActive = mission.phase !== 'DOCKED';
   const dotDiameter = geometry?.dotDiameter ?? 3.4;
 
-  // Split "Core Oinam" cleanly around the lowercase "i" while preserving exact semantic text
+  // Split "H3X Oinam" cleanly around the lowercase "i" while preserving exact semantic text
   const name = SITE_CONFIG.name;
   const iIndex = name.indexOf('i');
   const beforeI = iIndex >= 0 ? name.slice(0, iIndex) : name;
@@ -123,49 +124,63 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
       </div>
 
       <div className="relative z-0 space-y-2.5">
-        <motion.h1
-          aria-label={SITE_CONFIG.name}
-          className="font-serif font-normal leading-[1.08] tracking-[-0.01em] text-[#F4F4F5]"
-          style={{ fontSize: 'var(--text-identity)' }}
-          initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={
-            reducedMotion
-              ? { duration: 0 }
-              : {
-                  duration: MOTION_DURATION.reveal,
-                  delay: HERO_CHOREOGRAPHY.identityDelay,
-                  ease: MOTION_EASE.primary,
-                }
-          }
-        >
-          {iIndex >= 0 ? (
-            <>
-              {beforeI}
-              <span
-                ref={iGlyphRef}
-                data-testid="identity-i-glyph"
-                className="relative inline-block"
-              >
-                i
-                {mission.dotDetached ? (
-                  <span
-                    aria-hidden="true"
-                    data-testid="identity-i-dot-mask"
-                    style={{
-                      top: `${INSTRUMENT_SERIF_I_METRICS.maskTopRatio * 100}%`,
-                      height: `${INSTRUMENT_SERIF_I_METRICS.maskHeightRatio * 100}%`,
-                    }}
-                    className="pointer-events-none absolute -inset-x-[1.5px] bg-[#09090B]"
-                  />
-                ) : null}
-              </span>
-              {afterI}
-            </>
-          ) : (
-            name
-          )}
-        </motion.h1>
+        <div className="inline-flex flex-wrap items-end gap-x-2.5 gap-y-1">
+          <motion.h1
+            aria-label={SITE_CONFIG.name}
+            className="font-serif font-normal leading-[1.08] tracking-[-0.005em] text-[#F4F4F5]"
+            style={{ fontSize: 'var(--text-identity)' }}
+            initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : {
+                    duration: MOTION_DURATION.reveal,
+                    delay: HERO_CHOREOGRAPHY.identityDelay,
+                    ease: MOTION_EASE.primary,
+                  }
+            }
+          >
+            {iIndex >= 0 ? (
+              <>
+                {beforeI}
+                <span
+                  ref={iGlyphRef}
+                  data-testid="identity-i-glyph"
+                  className="relative inline-block"
+                >
+                  i
+                  {mission.dotDetached ? (
+                    <span
+                      aria-hidden="true"
+                      data-testid="identity-i-dot-mask"
+                      style={{
+                        top: `${INSTRUMENT_SERIF_I_METRICS.maskTopRatio * 100}%`,
+                        height: `${INSTRUMENT_SERIF_I_METRICS.maskHeightRatio * 100}%`,
+                      }}
+                      className="pointer-events-none absolute -inset-x-[1.5px] bg-[#09090B]"
+                    />
+                  ) : null}
+                </span>
+                {afterI}
+              </>
+            ) : (
+              name
+            )}
+          </motion.h1>
+
+          <Image
+            src="/assets/h3x-oinam-droid.png"
+            alt="H3X Oinam pixel-art droid"
+            width={514}
+            height={565}
+            unoptimized
+            priority
+            data-testid="identity-droid"
+            style={{ imageRendering: 'pixelated' }}
+            className="mb-0.5 h-[40px] w-auto shrink-0 select-none sm:h-[44px] lg:h-[46px]"
+          />
+        </div>
 
         <motion.p
           className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#A6B8A0] sm:text-[12px]"

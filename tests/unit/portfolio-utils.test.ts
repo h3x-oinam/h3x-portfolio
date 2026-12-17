@@ -48,7 +48,7 @@ describe('portfolio-utils & data integrity', () => {
     assert.equal(getProjectById(PROJECTS, 'does-not-exist'), undefined);
   });
 
-  test('getVisibleProjects returns the 3 modern Core Oinam agentic experiments', () => {
+  test('getVisibleProjects returns the 3 modern H3X Oinam agentic experiments', () => {
     const featured = getVisibleProjects(PROJECTS, false);
     const all = getVisibleProjects(PROJECTS, true);
     assert.equal(featured.length, 3);
