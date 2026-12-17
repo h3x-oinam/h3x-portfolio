@@ -80,8 +80,8 @@
 - **Trade-off:** Introducing `gsap` and `@gsap/react` increases lazy chunk weight for experiment dialogs in exchange for smooth path construction and frame-accurate packet scrubbing; homepage load time stays unaffected.
 
 
-## ADR-016 — Remove Heavy Experiment Modals in Favor of Minimalistic Inline SVG Cards
+## ADR-016 — Compact Inline SVG Concept Cards in Place of Experiment Modals
 
-- **Decision:** Remove `ProjectModal`, `LabShell`, interactive timeline simulations, `ContextualPreview`, and the `gsap` / `@gsap/react` packages completely. Replace them with three compact, inline Macroscope-inspired editorial cards directly inside `experiments/` (`components/workspace/workspace-index.tsx` + `components/workspace/experiment-graphic.tsx`), each strictly bounded within the existing `58ch` column (`70×56px`–`76×60px` pure SVG/CSS micro-animation + `JetBrains Mono` title + 1–2 line plain-English summary).
-- **Rationale:** Owner review compared our large modal boxes unfavorably against Macroscope's calm, compact cards (*"the image should tell it all, and a tiny bit of text — no dialogue box"*). Moving purely to CSS `@keyframes` inline SVGs drops JS weight back to near zero, eliminates overlay fatigue, preserves `CodeBackdrop` hover crossfades, and honors `prefers-reduced-motion` + `visibilitychange` natively.
-- **Trade-off:** Interactive multi-step playback, timeline scrubbing, and node inspection are intentionally traded for instant visual scannability and editorial quietness.
+- **Decision:** Replace modal experiment overlays (`ProjectModal`, `LabShell`, interactive timeline simulations, `ContextualPreview`, and `gsap` / `@gsap/react`) with three compact inline concept cards directly inside `experiments/` (`components/workspace/workspace-index.tsx` + `components/workspace/experiment-graphic.tsx`), each strictly bounded within the existing `58ch` column (`56×48px`–`74×58px` pure SVG/CSS micro-animation + `JetBrains Mono` title + 1–2 line plain-English summary).
+- **Rationale:** Keeping all three concepts directly visible inline removes dialog fatigue, drops unnecessary JS animation weight back to near zero, preserves `CodeBackdrop` hover crossfades, and honors `prefers-reduced-motion` + `visibilitychange` natively.
+- **Trade-off:** Interactive multi-step playback and node scrubbing are traded for instant visual scannability and editorial quietness.

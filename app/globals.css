@@ -109,7 +109,7 @@ dialog.terminal-dialog::backdrop {
   }
 }
 
-/* Inline Macroscope-inspired SVG micro-animations for ./workspace/experiments/ */
+/* Inline SVG micro-animations for ./workspace/experiments/ */
 @keyframes exp-swarm-orbit-cw {
   to {
     transform: rotate(1turn);

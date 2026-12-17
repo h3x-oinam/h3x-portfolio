@@ -138,7 +138,7 @@ export function WorkspaceIndex({
                 </span>
               </div>
 
-              {/* Clean Macroscope-inspired inline cards strictly inside the 58ch workspace width */}
+              {/* Compact inline concept cards inside the 58ch workspace column */}
               <ul
                 data-testid="experiments-list"
                 className="space-y-2"

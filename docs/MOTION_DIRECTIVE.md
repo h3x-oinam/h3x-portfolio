@@ -155,7 +155,7 @@ Matrix rain, full-screen loaders, scroll hijacking, custom cursors, constant log
 
 ## 11. Minimalistic Inline Experiment Micro-Animations
 
-Inside `$ ls ./workspace -> experiments/`, each concept renders inline directly within the `58ch` column (no oversized experiment modals), pairing a concise 1–2 line summary with a `70×56px`–`76×60px` pure SVG + CSS `@keyframes` graphic (`components/workspace/experiment-graphic.tsx`, inspired by Macroscope's calm looping motifs):
+Inside `$ ls ./workspace -> experiments/`, each concept renders inline directly within the `58ch` column (no oversized experiment modals), pairing a concise 1–2 line summary with a `56×48px`–`74×58px` pure SVG + CSS `@keyframes` graphic (`components/workspace/experiment-graphic.tsx`):
 
 - **Swarm Orchestrator:** Counter-rotating concentric micro-agent rings (`18s` outer clockwise, `24s` inner counter-clockwise, staggered opacity pulses) orbiting a central coordinator dot.
 - **MCP × Skill Runtime:** `6s` linear radial radar sweep arm with SVG sector gradient and `1.5s`-staggered quadrant pings (`cubic-bezier(0.16, 1, 0.3, 1)`).

@@ -64,50 +64,30 @@ export const SITE_CONFIG = {
   },
   changelog: [
     {
-      version: '0.7.0',
-      date: '2026-12-17',
-      summary: 'Macroscope-inspired inline SVG experiment cards replacing modal dialogs.',
-      highlights: [
-        'Replaced heavy experiment modal dialogs and GSAP simulation runners with compact inline cards inside ./workspace/experiments/.',
-        'Authored three pure CSS and inline SVG loops (Swarm Orchestrator orbits, MCP radar sweep, MD Directive pulse emitter) honoring prefers-reduced-motion and hidden-tab pause.',
-        'Tightened copy to concise 1 to 2 line descriptions focused on Core Oinam multi-agent workflows.',
-      ],
-    },
-    {
-      version: '0.4.0',
-      date: '2026-12-17',
-      summary: 'Core Oinam identity refresh and Project I Autonomous Dot Delivery.',
-      highlights: [
-        'Renamed display identity to Core Oinam (coreoinam) and added concealed hexagonal docking behind the looping neural brand symbol.',
-        'Implemented RAF cubic Bezier micro-drone dot delivery for the lowercase i glyph with logo replay and automatic ambient inspection.',
-      ],
-    },
-    {
       version: '0.3.0',
       date: '2026-12-17',
-      summary: 'Quiet Intelligence motion system and ambient Steam Reveal navigation.',
+      summary: 'Core Oinam identity, autonomous motion, and inline concept cards.',
       highlights: [
-        'Added staggered looping 24x24 Steam Reveal icons above the 4-item primary navigation with zero layout shift.',
-        'Introduced one-time IntersectionObserver activation for the Personal Manifest footer and context-aware background code crossfades.',
+        'Established the Core Oinam identity with an original 8-node lattice symbol and autonomous micro-drone dot delivery.',
+        'Introduced ambient Steam Reveal navigation cues and context-aware background code crossfades with full reduced-motion parity.',
+        'Crafted three inline SVG concept cards (Swarm Orchestrator, MCP x Skill Runtime, MD Directive Engine) directly inside ./workspace/experiments/.',
       ],
     },
     {
       version: '0.2.0',
       date: '2026-12-17',
-      summary: 'Terminal Editorial redesign and production architecture baseline.',
+      summary: 'Terminal Editorial design system and static-first architecture.',
       highlights: [
-        'Introduced Terminal Editorial design tokens, restrained responsive Instrument Serif typography, and original geometric AI symbol.',
-        'Replaced AMA and telemetry footer with Personal Manifest footer and honest availability placeholders.',
-        'Migrated dialogs to native <dialog> with centralized modal state, focus containment, and keyboard-accessible experiments.',
-        'Upgraded framework baseline to Next.js 16, Bun workflow, throttled Web Audio cleanup, and automated tests.',
+        'Defined semantic palette tokens, restrained Instrument Serif, Inter, and JetBrains Mono typography, and square hairline geometry.',
+        'Built the $ ls ./workspace layout, Personal Manifest footer, Cmd/Ctrl+K command index, native <dialog> utilities, and optional Web Audio feedback.',
       ],
     },
     {
       version: '0.1.0',
       date: '2026-12-16',
-      summary: 'Initial interactive portfolio prototype baseline.',
+      summary: 'Initial workspace foundation.',
       highlights: [
-        'Implemented five interactive UI experiments (Construct, Flip Tip, Hot Slice, Impossible Toggle, Make It Pop).',
+        'Set up the static-first Next.js and TypeScript workspace structure and initial editorial layout exploration.',
       ],
     },
   ] satisfies ChangelogEntry[],

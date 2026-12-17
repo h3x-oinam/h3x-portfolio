@@ -27,7 +27,7 @@ components/
     navigation-icon.tsx  # Four optically consistent 24x24 SVGs (Index, Email, Telegram, X)
     primary-nav.tsx      # Exact 4-item nav with session-once staggered Steam Reveal & hover/focus
   workspace/
-    workspace-index.tsx  # $ ls ./workspace index with Macroscope-inspired inline experiment cards
+    workspace-index.tsx  # $ ls ./workspace index with compact inline experiment cards
     experiment-graphic.tsx # Pure CSS-animated 88x70 SVG micro-graphics (Swarm, MCP Radar, Directive Emitter)
   dialogs/
     modal-dialog.tsx     # Shared native <dialog> wrapper (showModal, light dismiss fallback, scroll containment)
