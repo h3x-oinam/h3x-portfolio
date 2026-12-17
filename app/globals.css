@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #09090B;
+  --color-surface: #111113;
+  --color-fg-primary: #F4F4F5;
+  --color-fg-secondary: #D4D4D8;
+  --color-fg-muted: #A1A1AA;
+  --color-accent-syntax: #A6B8A0;
+  --color-border-structural: #27272A;
+}
+
+:root {
+  --text-identity: clamp(1.625rem, 1.55rem + 0.52vw, 2.5rem);
+  --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-dialog: 220ms;
+}
+
+@layer base {
+  html {
+    background-color: #09090B;
+    color: #F4F4F5;
+    color-scheme: dark;
+    scrollbar-color: #27272A #09090B;
+    scrollbar-width: thin;
+  }
+
+  body {
+    background-color: #09090B;
+    color: #F4F4F5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    scrollbar-color: #27272A #09090B;
+    scrollbar-width: thin;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #09090B;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #27272A;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #3F3F46;
+  }
+
+  ::selection {
+    background-color: rgba(166, 184, 160, 0.24);
+    color: #F4F4F5;
+  }
+
+  :focus-visible {
+    outline: 2px solid #A6B8A0;
+    outline-offset: 3px;
+  }
+}
+
+/* Native <dialog> modal scroll containment and Quiet Intelligence reveal */
+dialog.terminal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.terminal-dialog::backdrop {
+  background-color: rgba(9, 9, 11, 0.82);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.terminal-dialog[open] {
+    transition:
+      opacity var(--duration-dialog) var(--ease-quiet),
+      transform var(--duration-dialog) var(--ease-quiet);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.terminal-dialog[open] {
+      opacity: 0;
+      transform: translateY(6px) scale(0.985);
+    }
+  }
+
+  dialog.terminal-dialog::backdrop {
+    transition: background-color var(--duration-dialog) var(--ease-quiet);
+  }
+
+  @starting-style {
+    dialog.terminal-dialog::backdrop {
+      background-color: rgba(9, 9, 11, 0);
+    }
+  }
+}
+
+/* Inline SVG micro-animations for ./workspace/experiments/ */
+@keyframes exp-swarm-orbit-cw {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes exp-swarm-orbit-ccw {
+  to {
+    transform: rotate(-1turn);
+  }
+}
+
+@keyframes exp-swarm-pulse {
+  0%, 100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes exp-radar-sweep {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes exp-radar-blip {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  1.2% {
+    opacity: 1;
+    transform: scale(1.42);
+  }
+  6% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  48% {
+    opacity: 0.42;
+    transform: scale(0.95);
+  }
+  88% {
+    opacity: 0.14;
+    transform: scale(0.88);
+  }
+  98%, 100% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+}
+
+@keyframes exp-emitter-turn {
+  0%, 2% {
+    transform: rotate(0deg);
+    opacity: 0.78;
+  }
+  8%, 25% {
+    transform: rotate(90deg);
+    opacity: 1;
+  }
+  33%, 50% {
+    transform: rotate(180deg);
+    opacity: 0.84;
+  }
+  58%, 75% {
+    transform: rotate(270deg);
+    opacity: 1;
+  }
+  83%, 100% {
+    transform: rotate(1turn);
+    opacity: 0.78;
+  }
+}
+
+@keyframes exp-ripple-push {
+  0% {
+    transform: scale(0.44);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.88;
+  }
+  42% {
+    transform: scale(1);
+    opacity: 0.62;
+  }
+  78%, 100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.exp-origin-center {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.exp-self-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.exp-swarm-ring-outer {
+  animation: exp-swarm-orbit-cw 18s linear infinite;
+}
+
+.exp-swarm-ring-inner {
+  animation: exp-swarm-orbit-ccw 24s linear infinite;
+}
+
+.exp-swarm-dot {
+  animation: exp-swarm-pulse 4.8s ease-in-out infinite;
+}
+
+.exp-radar-arm {
+  animation: exp-radar-sweep 6s linear infinite;
+}
+
+.exp-radar-blip {
+  opacity: 0;
+  animation: exp-radar-blip 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.exp-emitter-core {
+  animation: exp-emitter-turn 9.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.exp-ripple-ring {
+  opacity: 0;
+  animation: exp-ripple-push 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+[data-anim-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-swarm-ring-outer,
+  .exp-swarm-ring-inner,
+  .exp-swarm-dot,
+  .exp-radar-arm,
+  .exp-radar-blip,
+  .exp-emitter-core,
+  .exp-ripple-ring {
+    animation: none !important;
+  }
+
+  .exp-radar-arm {
+    transform: rotate(42deg);
+  }
+
+  .exp-radar-blip {
+    opacity: 0;
+  }
+
+  .exp-radar-blip-primary {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+
+  .exp-ripple-primary {
+    opacity: 0.56;
+    transform: scale(1);
+  }
+
+  .exp-ripple-secondary {
+    opacity: 0;
+  }
+}

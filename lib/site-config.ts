@@ -1,0 +1,117 @@
+export type AvailabilityStatus = 'available' | 'coming-soon' | 'hidden';
+
+export interface ProfileChannel {
+  id: 'telegram' | 'x';
+  label: string;
+  status: AvailabilityStatus;
+  href?: string;
+  handle?: string;
+  placeholderTitle: string;
+  placeholderDetail: string;
+}
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  summary: string;
+  highlights: string[];
+}
+
+export const SITE_CONFIG = {
+  workspacePath: 'h3xoinam',
+  name: 'H3X Oinam',
+  descriptor: 'BUILDER / AI-NATIVE / EXPLORER',
+  bio: 'Building at the intersection of artificial intelligence, technology, design and human curiosity.',
+  email: {
+    label: 'EMAIL',
+    address: 'hello@misteroinam.dev',
+    status: 'available' as AvailabilityStatus,
+    // Pending final owner verification before production release
+    ownerVerified: false,
+  },
+  github: {
+    label: 'GITHUB',
+    href: 'https://github.com/h3x-oinam',
+    handle: '@h3x-oinam',
+    status: 'available' as AvailabilityStatus,
+  },
+  channels: [
+    {
+      id: 'telegram',
+      label: 'TELEGRAM',
+      status: 'coming-soon',
+      placeholderTitle: 'Telegram',
+      placeholderDetail: 'This profile is not available yet.',
+    },
+    {
+      id: 'x',
+      label: 'X',
+      status: 'coming-soon',
+      placeholderTitle: 'X',
+      placeholderDetail: 'This profile is not available yet.',
+    },
+  ] as readonly ProfileChannel[],
+  manifesto: {
+    label: '// PERSONAL MANIFEST',
+    lines: [
+      'Human by nature.',
+      'Curious by default.',
+      'Building with AI.',
+    ] as const,
+  },
+  copyright: '© 2026 H3X Oinam',
+  eofMarker: 'EOF_',
+  buildDate: process.env.NEXT_PUBLIC_BUILD_DATE || null,
+  metadata: {
+    title: 'H3X Oinam | Builder, AI-Native, Explorer',
+    description:
+      'Personal digital workspace of H3X Oinam: building at the intersection of artificial intelligence, technology, design, and human curiosity.',
+    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+  },
+  changelog: [
+    {
+      version: '0.3.0',
+      date: '2026-12-17',
+      summary: 'H3X Oinam identity, autonomous motion, and inline concept cards.',
+      highlights: [
+        'Established the H3X Oinam identity with an original 8-node lattice symbol and autonomous micro-drone dot delivery.',
+        'Introduced ambient Steam Reveal navigation cues and context-aware background code crossfades with full reduced-motion parity.',
+        'Crafted three inline SVG concept cards (Swarm Orchestrator, MCP x Skill Runtime, MD Directive Engine) directly inside ./workspace/experiments/.',
+      ],
+    },
+    {
+      version: '0.2.0',
+      date: '2026-12-17',
+      summary: 'Terminal Editorial design system and static-first architecture.',
+      highlights: [
+        'Defined semantic palette tokens, restrained Instrument Serif, Inter, and JetBrains Mono typography, and square hairline geometry.',
+        'Built the $ ls ./workspace layout, Personal Manifest footer, Cmd/Ctrl+K command index, native <dialog> utilities, and optional Web Audio feedback.',
+      ],
+    },
+    {
+      version: '0.1.0',
+      date: '2026-12-16',
+      summary: 'Initial workspace foundation.',
+      highlights: [
+        'Set up the static-first Next.js and TypeScript workspace structure and initial editorial layout exploration.',
+      ],
+    },
+  ] satisfies ChangelogEntry[],
+  decorativeCodeLines: [
+    '// build, experiment, explore',
+    '',
+    'const build = async () => {',
+    '  while (curiosity) {',
+    '    await imagine();',
+    '    await create();',
+    '    await iterate();',
+    '  }',
+    '};',
+    '',
+    'export const manifesto = {',
+    '  human: true,',
+    '  curious: true,',
+    '  withAI: true,',
+    '};',
+  ] as const,
+} as const;
