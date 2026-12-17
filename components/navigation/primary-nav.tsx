@@ -87,6 +87,164 @@ export function PrimaryNav({
     (c) => c.status !== 'hidden'
   );
 
+  type NavEntry =
+    | {
+        key: string;
+        kind: NavIconKind;
+        index: number;
+        element: React.ReactNode;
+      };
+
+  const secondaryEntries: NavEntry[] = [];
+  let nextIndex = 1;
+
+  if (SITE_CONFIG.github.status !== 'hidden') {
+    const githubIndex = nextIndex++;
+    secondaryEntries.push({
+      key: 'github',
+      kind: 'github',
+      index: githubIndex,
+      element:
+        SITE_CONFIG.github.status === 'available' && SITE_CONFIG.github.href ? (
+          <a
+            href={SITE_CONFIG.github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => triggerSound('tick')}
+            onPointerEnter={handlePointerEnter('github')}
+            onPointerLeave={handlePointerLeave('github')}
+            onFocus={() => setFocusedItem('github')}
+            onBlur={() =>
+              setFocusedItem((prev) => (prev === 'github' ? null : prev))
+            }
+            aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
+            className="inline-flex min-h-[44px] items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+          >
+            {SITE_CONFIG.github.label}
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              triggerSound('tick');
+              onOpenPlaceholder({
+                title: 'GitHub',
+                label: '// INITIALIZATION PENDING',
+                detail: 'This profile is not available yet.',
+              });
+            }}
+            onPointerEnter={handlePointerEnter('github')}
+            onPointerLeave={handlePointerLeave('github')}
+            onFocus={() => setFocusedItem('github')}
+            onBlur={() =>
+              setFocusedItem((prev) => (prev === 'github' ? null : prev))
+            }
+            aria-label={`${SITE_CONFIG.github.label} (coming soon)`}
+            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A1A1AA] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+          >
+            {SITE_CONFIG.github.label}
+          </button>
+        ),
+    });
+  }
+
+  if (SITE_CONFIG.email.status !== 'hidden') {
+    const emailIndex = nextIndex++;
+    secondaryEntries.push({
+      key: 'email',
+      kind: 'email',
+      index: emailIndex,
+      element:
+        SITE_CONFIG.email.status === 'available' ? (
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            onPointerEnter={handlePointerEnter('email')}
+            onPointerLeave={handlePointerLeave('email')}
+            onFocus={() => setFocusedItem('email')}
+            onBlur={() =>
+              setFocusedItem((prev) => (prev === 'email' ? null : prev))
+            }
+            aria-label={
+              copyState === 'copied'
+                ? `Copied email address ${SITE_CONFIG.email.address}`
+                : `Copy email address ${SITE_CONFIG.email.address}`
+            }
+            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+          >
+            {copyState === 'copied' ? (
+              <span className="text-[#A6B8A0]">COPIED ✓</span>
+            ) : (
+              SITE_CONFIG.email.label
+            )}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              triggerSound('tick');
+              onOpenPlaceholder({
+                title: 'Email',
+                label: '// INITIALIZATION PENDING',
+                detail: 'Direct email contact is not available yet.',
+              });
+            }}
+            onPointerEnter={handlePointerEnter('email')}
+            onPointerLeave={handlePointerLeave('email')}
+            onFocus={() => setFocusedItem('email')}
+            onBlur={() =>
+              setFocusedItem((prev) => (prev === 'email' ? null : prev))
+            }
+            aria-label={`${SITE_CONFIG.email.label} (coming soon)`}
+            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A1A1AA] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+          >
+            {SITE_CONFIG.email.label}
+          </button>
+        ),
+    });
+  }
+
+  for (const channel of visibleChannels) {
+    const channelIndex = nextIndex++;
+    secondaryEntries.push({
+      key: channel.id,
+      kind: channel.id,
+      index: channelIndex,
+      element:
+        channel.status === 'available' && channel.href ? (
+          <a
+            href={channel.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onPointerEnter={handlePointerEnter(channel.id)}
+            onPointerLeave={handlePointerLeave(channel.id)}
+            onFocus={() => setFocusedItem(channel.id)}
+            onBlur={() =>
+              setFocusedItem((prev) => (prev === channel.id ? null : prev))
+            }
+            className="inline-flex min-h-[44px] items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+          >
+            {channel.label}
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => handleChannelClick(channel)}
+            onPointerEnter={handlePointerEnter(channel.id)}
+            onPointerLeave={handlePointerLeave(channel.id)}
+            onFocus={() => setFocusedItem(channel.id)}
+            onBlur={() =>
+              setFocusedItem((prev) => (prev === channel.id ? null : prev))
+            }
+            aria-label={`${channel.label} (coming soon)`}
+            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A1A1AA] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+          >
+            {channel.label}
+          </button>
+        ),
+    });
+  }
+
   return (
     <div className="space-y-2 pt-4 sm:pt-5">
       <nav
@@ -119,73 +277,9 @@ export function PrimaryNav({
           </button>
         </span>
 
-        <span aria-hidden="true" className="select-none text-[#A1A1AA]/60">
-          ·
-        </span>
-
-        <span className="relative inline-flex items-center">
-          <SteamIcon
-            kind="github"
-            index={1}
-            active={isItemActive('github')}
-            pageVisible={pageVisible}
-          />
-          <a
-            href={SITE_CONFIG.github.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => triggerSound('tick')}
-            onPointerEnter={handlePointerEnter('github')}
-            onPointerLeave={handlePointerLeave('github')}
-            onFocus={() => setFocusedItem('github')}
-            onBlur={() =>
-              setFocusedItem((prev) => (prev === 'github' ? null : prev))
-            }
-            aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
-            className="inline-flex min-h-[44px] items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
-          >
-            {SITE_CONFIG.github.label}
-          </a>
-        </span>
-
-        <span aria-hidden="true" className="select-none text-[#A1A1AA]/60">
-          ·
-        </span>
-
-        <span className="relative inline-flex items-center">
-          <SteamIcon
-            kind="email"
-            index={2}
-            active={isItemActive('email')}
-            pageVisible={pageVisible}
-          />
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            onPointerEnter={handlePointerEnter('email')}
-            onPointerLeave={handlePointerLeave('email')}
-            onFocus={() => setFocusedItem('email')}
-            onBlur={() =>
-              setFocusedItem((prev) => (prev === 'email' ? null : prev))
-            }
-            aria-label={
-              copyState === 'copied'
-                ? `Copied email address ${SITE_CONFIG.email.address}`
-                : `Copy email address ${SITE_CONFIG.email.address}`
-            }
-            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
-          >
-            {copyState === 'copied' ? (
-              <span className="text-[#A6B8A0]">COPIED ✓</span>
-            ) : (
-              SITE_CONFIG.email.label
-            )}
-          </button>
-        </span>
-
-        {visibleChannels.map((channel, idx) => (
+        {secondaryEntries.map((entry) => (
           <span
-            key={channel.id}
+            key={entry.key}
             className="inline-flex items-center gap-1.5 min-[360px]:gap-2.5 sm:gap-3"
           >
             <span aria-hidden="true" className="select-none text-[#A1A1AA]/60">
@@ -193,46 +287,12 @@ export function PrimaryNav({
             </span>
             <span className="relative inline-flex items-center">
               <SteamIcon
-                kind={channel.id}
-                index={idx + 3}
-                active={isItemActive(channel.id)}
+                kind={entry.kind}
+                index={entry.index}
+                active={isItemActive(entry.kind)}
                 pageVisible={pageVisible}
               />
-              {channel.status === 'available' && channel.href ? (
-                <a
-                  href={channel.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onPointerEnter={handlePointerEnter(channel.id)}
-                  onPointerLeave={handlePointerLeave(channel.id)}
-                  onFocus={() => setFocusedItem(channel.id)}
-                  onBlur={() =>
-                    setFocusedItem((prev) =>
-                      prev === channel.id ? null : prev
-                    )
-                  }
-                  className="inline-flex min-h-[44px] items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
-                >
-                  {channel.label}
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => handleChannelClick(channel)}
-                  onPointerEnter={handlePointerEnter(channel.id)}
-                  onPointerLeave={handlePointerLeave(channel.id)}
-                  onFocus={() => setFocusedItem(channel.id)}
-                  onBlur={() =>
-                    setFocusedItem((prev) =>
-                      prev === channel.id ? null : prev
-                    )
-                  }
-                  aria-label={`${channel.label} (coming soon)`}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A1A1AA] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
-                >
-                  {channel.label}
-                </button>
-              )}
+              {entry.element}
             </span>
           </span>
         ))}

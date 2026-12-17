@@ -1,5 +1,6 @@
 import type {
   PortfolioProject,
+  WorkspaceDirectory,
   WorkspaceDirectoryId,
 } from './portfolio-data';
 
@@ -60,12 +61,25 @@ export function getProjectsByDirectory(
   );
 }
 
+export function isProjectCardVisible(project: PortfolioProject): boolean {
+  return (
+    project.publicationStatus === 'available' &&
+    project.demoStatus === 'available'
+  );
+}
+
+export function getVisibleDirectories(
+  directories: readonly WorkspaceDirectory[]
+): WorkspaceDirectory[] {
+  return directories.filter((dir) => dir.status !== 'hidden');
+}
+
 export function getAvailableDemoCount(
   projects: readonly PortfolioProject[],
   directory: WorkspaceDirectoryId
 ): number {
   return projects.filter(
     (project) =>
-      project.directory === directory && project.demoStatus === 'available'
+      project.directory === directory && isProjectCardVisible(project)
   ).length;
 }

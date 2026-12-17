@@ -11,6 +11,8 @@ import {
 import {
   getAvailableDemoCount,
   getProjectsByDirectory,
+  getVisibleDirectories,
+  isProjectCardVisible,
 } from '@/lib/portfolio-utils';
 import { useSound } from '@/components/shared/sound-provider';
 import { ExperimentGraphic } from './experiment-graphic';
@@ -34,10 +36,15 @@ export function WorkspaceIndex({
 }: WorkspaceIndexProps) {
   const { triggerSound } = useSound();
 
-  const experimentProjects = getProjectsByDirectory(PROJECTS, 'experiments');
-  const activeExperiments = experimentProjects.filter(
-    (project) => project.demoStatus === 'available'
+  const visibleDirectories = getVisibleDirectories(WORKSPACE_DIRECTORIES);
+  const experimentsDirectory = visibleDirectories.find(
+    (dir) => dir.id === 'experiments'
   );
+  const experimentProjects = getProjectsByDirectory(PROJECTS, 'experiments');
+  const activeExperiments =
+    experimentsDirectory?.status === 'available'
+      ? experimentProjects.filter(isProjectCardVisible)
+      : [];
 
   const handleDirectoryAction = (dir: WorkspaceDirectory) => {
     triggerSound('tick');
@@ -86,11 +93,14 @@ export function WorkspaceIndex({
       </div>
 
       <div className="border-t border-[#27272A]">
-        {WORKSPACE_DIRECTORIES.map((dir) => {
+        {visibleDirectories.map((dir) => {
           const isExperiments = dir.id === 'experiments';
-          const availableCount = getAvailableDemoCount(PROJECTS, dir.id);
+          const availableCount =
+            dir.status === 'available'
+              ? getAvailableDemoCount(PROJECTS, dir.id)
+              : 0;
 
-          if (!isExperiments) {
+          if (!isExperiments || dir.status !== 'available') {
             return (
               <div key={dir.id} className="border-b border-[#27272A]">
                 <button
@@ -108,7 +118,11 @@ export function WorkspaceIndex({
                     <span className="truncate">{dir.path}</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-3 text-[11px] tracking-[0.04em] text-[#A1A1AA]">
-                    <span>(coming soon)</span>
+                    <span>
+                      {dir.status === 'available'
+                        ? '(available)'
+                        : '(coming soon)'}
+                    </span>
                     <ArrowRight
                       size={13}
                       weight="light"

@@ -98,6 +98,7 @@ function PortfolioShellInner() {
   }, []);
 
   const handleCopyEmailFromPalette = useCallback(async () => {
+    if (SITE_CONFIG.email.status !== 'available') return;
     const ok = await copyTextToClipboard(SITE_CONFIG.email.address);
     if (ok) {
       triggerSound('confirm');

@@ -100,7 +100,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
         </div>
       ) : null}
 
-      <div className="relative z-0 min-w-0 space-y-5">
+      <div className="min-w-0 space-y-5">
         <div className="relative z-20 flex items-center gap-3">
           <button
             ref={logoRef}
@@ -208,40 +208,60 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
         </motion.p>
       </div>
 
-      <motion.div
-        className="relative z-0 justify-self-start sm:justify-self-end sm:self-end"
-        initial={reducedMotion ? false : { opacity: 0.9, y: subtleShift }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={
-          reducedMotion
-            ? { duration: 0 }
-            : {
-                duration: MOTION_DURATION.reveal,
-                delay: HERO_CHOREOGRAPHY.bioDelay,
-                ease: MOTION_EASE.primary,
-              }
-        }
-      >
-        <a
-          href={SITE_CONFIG.github.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
-          data-testid="github-profile-link"
-          className="group block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A6B8A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090B]"
+      {SITE_CONFIG.github.status !== 'hidden' ? (
+        <motion.div
+          className="relative z-0 justify-self-start sm:justify-self-end sm:self-end"
+          initial={reducedMotion ? false : { opacity: 0.9, y: subtleShift }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            reducedMotion
+              ? { duration: 0 }
+              : {
+                  duration: MOTION_DURATION.reveal,
+                  delay: HERO_CHOREOGRAPHY.bioDelay,
+                  ease: MOTION_EASE.primary,
+                }
+          }
         >
-          <Image
-            src="/assets/github-profile.jpg"
-            alt="H3X Oinam monochrome pixel-art workspace portrait"
-            width={1024}
-            height={1024}
-            unoptimized
-            priority
-            data-testid="github-profile-image"
-            className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
-          />
-        </a>
-      </motion.div>
+          {SITE_CONFIG.github.status === 'available' && SITE_CONFIG.github.href ? (
+            <a
+              href={SITE_CONFIG.github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
+              data-testid="github-profile-link"
+              className="group block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A6B8A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090B]"
+            >
+              <Image
+                src="/assets/github-profile.jpg"
+                alt="H3X Oinam monochrome pixel-art workspace portrait"
+                width={1024}
+                height={1024}
+                unoptimized
+                priority
+                data-testid="github-profile-image"
+                className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
+              />
+            </a>
+          ) : (
+            <div
+              data-testid="github-profile-coming-soon"
+              className="block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px]"
+            >
+              <Image
+                src="/assets/github-profile.jpg"
+                alt="H3X Oinam monochrome pixel-art workspace portrait"
+                width={1024}
+                height={1024}
+                unoptimized
+                priority
+                data-testid="github-profile-image"
+                className="block aspect-square h-auto w-full select-none"
+              />
+            </div>
+          )}
+        </motion.div>
+      ) : null}
     </header>
   );
 }

@@ -273,33 +273,89 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     );
   });
 
-  test('command palette supports Ctrl+K, filtering, Inspect Workspace, single-modal rule, and search reset', async ({
+  test('command palette supports Ctrl+K, filtering, ARIA scroll-into-view, Tab/Enter correctness, and reset on every close path', async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1366, height: 640 });
     await page.goto('/');
 
     await page.keyboard.press('Control+k');
     const dialog = page.locator('dialog[open]');
     await expect(dialog).toBeVisible();
 
-    const search = dialog.getByRole('textbox', { name: /filter workspace/i });
+    const search = dialog.getByRole('combobox', { name: /filter workspace/i });
     await expect(search).toBeFocused();
-    await search.fill('inspect workspace');
-    await expect(dialog.getByRole('option', { name: /inspect workspace/i })).toBeVisible();
+    await expect(search).toHaveAttribute('aria-controls', 'command-palette-listbox');
+    await expect(search).toHaveAttribute(
+      'aria-activedescendant',
+      'palette-option-project-swarm-orchestrator'
+    );
 
+    // Tabbing onto Close and pressing Enter must close cleanly without executing first option
+    await page.keyboard.press('Tab');
+    const closeBtn = dialog.getByRole('button', { name: /close command palette/i });
+    await expect(closeBtn).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(page.getByTestId('experiment-row-swarm-orchestrator')).toHaveAttribute(
+      'data-preview-active',
+      'false'
+    );
+
+    // Ctrl+K reset test: type a query, close via Ctrl+K, reopen cleanly with empty query
+    await page.keyboard.press('Control+k');
+    await expect(search).toBeFocused();
+    await search.fill('swarm');
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+
+    await page.keyboard.press('Control+k');
+    await expect(search).toHaveValue('');
+
+    // ArrowDown updates aria-activedescendant and keeps last option scrolled into view
+    await page.keyboard.press('ArrowDown');
+    await expect(search).toHaveAttribute(
+      'aria-activedescendant',
+      'palette-option-project-mcp-skill-runtime'
+    );
+    const totalOptions = await dialog.getByRole('option').count();
+    for (let i = 1; i < totalOptions - 1; i += 1) {
+      await page.keyboard.press('ArrowDown');
+    }
+    const lastOption = dialog.getByRole('option').last();
+    await expect(lastOption).toHaveAttribute('aria-selected', 'true');
+    const scrollCheck = await dialog.evaluate((el) => {
+      const scroller = el.querySelector('.overflow-y-auto') as HTMLElement | null;
+      const options = el.querySelectorAll('[role="option"]');
+      const last = options[options.length - 1] as HTMLElement | undefined;
+      if (!scroller || !last) return false;
+      const s = scroller.getBoundingClientRect();
+      const l = last.getBoundingClientRect();
+      return l.top >= s.top - 1 && l.bottom <= s.bottom + 1;
+    });
+    expect(scrollCheck).toBe(true);
+
+    // Pressing Enter while focused on a specific option button executes THAT option, not index 0
+    const changelogOption = dialog.getByRole('option', { name: /view changelog/i });
+    await changelogOption.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('dialog[open]')).toHaveCount(1);
     await expect(
-      page.locator('dialog[open]').getByRole('heading', { name: /architecture & design system/i })
+      page.locator('dialog[open]').getByRole('heading', { name: 'Changelog' })
     ).toBeVisible();
 
-    // Ctrl+K replaces current dialog instead of stacking two dialogs
+    // Ctrl+K replaces current dialog cleanly, then typing Inspect Workspace runs from input
     await page.keyboard.press('Control+k');
     await expect(page.locator('dialog[open]')).toHaveCount(1);
     const reopenedSearch = page
       .locator('dialog[open]')
-      .getByRole('textbox', { name: /filter workspace/i });
+      .getByRole('combobox', { name: /filter workspace/i });
     await expect(reopenedSearch).toHaveValue('');
+    await reopenedSearch.fill('inspect workspace');
+    await page.keyboard.press('Enter');
+    await expect(
+      page.locator('dialog[open]').getByRole('heading', { name: /architecture & design system/i })
+    ).toBeVisible();
 
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
@@ -339,7 +395,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await expect(page.locator('dialog[open]')).toBeVisible();
     await page
       .locator('dialog[open]')
-      .getByRole('textbox', { name: /filter workspace/i })
+      .getByRole('combobox', { name: /filter workspace/i })
       .fill('mcp');
     await page.keyboard.press('Enter');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
@@ -410,16 +466,43 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await expect(page.locator('dialog[open]')).toBeVisible();
     await page.keyboard.press('Escape');
 
-    // 200% zoom check on laptop viewport
-    await page.setViewportSize({ width: 1366, height: 768 });
-    await page.evaluate(() => {
-      document.documentElement.style.fontSize = '200%';
-    });
-
+    // True 200% browser-zoom equivalent (683x384 CSS viewport = 1366x768 at 200% zoom)
+    await page.setViewportSize({ width: 683, height: 384 });
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
     expect(hasOverflow).toBe(false);
+
+    // Check open dialogs also fit without horizontal overflow at 200% browser zoom
+    await page.keyboard.press('Control+k');
+    const paletteDialog = page.locator('dialog[open]');
+    await expect(paletteDialog).toBeVisible();
+    const paletteFits = await paletteDialog.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return (
+        el.scrollWidth <= el.clientWidth + 1 &&
+        r.left >= 0 &&
+        r.right <= window.innerWidth + 1 &&
+        r.height <= window.innerHeight + 1
+      );
+    });
+    expect(paletteFits).toBe(true);
+    await page.keyboard.press('Escape');
+
+    await page.getByRole('button', { name: 'Changelog' }).click();
+    const changelogDialog = page.locator('dialog[open]');
+    await expect(changelogDialog).toBeVisible();
+    const changelogFits = await changelogDialog.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return (
+        el.scrollWidth <= el.clientWidth + 1 &&
+        r.left >= 0 &&
+        r.right <= window.innerWidth + 1 &&
+        r.height <= window.innerHeight + 1
+      );
+    });
+    expect(changelogFits).toBe(true);
+    await page.keyboard.press('Escape');
   });
 
   test('captures verified idle and active interaction screenshots across all 6 target viewports', async ({
@@ -587,6 +670,32 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await logoBtn.click();
     await expect(hero).not.toHaveAttribute('data-drone-phase', 'DOCKED');
     await expect(page.getByTestId('autonomous-drone')).toHaveCount(1);
+
+    // Neural logo row (z-20) must sit in hero stacking context above drone-flight-layer (z-10)
+    const stackingValid = await page.evaluate(() => {
+      const heroEl = document.querySelector('[data-testid="hero-assembly"]');
+      const flightEl = document.querySelector('[data-testid="drone-flight-layer"]');
+      const logoBtnEl = document.querySelector(
+        'button[aria-label="Replay autonomous assembly animation"]'
+      );
+      const logoRow = logoBtnEl?.parentElement ?? null;
+      if (!heroEl || !flightEl || !logoRow) return false;
+
+      // Ensure no intermediate wrapper between heroEl and logoRow traps logoRow in a lower stacking context
+      let cur: HTMLElement | null = logoRow.parentElement;
+      while (cur && cur !== heroEl) {
+        const s = window.getComputedStyle(cur);
+        if (s.position !== 'static' && s.zIndex !== 'auto') {
+          return false;
+        }
+        cur = cur.parentElement;
+      }
+      const logoZ = Number(window.getComputedStyle(logoRow).zIndex);
+      const flightZ = Number(window.getComputedStyle(flightEl).zIndex);
+      return Number.isFinite(logoZ) && Number.isFinite(flightZ) && logoZ > flightZ;
+    });
+    expect(stackingValid).toBe(true);
+
     // Rapid second click during flight is ignored (no overlapping mission)
     await logoBtn.click();
     await expect(page.getByTestId('autonomous-drone')).toHaveCount(1);
