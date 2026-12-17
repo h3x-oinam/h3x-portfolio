@@ -1,7 +1,10 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
 import { useSound } from '@/components/shared/sound-provider';
 
 interface ManifestFooterProps {
@@ -14,13 +17,57 @@ export function ManifestFooter({
   onOpenChangelog,
 }: ManifestFooterProps) {
   const { soundEnabled, toggleSound, triggerSound } = useSound();
+  const reducedMotion = useReducedMotion();
+  const footerRef = useRef<HTMLElement>(null);
+  const [activated, setActivated] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el || activated) return;
+
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+      // Mark settled immediately without decorative animation under reduced motion
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActivated(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setActivated(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [activated, reducedMotion]);
 
   return (
-    <footer className="border-t border-[#27272A] pt-6">
+    <footer
+      ref={footerRef}
+      data-testid="manifest-footer"
+      data-footer-activated={activated ? 'true' : 'false'}
+      className="border-t border-[#27272A] pt-6"
+    >
       <div className="space-y-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
+        <motion.p
+          className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]"
+          animate={
+            activated && !reducedMotion
+              ? { opacity: [0.65, 1] }
+              : { opacity: 1 }
+          }
+          transition={{
+            duration: MOTION_DURATION.footerActivation,
+            ease: MOTION_EASE.primary,
+          }}
+        >
           {SITE_CONFIG.manifesto.label}
-        </p>
+        </motion.p>
         <p className="font-sans text-[14.5px] leading-[1.65] text-[#D4D4D8]">
           {SITE_CONFIG.manifesto.lines.map((line, idx) => (
             <span key={line} className="block sm:inline">
@@ -88,9 +135,22 @@ export function ManifestFooter({
 
           <span
             aria-hidden="true"
-            className="pl-1 font-mono text-[11px] tracking-[0.08em] text-[#A6B8A0]"
+            className="inline-flex items-baseline pl-1 font-mono text-[11px] tracking-[0.08em] text-[#A6B8A0]"
           >
-            {SITE_CONFIG.eofMarker}
+            <span>EOF</span>
+            <motion.span
+              animate={
+                activated && !reducedMotion
+                  ? { opacity: [1, 0.15, 1] }
+                  : { opacity: 1 }
+              }
+              transition={{
+                duration: MOTION_DURATION.footerActivation,
+                ease: MOTION_EASE.primary,
+              }}
+            >
+              _
+            </motion.span>
           </span>
         </div>
       </div>

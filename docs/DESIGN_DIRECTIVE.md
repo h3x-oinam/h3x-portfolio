@@ -60,7 +60,7 @@ The heading must establish identity quietly without overpowering the biography o
 ## Geometry, Motion & Accessibility
 
 - **Geometry:** Crisp `0px`–`2px` radii (`rounded-none` / `rounded-[2px]`), hairline `1px` structural borders (`#27272A`), 4px/8px spacing foundation.
-- **Motion:** Single library (`framer-motion`), wrapped in `<MotionConfig reducedMotion="user">`. Zero infinite loops. Micro-interactions `120–180ms`; dialog reveals `180–240ms`.
+- **Motion:** Governed by `docs/MOTION_DIRECTIVE.md` (**Quiet Intelligence**). Single library (`framer-motion`), wrapped in `<MotionConfig reducedMotion="user">`, centralized tokens in `lib/motion-tokens.ts`. Zero continuous decorative loops. Micro-interactions `150–220ms`; Steam Reveal `400ms`; dialog reveals `180–240ms`.
 - **Accessibility (WCAG 2.2 AA):** Semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`), visible 2px sage focus rings (`#A6B8A0`), keyboard-operable experiments (including Hot Slice), native `<dialog>` focus containment & `Escape` dismissal, >= 44px mobile touch targets, 200% zoom support.
 
 ## Prohibited Patterns

@@ -8,9 +8,10 @@ Before editing code or UI, read these documents in order:
 
 1. `AGENTS.md` (this file)
 2. `docs/DESIGN_DIRECTIVE.md` (Terminal Editorial visual tokens, typography, accessibility, prohibited patterns)
-3. `docs/ARCHITECTURE.md` (component boundaries, centralized registries, modal/audio lifecycle, placeholder model)
-4. `docs/DECISIONS.md` (recorded architectural and creative ADRs)
-5. `docs/IMPLEMENTATION_STATUS.md` (verified baseline, audit remediation tracking, outstanding owner inputs)
+3. `docs/MOTION_DIRECTIVE.md` (Quiet Intelligence motion language, Steam Reveal specs, durations, reduced-motion & lifecycle rules)
+4. `docs/ARCHITECTURE.md` (component boundaries, centralized registries, modal/audio lifecycle, placeholder model)
+5. `docs/DECISIONS.md` (recorded architectural and creative ADRs)
+6. `docs/IMPLEMENTATION_STATUS.md` (verified baseline, audit remediation tracking, outstanding owner inputs)
 
 ## Technology Stack
 

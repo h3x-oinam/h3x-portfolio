@@ -42,6 +42,133 @@ export interface PortfolioProject {
   liveUrl?: string;
 }
 
+export interface ProjectCodeSnippet {
+  lines: readonly string[];
+  highlightLines: readonly number[];
+}
+
+export const PROJECT_CODE_SNIPPETS: Record<ExperimentId, ProjectCodeSnippet> = {
+  construct: {
+    highlightLines: [4, 7],
+    lines: [
+      '// experiment: the-construct-not-found',
+      '',
+      'const toggleNode = (grid: Set<number>, idx: number) => {',
+      '  if (grid.has(idx)) grid.delete(idx);',
+      '  else grid.add(idx);',
+      '  return Array.from(grid).sort();',
+      '};',
+      '',
+      'export const construct = {',
+      '  matrix: [4, 3],',
+      '  missingRoute: 404,',
+      '  deterministic: true,',
+      '};',
+    ],
+  },
+  'flip-tip': {
+    highlightLines: [4, 8],
+    lines: [
+      '// experiment: flip-to-tip',
+      '',
+      'const springCard = {',
+      '  rotateX: flipped ? 180 : 0,',
+      '  stiffness: 320,',
+      '  damping: 24,',
+      '};',
+      'const confirmTip = (amount: 3 | 5 | 10) => ({',
+      '  amount,',
+      '  perspective: "preserve-3d",',
+      '  tactile: true,',
+      '});',
+    ],
+  },
+  'hot-slice': {
+    highlightLines: [4, 8],
+    lines: [
+      '// experiment: hot-slice',
+      '',
+      'const wedgeOffset = (index: number, pulled: boolean) => {',
+      '  const midAngle = ((index * 60 + 30) - 90) * (Math.PI / 180);',
+      '  return {',
+      '    x: pulled ? Math.cos(midAngle) * 10 : 0,',
+      '    y: pulled ? Math.sin(midAngle) * 10 : 0,',
+      '    keyboardOperable: true,',
+      '  };',
+      '};',
+    ],
+  },
+  'impossible-toggle': {
+    highlightLines: [4, 7],
+    lines: [
+      '// experiment: impossible-toggle',
+      '',
+      'const resistSwitch = (schedule: Scheduler) => {',
+      '  setEngaged(true);',
+      '  schedule(() => {',
+      '    setEngaged(false);',
+      '  }, 420); // cancelled cleanly on unmount',
+      '};',
+      '',
+      'export const state = { prefersOff: true };',
+    ],
+  },
+  'make-it-pop': {
+    highlightLines: [4, 6],
+    lines: [
+      '// experiment: make-it-pop',
+      '',
+      'const burstKeyframes = {',
+      '  scale: [1, 1.28, 0.94, 1],',
+      '  rotate: [0, -6, 5, 0],',
+      '  stiffness: 460,',
+      '  damping: 20,',
+      '};',
+      '',
+      'export const letters = ["P", "O", "P", "!"];',
+    ],
+  },
+  'magnetic-dock': {
+    highlightLines: [3, 6],
+    lines: [
+      '// experiment: magnetic-dock',
+      '',
+      '// status: INITIALIZATION PENDING',
+      'export const spec = {',
+      '  falloff: "gaussian",',
+      '  status: "coming-soon",',
+      '  keyboardParity: true,',
+      '};',
+    ],
+  },
+  'sonic-scrubber': {
+    highlightLines: [3, 6],
+    lines: [
+      '// experiment: sonic-scrubber',
+      '',
+      '// status: INITIALIZATION PENDING',
+      'export const spec = {',
+      '  synthesis: "web-audio-oscillator",',
+      '  status: "coming-soon",',
+      '  externalAssets: 0,',
+      '};',
+    ],
+  },
+  'dial-shader': {
+    highlightLines: [3, 6],
+    lines: [
+      '// experiment: dial-a-shader',
+      '',
+      '// status: INITIALIZATION PENDING',
+      'export const spec = {',
+      '  rendering: "css-svg-dither",',
+      '  status: "coming-soon",',
+      '  gpuOverhead: "minimal",',
+      '};',
+    ],
+  },
+};
+
 export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
   {
     id: 'selected-work',
@@ -115,9 +242,9 @@ export const PROJECTS: readonly PortfolioProject[] = [
     directory: 'experiments',
     category: 'Kinetic Toy',
     description:
-      'Radial tension slicer where every wedge detaches along a damped spring vector. Built to explore radial geometry and full keyboard parity.',
+      'Radial tension slicer where every wedge detaches along a damped spring vector. Built to explore radial geometry and tactile precision.',
     technicalNote:
-      'Each SVG wedge exposes semantic button semantics and keyboard activation alongside pointer clicks.',
+      'Each SVG wedge exposes semantic button controls and keyboard activation alongside pointer clicks.',
     stack: ['SVG Geometry', 'Framer Motion', 'TypeScript'],
     featured: true,
     publicationStatus: 'available',

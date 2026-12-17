@@ -6,7 +6,8 @@
 - **Phase 1 — Audit Remediation (15/15 findings):** Completed and verified via unit + Playwright browser tests.
 - **Phase 2 — Terminal Editorial Redesign:** Completed (design tokens, restrained responsive Instrument Serif typography, original AI brand symbol, subtle source-code backdrop, 4-item navigation, `$ ls ./workspace` index, Personal Manifest footer, original favicon/OG image/robots/sitemap).
 - **Phase 3 — Responsive, Accessibility & Automated Verification:** Completed across all 6 target viewports (`320×568`, `390×844`, `768×1024`, `1366×768`, `1920×1080`, `3440×1440`), 200% zoom, and `prefers-reduced-motion`.
-- **Phase 4 — Owner Review:** Ready for owner review. Production deployment remains held pending explicit owner approval and confirmed contact/social/project inputs.
+- **Motion Phase (v3.0 — Quiet Intelligence & Steam Reveal):** Completed and verified (Motion Directive, centralized motion tokens, 4 consistent 24×24 navigation Steam Reveal icons, 450ms AI neural initialization, coordinated non-blocking hero entrance, reactive workspace SVG previews + context-aware code backdrop crossfades, dark scrollbars, one-time footer activation, optional `Inspect workspace` dialog, real browser screenshots & WebM motion recording).
+- **Phase 4 / 9 — Owner Review:** Ready for owner review. Production deployment remains held pending explicit owner approval and confirmed contact/social/project inputs.
 
 ## Audit Remediation Tracker
 

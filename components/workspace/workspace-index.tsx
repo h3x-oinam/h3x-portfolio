@@ -1,7 +1,12 @@
 'use client';
 
-import { useState } from 'react';
-import { ArrowRight, FolderSimple, Play, TerminalWindow } from '@phosphor-icons/react';
+import { useState, type PointerEvent } from 'react';
+import {
+  ArrowRight,
+  FolderSimple,
+  Play,
+  TerminalWindow,
+} from '@phosphor-icons/react';
 import {
   PROJECTS,
   WORKSPACE_DIRECTORIES,
@@ -15,6 +20,8 @@ import {
 import { useSound } from '@/components/shared/sound-provider';
 
 interface WorkspaceIndexProps {
+  activePreviewId: string | null;
+  onPreviewChange: (projectId: string | null) => void;
   onSelectProject: (projectId: string) => void;
   onOpenPlaceholder: (payload: {
     title: string;
@@ -24,6 +31,8 @@ interface WorkspaceIndexProps {
 }
 
 export function WorkspaceIndex({
+  activePreviewId,
+  onPreviewChange,
   onSelectProject,
   onOpenPlaceholder,
 }: WorkspaceIndexProps) {
@@ -55,11 +64,22 @@ export function WorkspaceIndex({
     onSelectProject(project.id);
   };
 
+  const handleRowPointerEnter =
+    (projectId: string) => (event: PointerEvent<HTMLButtonElement>) => {
+      if (event.pointerType === 'touch') return;
+      onPreviewChange(projectId);
+    };
+
+  const handleRowPointerLeave =
+    (projectId: string) => (event: PointerEvent<HTMLButtonElement>) => {
+      if (event.pointerType === 'touch') return;
+      if (activePreviewId === projectId) {
+        onPreviewChange(null);
+      }
+    };
+
   return (
-    <section
-      aria-labelledby="workspace-heading"
-      className="space-y-4"
-    >
+    <section aria-labelledby="workspace-heading" className="space-y-4">
       <div className="flex items-baseline justify-between gap-3">
         <h2
           id="workspace-heading"
@@ -82,10 +102,7 @@ export function WorkspaceIndex({
 
           if (!isExperiments) {
             return (
-              <div
-                key={dir.id}
-                className="border-b border-[#27272A]"
-              >
+              <div key={dir.id} className="border-b border-[#27272A]">
                 <button
                   type="button"
                   onClick={() => handleDirectoryAction(dir)}
@@ -96,7 +113,7 @@ export function WorkspaceIndex({
                       size={15}
                       weight="light"
                       aria-hidden="true"
-                      className="shrink-0 text-[#A1A1AA] group-hover:text-[#A6B8A0]"
+                      className="shrink-0 text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#A6B8A0]"
                     />
                     <span className="truncate">{dir.path}</span>
                   </span>
@@ -115,10 +132,7 @@ export function WorkspaceIndex({
           }
 
           return (
-            <div
-              key={dir.id}
-              className="border-b border-[#27272A] py-3"
-            >
+            <div key={dir.id} className="border-b border-[#27272A] py-3">
               <div className="flex items-center justify-between gap-4 pb-2 font-mono text-[13px] sm:px-2 sm:text-[14px]">
                 <span className="flex min-w-0 items-center gap-2.5 text-[#F4F4F5]">
                   <FolderSimple
@@ -140,21 +154,51 @@ export function WorkspaceIndex({
               >
                 {visibleExperiments.map((project) => {
                   const isAvailable = project.demoStatus === 'available';
+                  const isPreviewActive = activePreviewId === project.id;
+
                   return (
                     <li key={project.id}>
                       <button
                         type="button"
                         data-testid={`experiment-row-${project.id}`}
+                        data-preview-active={isPreviewActive ? 'true' : 'false'}
                         onClick={() => handleSelectProject(project)}
-                        className="group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 px-2 py-1.5 text-left font-mono transition-colors duration-150 hover:bg-[#111113] sm:min-h-[36px]"
+                        onPointerEnter={handleRowPointerEnter(project.id)}
+                        onPointerLeave={handleRowPointerLeave(project.id)}
+                        onFocus={() => onPreviewChange(project.id)}
+                        onBlur={() => {
+                          if (activePreviewId === project.id) {
+                            onPreviewChange(null);
+                          }
+                        }}
+                        className={`group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 px-2 py-1.5 text-left font-mono transition-colors duration-150 sm:min-h-[36px] ${
+                          isPreviewActive
+                            ? 'bg-[#111113]'
+                            : 'hover:bg-[#111113]'
+                        }`}
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className={`inline-flex w-3 shrink-0 items-center justify-center text-[11px] transition-opacity duration-150 ${
+                              isPreviewActive
+                                ? 'text-[#A6B8A0] opacity-100'
+                                : 'text-[#A6B8A0] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+                            }`}
+                          >
+                            &gt;
+                          </span>
+
                           {isAvailable ? (
                             <Play
-                              size={12}
+                              size={11}
                               weight="fill"
                               aria-hidden="true"
-                              className="shrink-0 text-[#A6B8A0]/80 transition-colors group-hover:text-[#A6B8A0]"
+                              className={`shrink-0 transition-colors duration-150 ${
+                                isPreviewActive
+                                  ? 'text-[#A6B8A0]'
+                                  : 'text-[#A6B8A0]/70 group-hover:text-[#A6B8A0]'
+                              }`}
                             />
                           ) : (
                             <TerminalWindow
@@ -164,19 +208,34 @@ export function WorkspaceIndex({
                               className="shrink-0 text-[#A1A1AA]"
                             />
                           )}
+
                           <span
-                            className={`truncate text-[12.5px] tracking-[0.05em] sm:text-[13px] ${
-                              isAvailable
-                                ? 'text-[#D4D4D8] group-hover:text-[#F4F4F5]'
-                                : 'text-[#A1A1AA] group-hover:text-[#D4D4D8]'
+                            className={`truncate text-[12.5px] tracking-[0.05em] transition-colors duration-150 sm:text-[13px] ${
+                              isPreviewActive
+                                ? 'text-[#A6B8A0]'
+                                : isAvailable
+                                  ? 'text-[#D4D4D8] group-hover:text-[#F4F4F5]'
+                                  : 'text-[#A1A1AA] group-hover:text-[#D4D4D8]'
                             }`}
                           >
                             {project.title}
                           </span>
                         </span>
 
-                        <span className="shrink-0 text-[11px] tracking-[0.04em] text-[#A1A1AA] tabular-nums">
-                          {isAvailable ? project.year : 'coming soon'}
+                        <span className="flex shrink-0 items-center gap-2 text-[11px] tracking-[0.04em] text-[#A1A1AA] tabular-nums">
+                          <span>
+                            {isAvailable ? project.year : 'coming soon'}
+                          </span>
+                          <ArrowRight
+                            size={12}
+                            weight="light"
+                            aria-hidden="true"
+                            className={`transition-opacity duration-150 ${
+                              isPreviewActive
+                                ? 'text-[#A6B8A0] opacity-100'
+                                : 'text-[#A6B8A0] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+                            }`}
+                          />
                         </span>
                       </button>
                     </li>

@@ -1,12 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { PROJECTS } from '@/lib/portfolio-data';
 import { getProjectById } from '@/lib/portfolio-utils';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { copyTextToClipboard } from '@/lib/clipboard';
 import { useTimeout } from '@/hooks/use-timeout';
+import { CodeBackdrop } from '@/components/identity/code-backdrop';
+import { HeroEntrance } from '@/components/motion/hero-entrance';
 import { PrimaryNav } from '@/components/navigation/primary-nav';
 import { WorkspaceIndex } from '@/components/workspace/workspace-index';
 import { ManifestFooter } from '@/components/footer/manifest-footer';
@@ -14,6 +16,7 @@ import { CommandPalette } from '@/components/dialogs/command-palette';
 import { ProjectModal } from '@/components/dialogs/project-modal';
 import { ComingSoonModal } from '@/components/dialogs/coming-soon-modal';
 import { ChangelogModal } from '@/components/dialogs/changelog-modal';
+import { InspectModal } from '@/components/dialogs/inspect-modal';
 import { SoundProvider, useSound } from './sound-provider';
 
 type ActiveDialog =
@@ -26,15 +29,13 @@ type ActiveDialog =
       title: string;
       detail: string;
     }
-  | { type: 'changelog' };
+  | { type: 'changelog' }
+  | { type: 'inspect' };
 
-interface PortfolioShellProps {
-  heroIdentity: ReactNode;
-}
-
-function PortfolioShellInner({ heroIdentity }: PortfolioShellProps) {
+function PortfolioShellInner() {
   const { triggerSound } = useSound();
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
+  const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
   const [paletteCopyStatus, setPaletteCopyStatus] = useState<
     'idle' | 'copied' | 'failed'
   >('idle');
@@ -61,6 +62,10 @@ function PortfolioShellInner({ heroIdentity }: PortfolioShellProps) {
 
   const openChangelog = useCallback(() => {
     setActiveDialog({ type: 'changelog' });
+  }, []);
+
+  const openInspect = useCallback(() => {
+    setActiveDialog({ type: 'inspect' });
   }, []);
 
   useEffect(() => {
@@ -95,48 +100,58 @@ function PortfolioShellInner({ heroIdentity }: PortfolioShellProps) {
       ? (getProjectById(PROJECTS, activeDialog.projectId) ?? null)
       : null;
 
-  return (
-    <>
-      <div className="relative z-10 flex w-full max-w-[58ch] flex-col gap-8 md:gap-10">
-        {heroIdentity}
+  const previewProject = activePreviewId
+    ? (getProjectById(PROJECTS, activePreviewId) ?? null)
+    : null;
 
-        <section aria-label="Primary actions">
-          <PrimaryNav
-            onOpenPalette={openPalette}
+  return (
+    <div className="relative mx-auto min-h-dvh w-full max-w-[1440px]">
+      <CodeBackdrop activeProject={previewProject} />
+
+      <main className="relative z-10 w-full px-4 py-9 min-[380px]:px-6 sm:py-12 md:pl-[9vw] md:pr-8 lg:py-12 lg:pl-[7vw] xl:py-16 xl:pl-[9vw] 2xl:pl-[10vw]">
+        <div className="relative z-10 flex w-full max-w-[58ch] flex-col gap-7 md:gap-9">
+          <HeroEntrance />
+
+          <section aria-label="Primary actions">
+            <PrimaryNav
+              onOpenPalette={openPalette}
+              onOpenPlaceholder={openPlaceholder}
+            />
+            {paletteCopyStatus !== 'idle' ? (
+              <div aria-live="polite" className="mt-1">
+                {paletteCopyStatus === 'copied' ? (
+                  <p
+                    role="status"
+                    className="font-mono text-[11px] tracking-[0.04em] text-[#A6B8A0]"
+                  >
+                    ✓ Email copied from index ({SITE_CONFIG.email.address})
+                  </p>
+                ) : (
+                  <p
+                    role="alert"
+                    className="font-mono text-[11px] tracking-[0.04em] text-[#D4D4D8]"
+                  >
+                    Clipboard unavailable. Copy manually:{' '}
+                    {SITE_CONFIG.email.address}
+                  </p>
+                )}
+              </div>
+            ) : null}
+          </section>
+
+          <WorkspaceIndex
+            activePreviewId={activePreviewId}
+            onPreviewChange={setActivePreviewId}
+            onSelectProject={openProject}
             onOpenPlaceholder={openPlaceholder}
           />
-          {paletteCopyStatus !== 'idle' ? (
-            <div aria-live="polite" className="mt-1">
-              {paletteCopyStatus === 'copied' ? (
-                <p
-                  role="status"
-                  className="font-mono text-[11px] tracking-[0.04em] text-[#A6B8A0]"
-                >
-                  ✓ Email copied from index ({SITE_CONFIG.email.address})
-                </p>
-              ) : (
-                <p
-                  role="alert"
-                  className="font-mono text-[11px] tracking-[0.04em] text-[#D4D4D8]"
-                >
-                  Clipboard unavailable. Copy manually:{' '}
-                  {SITE_CONFIG.email.address}
-                </p>
-              )}
-            </div>
-          ) : null}
-        </section>
 
-        <WorkspaceIndex
-          onSelectProject={openProject}
-          onOpenPlaceholder={openPlaceholder}
-        />
-
-        <ManifestFooter
-          onOpenPalette={openPalette}
-          onOpenChangelog={openChangelog}
-        />
-      </div>
+          <ManifestFooter
+            onOpenPalette={openPalette}
+            onOpenChangelog={openChangelog}
+          />
+        </div>
+      </main>
 
       <CommandPalette
         open={activeDialog?.type === 'palette'}
@@ -144,6 +159,7 @@ function PortfolioShellInner({ heroIdentity }: PortfolioShellProps) {
         onSelectProject={openProject}
         onOpenPlaceholder={openPlaceholder}
         onOpenChangelog={openChangelog}
+        onOpenInspect={openInspect}
         onCopyEmail={handleCopyEmailFromPalette}
       />
 
@@ -165,15 +181,20 @@ function PortfolioShellInner({ heroIdentity }: PortfolioShellProps) {
         open={activeDialog?.type === 'changelog'}
         onClose={closeDialog}
       />
-    </>
+
+      <InspectModal
+        open={activeDialog?.type === 'inspect'}
+        onClose={closeDialog}
+      />
+    </div>
   );
 }
 
-export function PortfolioShell({ heroIdentity }: PortfolioShellProps) {
+export function PortfolioShell() {
   return (
     <MotionConfig reducedMotion="user">
       <SoundProvider>
-        <PortfolioShellInner heroIdentity={heroIdentity} />
+        <PortfolioShellInner />
       </SoundProvider>
     </MotionConfig>
   );

@@ -18,30 +18,37 @@ app/
 
 components/
   identity/
-    ai-brand-symbol.tsx  # Original geometric neural-lattice SVG mark (static default)
-    code-backdrop.tsx    # Subtle decorative source-code texture (aria-hidden, pointer-events-none, desktop+)
+    ai-brand-symbol.tsx  # Original 8-node AI lattice with one-time 450ms neural initialization
+    code-backdrop.tsx    # Context-aware decorative source-code texture + contextual preview host
+  motion/
+    steam-icon.tsx       # Shared interruptible Steam Reveal emergence/dissolution wrapper
+    hero-entrance.tsx    # Non-blocking coordinated hero entrance choreography
   navigation/
-    primary-nav.tsx      # Exact 4-item nav: [ INDEX ] · EMAIL · TELEGRAM · X
+    navigation-icon.tsx  # Four optically consistent 24x24 SVGs (Index, Email, Telegram, X)
+    primary-nav.tsx      # Exact 4-item nav with session-once staggered Steam Reveal & hover/focus
   workspace/
-    workspace-index.tsx  # $ ls ./workspace index (selected-work/, experiments/, field-notes/) + direct experiment access
+    workspace-index.tsx  # $ ls ./workspace index with reactive row cues & direct experiment access
+    contextual-preview.tsx # Lightweight deterministic geometric SVG previews per project
   experiments/
-    experiment-stage.tsx # Registry-backed lazy experiment loader + genuine placeholder state for unfinished demos
-    demos/               # Isolated interactive experiment components (construct, flip-tip, hot-slice, impossible-toggle, make-it-pop)
+    experiment-stage.tsx # Registry-backed lazy experiment loader + genuine placeholder state
+    demos/               # Isolated interactive experiment components (5 working demos)
   dialogs/
     modal-dialog.tsx     # Shared native <dialog> wrapper (showModal, light dismiss fallback, scroll containment)
-    command-palette.tsx  # Cmd/Ctrl+K searchable index across projects, workspace, actions, and social profiles
-    project-modal.tsx    # Project & experiment preview dialog (separates internal demo vs external live URL availability)
-    coming-soon-modal.tsx# Shared // INITIALIZATION PENDING dialog for unavailable profiles/sections
-    changelog-modal.tsx  # Verified release notes dialog sourced from centralized changelog data
+    command-palette.tsx  # Cmd/Ctrl+K searchable index + Inspect workspace command
+    project-modal.tsx    # Project & experiment preview dialog
+    coming-soon-modal.tsx# Shared // INITIALIZATION PENDING dialog with [ RETURN TO INDEX ]
+    changelog-modal.tsx  # Verified release notes dialog
+    inspect-modal.tsx    # Optional developer workspace inspection modal (stack, tokens, motion)
   footer/
-    manifest-footer.tsx  # // PERSONAL MANIFEST footer, build date, changelog access, sound toggle, Cmd+K trigger, EOF_
+    manifest-footer.tsx  # // PERSONAL MANIFEST footer with one-time IntersectionObserver activation
   shared/
     sound-provider.tsx   # React context managing localStorage-persisted mute/unmute state
-    portfolio-shell.tsx  # Top-level client coordinator owning the single discriminated modal state
+    portfolio-shell.tsx  # Top-level client coordinator owning single modal & preview state
 
 lib/
+  motion-tokens.ts       # Centralized Quiet Intelligence durations, easing, Steam Reveal bounds
   site-config.ts         # Centralized identity, bio, manifesto, verified contact/social profiles, build metadata
-  portfolio-data.ts      # Centralized project & workspace registry using stable IDs and availability states
+  portfolio-data.ts      # Centralized project registry, workspace directories & project code snippets
   portfolio-utils.ts     # Pure helpers (command filtering, project lookup by ID, workspace grouping)
   clipboard.ts           # Truthful clipboard helper (Clipboard API + execCommand fallback, returns boolean)
   sound-engine.ts        # Throttled, voice-capped Web Audio synthesizer with node cleanup

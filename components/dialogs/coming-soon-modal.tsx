@@ -1,6 +1,8 @@
 'use client';
 
+import { motion, useReducedMotion } from 'framer-motion';
 import { X } from '@phosphor-icons/react';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
 import { ModalDialog } from './modal-dialog';
 
 interface ComingSoonModalProps {
@@ -18,6 +20,8 @@ export function ComingSoonModal({
   detail,
   onClose,
 }: ComingSoonModalProps) {
+  const reducedMotion = useReducedMotion();
+
   return (
     <ModalDialog
       open={open}
@@ -27,8 +31,23 @@ export function ComingSoonModal({
     >
       <div className="p-6">
         <div className="flex items-start justify-between gap-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
-            {label}
+          <p className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
+            <span>{label}</span>
+            <motion.span
+              aria-hidden="true"
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: [0, 1, 0.4, 1] }}
+              transition={
+                reducedMotion
+                  ? { duration: 0 }
+                  : {
+                      duration: MOTION_DURATION.footerActivation,
+                      ease: MOTION_EASE.primary,
+                    }
+              }
+            >
+              _
+            </motion.span>
           </p>
           <button
             type="button"
@@ -56,9 +75,9 @@ export function ComingSoonModal({
             type="button"
             autoFocus
             onClick={onClose}
-            className="inline-flex min-h-[40px] cursor-pointer items-center font-mono text-[12px] tracking-[0.06em] text-[#A6B8A0] transition-colors hover:text-[#F4F4F5]"
+            className="inline-flex min-h-[40px] cursor-pointer items-center font-mono text-[12px] uppercase tracking-[0.06em] text-[#A6B8A0] transition-colors hover:text-[#F4F4F5]"
           >
-            [ Back to index ]
+            [ RETURN TO INDEX ]
           </button>
         </div>
       </div>

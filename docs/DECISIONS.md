@@ -34,3 +34,13 @@
 - **Context:** No verified personal email, Telegram URL, X profile URL, production domain, or external project demo URLs have been confirmed by the owner beyond placeholder values in the starter repo (`hello@misteroinam.dev`, `https://x.com/misteroinam`).
 - **Decision:** Mark Telegram and X as `coming-soon` in `lib/site-config.ts` until verified URLs are provided, and clearly mark the contact email in `lib/site-config.ts` as pending owner verification while keeping the truthful copy-to-clipboard behavior fully functional (with honest fallback error messaging if clipboard access fails). Document every pending owner input in `docs/IMPLEMENTATION_STATUS.md`.
 - **Trade-off:** External profile clicks open the shared `// INITIALIZATION PENDING` dialog instead of risking broken 404s or unverified third-party handles.
+
+## ADR-008: Quiet Intelligence Motion System Without GSAP or Canvas Overhead
+- **Context:** Master Motion Directive v3.0 specifies Steam Reveal navigation iconography, 450ms AI neural initialization, non-blocking hero choreography, contextual project previews, context-aware source-code crossfades, refined dialog transitions, and one-time footer activation.
+- **Decision:** Implement the entire motion system using the existing stack (`framer-motion` + CSS `@starting-style` + inline SVG + `IntersectionObserver`) with centralized tokens in `lib/motion-tokens.ts` and zero additional animation packages (no GSAP, no WebGL/Canvas).
+- **Trade-off:** Avoids duplicate animation runtimes and keeps initial JS delta minimal while delivering interruptible state transitions and full `prefers-reduced-motion` compliance.
+
+## ADR-009: Lightweight Developer Inspection Mode via Command Palette
+- **Context:** Section 23 proposes an optional, visually subordinate `Inspect workspace` experience if core motion phases are stable.
+- **Decision:** Ship a lightweight static `InspectModal` accessible solely via the `Cmd/Ctrl+K` command palette (`INSPECT WORKSPACE`), exposing verified stack, Terminal Editorial color tokens, and Quiet Intelligence motion tokens with zero secrets, environment variables, or backend dependencies.
+- **Trade-off:** Zero impact on primary page visual stillness while rewarding curious engineers exploring the command palette.

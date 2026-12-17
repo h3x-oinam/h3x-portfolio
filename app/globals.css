@@ -16,6 +16,8 @@
 
 :root {
   --text-identity: clamp(1.625rem, 1.55rem + 0.52vw, 2.5rem);
+  --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-dialog: 220ms;
 }
 
 @layer base {
@@ -23,6 +25,8 @@
     background-color: #09090B;
     color: #F4F4F5;
     color-scheme: dark;
+    scrollbar-color: #27272A #09090B;
+    scrollbar-width: thin;
   }
 
   body {
@@ -32,6 +36,28 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  * {
+    scrollbar-color: #27272A #09090B;
+    scrollbar-width: thin;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #09090B;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #27272A;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #3F3F46;
   }
 
   ::selection {
@@ -45,13 +71,13 @@
   }
 }
 
-/* Native <dialog> modal scroll containment and restrained entry reveal */
+/* Native <dialog> modal scroll containment and Quiet Intelligence reveal */
 dialog.terminal-dialog:modal {
   overscroll-behavior: contain;
 }
 
 dialog.terminal-dialog::backdrop {
-  background-color: rgba(9, 9, 11, 0.8);
+  background-color: rgba(9, 9, 11, 0.82);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -59,16 +85,26 @@ dialog.terminal-dialog::backdrop {
 @media (prefers-reduced-motion: no-preference) {
   dialog.terminal-dialog[open] {
     transition:
-      opacity 180ms ease-out,
-      transform 180ms ease-out;
+      opacity var(--duration-dialog) var(--ease-quiet),
+      transform var(--duration-dialog) var(--ease-quiet);
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
   @starting-style {
     dialog.terminal-dialog[open] {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(6px) scale(0.985);
+    }
+  }
+
+  dialog.terminal-dialog::backdrop {
+    transition: background-color var(--duration-dialog) var(--ease-quiet);
+  }
+
+  @starting-style {
+    dialog.terminal-dialog::backdrop {
+      background-color: rgba(9, 9, 11, 0);
     }
   }
 }

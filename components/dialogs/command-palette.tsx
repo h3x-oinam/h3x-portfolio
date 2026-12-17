@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ClockCounterClockwise,
+  Code,
   EnvelopeSimple,
   FolderSimple,
   KeyReturn,
@@ -32,6 +33,7 @@ interface PaletteActionItem extends CommandItem {
     | 'email'
     | 'sound'
     | 'changelog'
+    | 'inspect'
     | 'channel';
 }
 
@@ -45,6 +47,7 @@ interface CommandPaletteProps {
     detail: string;
   }) => void;
   onOpenChangelog: () => void;
+  onOpenInspect: () => void;
   onCopyEmail: () => void;
 }
 
@@ -54,6 +57,7 @@ export function CommandPalette({
   onSelectProject,
   onOpenPlaceholder,
   onOpenChangelog,
+  onOpenInspect,
   onCopyEmail,
 }: CommandPaletteProps) {
   const { soundEnabled, toggleSound, triggerSound } = useSound();
@@ -137,6 +141,19 @@ export function CommandPalette({
         },
       },
       {
+        id: 'action-inspect',
+        label: 'INSPECT WORKSPACE',
+        group: 'ACTIONS',
+        hint: 'STACK & TOKENS',
+        keywords: ['inspect', 'architecture', 'tokens', 'motion', 'stack'],
+        icon: 'inspect',
+        onRun: () => {
+          setQuery('');
+          setSelectedIndex(0);
+          onOpenInspect();
+        },
+      },
+      {
         id: 'action-changelog',
         label: 'VIEW CHANGELOG',
         group: 'ACTIONS',
@@ -197,6 +214,7 @@ export function CommandPalette({
     onSelectProject,
     onOpenPlaceholder,
     onOpenChangelog,
+    onOpenInspect,
     onCopyEmail,
     toggleSound,
   ]);
@@ -251,6 +269,8 @@ export function CommandPalette({
         return (
           <ClockCounterClockwise size={14} weight="light" className="shrink-0" />
         );
+      case 'inspect':
+        return <Code size={14} weight="light" className="shrink-0" />;
       case 'sound':
         return soundEnabled ? (
           <SpeakerHigh size={14} weight="light" className="shrink-0" />

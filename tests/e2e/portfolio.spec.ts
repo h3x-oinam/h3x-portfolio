@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SCREENSHOT_DIR = path.join(process.cwd(), 'test-results', 'screenshots');
+const VIDEO_DIR = path.join(process.cwd(), 'test-results', 'recordings');
 
 const TARGET_VIEWPORTS = [
   { name: 'small-mobile-320x568', width: 320, height: 568, minH1: 24, maxH1: 30 },
@@ -13,7 +14,7 @@ const TARGET_VIEWPORTS = [
   { name: 'ultrawide-3440x1440', width: 3440, height: 1440, minH1: 36, maxH1: 41 },
 ] as const;
 
-test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
+test.describe('Mister Oinam — Terminal Editorial & Quiet Intelligence E2E Suite', () => {
   test('renders Terminal Editorial identity, exact 4-item navigation, and Personal Manifest footer without legacy relics', async ({
     page,
   }) => {
@@ -25,6 +26,7 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1, name: 'Mister Oinam' })).toBeVisible();
+    await expect(page.getByTestId('ai-brand-symbol')).toBeVisible();
     await expect(page.getByText('~/misteroinam')).toBeVisible();
     await expect(page.getByText('BUILDER / AI-NATIVE / EXPLORER')).toBeVisible();
     await expect(
@@ -44,14 +46,97 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     await expect(page.getByText('24.2°C')).toHaveCount(0);
     await expect(page.getByText('REV 8C5B83A')).toHaveCount(0);
 
-    // Ensure new Personal Manifest footer is rendered
+    // Ensure Personal Manifest footer is rendered and activates once
     await expect(page.getByText('// PERSONAL MANIFEST')).toBeVisible();
     await expect(page.getByText('Human by nature.')).toBeVisible();
     await expect(page.getByText('Curious by default.')).toBeVisible();
     await expect(page.getByText('Building with AI.')).toBeVisible();
-    await expect(page.getByText('EOF_')).toBeVisible();
+    const footer = page.getByTestId('manifest-footer');
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer).toHaveAttribute('data-footer-activated', 'true');
 
     expect(consoleErrors).toEqual([]);
+  });
+
+  test('Steam Reveal icons emerge on hover & keyboard focus with zero label layout shift, and session intro plays once', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/');
+
+    // Wait for initial session intro to record completion in sessionStorage
+    await page.waitForFunction(
+      () => window.sessionStorage.getItem('mister-oinam:steam-intro-played') === '1',
+      undefined,
+      { timeout: 4000 }
+    );
+
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    const items = [
+      { kind: 'index', locator: nav.getByRole('button', { name: /index/i }) },
+      { kind: 'email', locator: nav.getByRole('button', { name: /copy email address/i }) },
+      { kind: 'telegram', locator: nav.getByRole('button', { name: /telegram/i }) },
+      { kind: 'x', locator: nav.getByRole('button', { name: /^x /i }) },
+    ] as const;
+
+    // Record idle bounding boxes of all four nav labels
+    const idleBoxes = await Promise.all(items.map((item) => item.locator.boundingBox()));
+
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i];
+      await item.locator.hover();
+      await expect(page.getByTestId(`steam-icon-${item.kind}`)).toBeVisible();
+
+      // Verify zero layout shift on any nav button during hover
+      const activeBox = await item.locator.boundingBox();
+      expect(activeBox?.x).toBeCloseTo(idleBoxes[i]!.x, 0);
+      expect(activeBox?.y).toBeCloseTo(idleBoxes[i]!.y, 0);
+    }
+
+    // Move pointer away and verify icons dissolve back to quiet idle
+    await page.mouse.move(10, 10);
+    await expect(page.getByTestId('steam-icon-x')).toHaveCount(0);
+
+    // Keyboard focus reveals matching icon cleanly
+    await items[1].locator.focus();
+    await expect(page.getByTestId('steam-icon-email')).toBeVisible();
+    await items[1].locator.blur();
+    await expect(page.getByTestId('steam-icon-email')).toHaveCount(0);
+
+    // Reload within same session: sessionStorage flag prevents replaying initial stagger
+    await page.reload();
+    await page.waitForTimeout(450);
+    await expect(page.getByTestId('steam-icon-index')).toHaveCount(0);
+  });
+
+  test('reactive workspace reveals contextual SVG previews and switches source-code backdrop on hover & focus', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/');
+
+    const backdrop = page.getByTestId('code-backdrop');
+    const preview = page.getByTestId('contextual-preview');
+    await expect(backdrop).toHaveAttribute('data-code-context', 'idle');
+    await expect(preview).toHaveAttribute('data-preview-project', 'idle');
+
+    // Hover Hot Slice -> updates both contextual preview and source-code backdrop
+    const hotSliceRow = page.getByTestId('experiment-row-hot-slice');
+    await hotSliceRow.hover();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'hot-slice');
+    await expect(preview).toHaveAttribute('data-preview-project', 'hot-slice');
+
+    // Focus Construct -> switches cleanly via keyboard
+    const constructRow = page.getByTestId('experiment-row-the-construct-not-found');
+    await constructRow.focus();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'the-construct-not-found');
+    await expect(preview).toHaveAttribute('data-preview-project', 'the-construct-not-found');
+
+    // Pending project shows honest placeholder preview
+    await page.getByRole('button', { name: /show pending \(3\)/i }).click();
+    await page.getByTestId('experiment-row-magnetic-dock').hover();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'magnetic-dock');
+    await expect(preview).toHaveAttribute('data-preview-project', 'magnetic-dock');
   });
 
   test('opens coming-soon placeholder for Telegram, X, selected-work/, and field-notes/', async ({
@@ -65,11 +150,13 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText('// INITIALIZATION PENDING')).toBeVisible();
     await expect(dialog.getByRole('heading', { name: 'Telegram' })).toBeVisible();
-    await dialog.getByRole('button', { name: /back to index/i }).click();
+    await dialog.getByRole('button', { name: /return to index/i }).click();
     await expect(dialog).toHaveCount(0);
 
     await page.getByRole('button', { name: /selected-work\//i }).click();
-    await expect(page.locator('dialog[open]').getByRole('heading', { name: 'selected-work/' })).toBeVisible();
+    await expect(
+      page.locator('dialog[open]').getByRole('heading', { name: 'selected-work/' })
+    ).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   });
@@ -77,7 +164,6 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
   test('email copy reports truthful success and truthful failure fallback', async ({
     page,
   }) => {
-    // Test success path
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
@@ -91,7 +177,6 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     await page.getByRole('button', { name: /copy email address/i }).click();
     await expect(page.getByRole('status')).toContainText('Email copied to clipboard');
 
-    // Test failure path (both clipboard API and execCommand fail)
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
@@ -111,7 +196,7 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     );
   });
 
-  test('command palette supports Ctrl+K, filtering, keyboard selection, single-modal rule, and search reset', async ({
+  test('command palette supports Ctrl+K, filtering, Inspect Workspace, single-modal rule, and search reset', async ({
     page,
   }) => {
     await page.goto('/');
@@ -122,17 +207,16 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
 
     const search = dialog.getByRole('textbox', { name: /filter workspace/i });
     await expect(search).toBeFocused();
-    await search.fill('hot slice');
-    await expect(dialog.getByRole('option', { name: /hot slice/i })).toBeVisible();
+    await search.fill('inspect');
+    await expect(dialog.getByRole('option', { name: /inspect workspace/i })).toBeVisible();
 
     await page.keyboard.press('Enter');
-    // Only one dialog open: now ProjectModal for Hot Slice
     await expect(page.locator('dialog[open]')).toHaveCount(1);
     await expect(
-      page.locator('dialog[open]').getByRole('heading', { name: 'HOT SLICE' })
+      page.locator('dialog[open]').getByRole('heading', { name: /architecture & design system/i })
     ).toBeVisible();
 
-    // Pressing Ctrl+K replaces the current dialog instead of stacking two dialogs
+    // Ctrl+K replaces current dialog instead of stacking two dialogs
     await page.keyboard.press('Control+k');
     await expect(page.locator('dialog[open]')).toHaveCount(1);
     const reopenedSearch = page
@@ -149,7 +233,7 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
   }) => {
     await page.goto('/');
 
-    // 1. Hot Slice — verify keyboard accessibility on SVG wedge
+    // 1. Hot Slice — keyboard accessibility on SVG wedge
     await page.getByTestId('experiment-row-hot-slice').click();
     let dialog = page.locator('dialog[open]');
     await expect(dialog.getByText('DETACHED: 1/6')).toBeVisible();
@@ -160,7 +244,7 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     await expect(dialog.getByText('EXTERNAL URL: PENDING')).toBeVisible();
     await page.keyboard.press('Escape');
 
-    // 2. Impossible Toggle — click and dismiss quickly (timer cleanup)
+    // 2. Impossible Toggle — click and dismiss cleanly
     await page.getByTestId('experiment-row-impossible-toggle').click();
     dialog = page.locator('dialog[open]');
     await dialog.getByRole('switch').click();
@@ -189,7 +273,7 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     await expect(dialog.getByText('ACTIVATE ANY LETTERFORM (1)')).toBeVisible();
     await page.keyboard.press('Escape');
 
-    // 6. Pending experiments show genuine placeholder (no range sliders!)
+    // 6. Pending experiments show honest placeholder (no range sliders)
     await page.getByRole('button', { name: /show pending \(3\)/i }).click();
     await page.getByTestId('experiment-row-magnetic-dock').click();
     dialog = page.locator('dialog[open]');
@@ -225,13 +309,24 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     await page.keyboard.press('Escape');
   });
 
-  test('respects reduced-motion preference and holds at 200% zoom without horizontal overflow', async ({
+  test('respects reduced-motion preference, immediate mobile tap, and 200% zoom without horizontal overflow', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
+    // Under reduced motion, initial Steam Reveal stagger is skipped
+    await page.waitForTimeout(450);
+    await expect(page.getByTestId('steam-icon-index')).toHaveCount(0);
+
+    // First tap on Telegram opens placeholder immediately (never gated behind hover reveal)
+    await page.getByRole('button', { name: /telegram/i }).click();
+    await expect(page.locator('dialog[open]')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    // 200% zoom check on laptop viewport
+    await page.setViewportSize({ width: 1366, height: 768 });
     await page.evaluate(() => {
       document.documentElement.style.fontSize = '200%';
     });
@@ -242,7 +337,7 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
     expect(hasOverflow).toBe(false);
   });
 
-  test('captures verified screenshots and checks typography and overflow across all 6 target viewports', async ({
+  test('captures verified idle and active interaction screenshots across all 6 target viewports', async ({
     page,
   }) => {
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -251,6 +346,8 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/');
       await page.evaluate(() => document.fonts.ready);
+      // Let initial session animation settle into quiet idle
+      await page.waitForTimeout(1000);
 
       const metrics = await page.evaluate(() => {
         const h1 = document.querySelector('h1');
@@ -278,6 +375,83 @@ test.describe('Mister Oinam — Terminal Editorial E2E Suite', () => {
         path: path.join(SCREENSHOT_DIR, `${vp.name}.png`),
         fullPage: false,
       });
+    }
+
+    // Capture active interaction state on Laptop (1366x768): Steam Reveal + Contextual Preview + Code Crossfade
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(950);
+    await page.getByTestId('experiment-row-hot-slice').focus();
+    await page.getByRole('button', { name: /telegram/i }).hover();
+    await page.waitForTimeout(420);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, 'active-interaction-laptop-1366x768.png'),
+      fullPage: false,
+    });
+  });
+
+  test('records real browser motion showcase video covering core Quiet Intelligence interactions', async ({
+    browser,
+  }) => {
+    fs.mkdirSync(VIDEO_DIR, { recursive: true });
+    const context = await browser.newContext({
+      viewport: { width: 1366, height: 768 },
+      recordVideo: {
+        dir: VIDEO_DIR,
+        size: { width: 1366, height: 768 },
+      },
+    });
+
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    // 1 & 2: Initial neural init + staggered Steam Reveal
+    await page.waitForTimeout(1100);
+
+    // 3: Independent icon hovers
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    await nav.getByRole('button', { name: /index/i }).hover();
+    await page.waitForTimeout(450);
+    await nav.getByRole('button', { name: /copy email address/i }).hover();
+    await page.waitForTimeout(450);
+    await nav.getByRole('button', { name: /telegram/i }).hover();
+    await page.waitForTimeout(450);
+    await nav.getByRole('button', { name: /^x /i }).hover();
+    await page.waitForTimeout(450);
+
+    // 4 & 5: Contextual project previews + code backdrop transitions
+    await page.getByTestId('experiment-row-the-construct-not-found').hover();
+    await page.waitForTimeout(500);
+    await page.getByTestId('experiment-row-hot-slice').hover();
+    await page.waitForTimeout(500);
+    await page.getByTestId('experiment-row-impossible-toggle').hover();
+    await page.waitForTimeout(500);
+
+    // 6: Command palette open & close
+    await page.keyboard.press('Control+k');
+    await page.waitForTimeout(450);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+
+    // 7: Project dialog interaction
+    await page.getByTestId('experiment-row-hot-slice').click();
+    await page.waitForTimeout(400);
+    await page.locator('dialog[open]').getByRole('button', { name: 'Toggle wedge 2 of 6' }).click();
+    await page.waitForTimeout(450);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+
+    // 8: Footer one-time activation
+    await page.getByTestId('manifest-footer').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+
+    const video = page.video();
+    await context.close();
+    const savedPath = await video?.path();
+    expect(savedPath).toBeTruthy();
+    if (savedPath) {
+      fs.copyFileSync(savedPath, path.join(VIDEO_DIR, 'motion-showcase.webm'));
     }
   });
 });

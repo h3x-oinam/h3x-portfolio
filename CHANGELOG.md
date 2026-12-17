@@ -2,6 +2,21 @@
 
 All notable changes to the **Mister Oinam** personal digital workspace are documented in this file.
 
+## [0.3.0] - 2026-12-17
+
+### Added
+- **Quiet Intelligence** motion system (`docs/MOTION_DIRECTIVE.md`, `lib/motion-tokens.ts`) with centralized duration, easing (`cubic-bezier(0.22, 1, 0.36, 1)`), and reduced-motion rules.
+- **Steam Reveal** signature navigation interaction (`components/navigation/navigation-icon.tsx`, `components/motion/steam-icon.tsx`): four optically consistent `24×24` sage SVG icons (`INDEX`, `EMAIL`, `TELEGRAM`, `X`) emerging upward `11px` with session-once staggered entry, independent hover/focus transitions, immediate mobile tap activation, and zero label layout shift.
+- One-time `450ms` **Neural Initialization** animation for the 8-node AI brand symbol and non-blocking coordinated hero entrance choreography (`components/motion/hero-entrance.tsx`).
+- **Reactive Workspace** (`components/workspace/contextual-preview.tsx` + upgraded `components/identity/code-backdrop.tsx`): lightweight deterministic geometric previews and project-specific illustrative code crossfades (`350ms`) on desktop/ultrawide hover and keyboard focus.
+- One-time `IntersectionObserver` activation for the `// PERSONAL MANIFEST` footer and `EOF_` cursor.
+- Optional lightweight `Inspect workspace` dialog (`components/dialogs/inspect-modal.tsx`) accessible from the `Cmd/Ctrl+K` command palette.
+
+### Changed
+- Styled subtle dark thin scrollbars across root and dialog containers so Windows browsers match the `#09090B` canvas.
+- Widened `CodeBackdrop` right-edge fade so `// build, experiment, explore` remains cleanly legible at `1280px–1366px` laptop widths.
+- Refined native `<dialog>` `@starting-style` transitions (`220ms`), coming-soon `[ RETURN TO INDEX ]` CTA, and Hot Slice description copy.
+
 ## [0.2.0] - 2026-12-17
 
 ### Changed
