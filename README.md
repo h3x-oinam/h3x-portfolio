@@ -1,6 +1,6 @@
-# Mister Oinam
+# H3X Oinam
 
-Personal digital workspace for Mister Oinam, designed with the **Terminal Editorial** system on a static-first Next.js 16 + React 19 + Tailwind CSS v4 + Bun stack.
+Personal digital workspace for H3X Oinam, designed with the **Terminal Editorial** system on a static-first Next.js 16 + React 19 + Tailwind CSS v4 + Bun stack.
 
 > Human by nature. Curious by default. Building with AI.
 
