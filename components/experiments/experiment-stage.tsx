@@ -3,14 +3,10 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import type { ExperimentId, PortfolioProject } from '@/lib/portfolio-data';
 
-const EXPERIMENT_LOADERS: Partial<
-  Record<ExperimentId, ComponentType>
-> = {
-  construct: lazy(() => import('./demos/construct-demo')),
-  'flip-tip': lazy(() => import('./demos/flip-tip-demo')),
-  'hot-slice': lazy(() => import('./demos/hot-slice-demo')),
-  'impossible-toggle': lazy(() => import('./demos/impossible-toggle-demo')),
-  'make-it-pop': lazy(() => import('./demos/make-it-pop-demo')),
+const EXPERIMENT_LOADERS: Partial<Record<ExperimentId, ComponentType>> = {
+  'agent-workflow': lazy(() => import('./demos/agent-workflow-sim')),
+  'prompt-svg': lazy(() => import('./demos/prompt-svg-studio')),
+  'refactor-lab': lazy(() => import('./demos/code-refactor-lab')),
 };
 
 interface ExperimentStageProps {

@@ -91,7 +91,9 @@ export function WorkspaceIndex({
           ls ./workspace
         </h2>
         <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA]">
-          {activeExperiments.length} live · {pendingExperiments.length} pending
+          {pendingExperiments.length > 0
+            ? `${activeExperiments.length} live · ${pendingExperiments.length} pending`
+            : `${activeExperiments.length} interactive`}
         </span>
       </div>
 

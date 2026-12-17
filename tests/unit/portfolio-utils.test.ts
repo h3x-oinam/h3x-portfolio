@@ -16,10 +16,10 @@ describe('portfolio-utils & data integrity', () => {
     const items: CommandItem[] = [
       {
         id: '1',
-        label: 'IMPOSSIBLE TOGGLE',
+        label: 'AGENT WORKFLOW VISUALIZER',
         group: 'EXPERIMENTS',
-        hint: 'Playful Control · 2025',
-        keywords: ['switch', 'spring'],
+        hint: 'Agent Systems · 2026',
+        keywords: ['agent', 'pipeline', 'orchestration'],
       },
       {
         id: '2',
@@ -32,7 +32,7 @@ describe('portfolio-utils & data integrity', () => {
 
     assert.equal(filterCommandItems(items, '').length, 2);
     assert.deepEqual(
-      filterCommandItems(items, 'toggle').map((i) => i.id),
+      filterCommandItems(items, 'agent').map((i) => i.id),
       ['1']
     );
     assert.deepEqual(
@@ -43,25 +43,25 @@ describe('portfolio-utils & data integrity', () => {
   });
 
   test('getProjectById resolves stable IDs without falling back to unrelated projects', () => {
-    const found = getProjectById(PROJECTS, 'impossible-toggle');
-    assert.equal(found?.title, 'IMPOSSIBLE TOGGLE');
+    const found = getProjectById(PROJECTS, 'agent-workflow-visualizer');
+    assert.equal(found?.title, 'AGENT WORKFLOW VISUALIZER');
     assert.equal(getProjectById(PROJECTS, 'does-not-exist'), undefined);
   });
 
-  test('getVisibleProjects separates featured and pending experiments', () => {
+  test('getVisibleProjects returns the 3 original AI-native experiments', () => {
     const featured = getVisibleProjects(PROJECTS, false);
     const all = getVisibleProjects(PROJECTS, true);
-    assert.equal(featured.length, 5);
-    assert.equal(all.length, 8);
+    assert.equal(featured.length, 3);
+    assert.equal(all.length, 3);
   });
 
-  test('workspace registry has 5 available demos and 3 coming-soon experiments with no fabricated vercel.com URLs', () => {
+  test('workspace registry contains 3 original available demos with no fabricated vercel.com URLs', () => {
     assert.deepEqual(
       WORKSPACE_DIRECTORIES.map((d) => d.id),
       ['selected-work', 'experiments', 'field-notes']
     );
-    assert.equal(getAvailableDemoCount(PROJECTS, 'experiments'), 5);
-    assert.equal(getProjectsByDirectory(PROJECTS, 'experiments').length, 8);
+    assert.equal(getAvailableDemoCount(PROJECTS, 'experiments'), 3);
+    assert.equal(getProjectsByDirectory(PROJECTS, 'experiments').length, 3);
 
     for (const project of PROJECTS) {
       assert.notEqual(project.liveUrl, 'https://vercel.com');

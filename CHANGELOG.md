@@ -10,6 +10,7 @@ All notable changes to the **Mister Oinam** personal digital workspace are docum
 - Unit tests (`tests/unit/drone-config.test.ts`) and Playwright E2E regression tests + real browser recording (`autonomous-dot-delivery.webm`).
 
 ### Changed
+- Replaced all 8 inherited starter sample experiments with 3 original Core Oinam AI-native interactive tools: **Agent Workflow Visualizer**, **Prompt-to-SVG Studio**, and **Contextual Refactor Lab** (complete with matching contextual previews and context-aware source-code snippets).
 - Renamed personal display identity from Mister Oinam (`~/misteroinam`) to **Core Oinam** (`coreoinam`) and enabled calm continuous looping on the 8-node neural symbol (`3.6s`) and Steam Reveal navigation icons (`3.4s`) per owner direction.
 
 ## [0.3.0] - 2026-12-17

@@ -128,23 +128,22 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await expect(backdrop).toHaveAttribute('data-code-context', 'idle');
     await expect(preview).toHaveAttribute('data-preview-project', 'idle');
 
-    // Hover Hot Slice -> updates both contextual preview and source-code backdrop
-    const hotSliceRow = page.getByTestId('experiment-row-hot-slice');
-    await hotSliceRow.hover();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'hot-slice');
-    await expect(preview).toHaveAttribute('data-preview-project', 'hot-slice');
+    // Hover Agent Workflow Visualizer -> updates both contextual preview and source-code backdrop
+    const agentRow = page.getByTestId('experiment-row-agent-workflow-visualizer');
+    await agentRow.hover();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'agent-workflow-visualizer');
+    await expect(preview).toHaveAttribute('data-preview-project', 'agent-workflow-visualizer');
 
-    // Focus Construct -> switches cleanly via keyboard
-    const constructRow = page.getByTestId('experiment-row-the-construct-not-found');
-    await constructRow.focus();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'the-construct-not-found');
-    await expect(preview).toHaveAttribute('data-preview-project', 'the-construct-not-found');
+    // Focus Prompt-to-SVG Studio -> switches cleanly via keyboard
+    const svgRow = page.getByTestId('experiment-row-prompt-to-svg-studio');
+    await svgRow.focus();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'prompt-to-svg-studio');
+    await expect(preview).toHaveAttribute('data-preview-project', 'prompt-to-svg-studio');
 
-    // Pending project shows honest placeholder preview
-    await page.getByRole('button', { name: /show pending \(3\)/i }).click();
-    await page.getByTestId('experiment-row-magnetic-dock').hover();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'magnetic-dock');
-    await expect(preview).toHaveAttribute('data-preview-project', 'magnetic-dock');
+    // Hover Contextual Refactor Lab -> switches cleanly
+    await page.getByTestId('experiment-row-contextual-refactor-lab').hover();
+    await expect(backdrop).toHaveAttribute('data-code-context', 'contextual-refactor-lab');
+    await expect(preview).toHaveAttribute('data-preview-project', 'contextual-refactor-lab');
   });
 
   test('opens coming-soon placeholder for Telegram, X, selected-work/, and field-notes/', async ({
@@ -215,7 +214,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
 
     const search = dialog.getByRole('textbox', { name: /filter workspace/i });
     await expect(search).toBeFocused();
-    await search.fill('inspect');
+    await search.fill('inspect workspace');
     await expect(dialog.getByRole('option', { name: /inspect workspace/i })).toBeVisible();
 
     await page.keyboard.press('Enter');
@@ -236,58 +235,40 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   });
 
-  test('all 5 working experiments function including Hot Slice keyboard controls, and 3 pending show honest placeholders', async ({
+  test('all 3 original Core Oinam AI-native tools function end-to-end inside native dialogs', async ({
     page,
   }) => {
     await page.goto('/');
 
-    // 1. Hot Slice — keyboard accessibility on SVG wedge
-    await page.getByTestId('experiment-row-hot-slice').click();
+    // 1. Agent Workflow Visualizer — run pipeline with retry edge case
+    await page.getByTestId('experiment-row-agent-workflow-visualizer').click();
     let dialog = page.locator('dialog[open]');
-    await expect(dialog.getByText('DETACHED: 1/6')).toBeVisible();
-    const wedge2 = dialog.getByRole('button', { name: 'Toggle wedge 2 of 6' });
-    await wedge2.focus();
-    await page.keyboard.press('Enter');
-    await expect(dialog.getByText('DETACHED: 2/6')).toBeVisible();
     await expect(dialog.getByText('EXTERNAL URL: PENDING')).toBeVisible();
+    await dialog.getByRole('button', { name: /retry edge case: off/i }).click();
+    await dialog.getByRole('button', { name: /run pipeline/i }).click();
+    await expect(dialog.getByTestId('agent-workflow-trace')).toContainText(
+      'All checks passed after 1 autonomous retry.',
+      { timeout: 5000 }
+    );
     await page.keyboard.press('Escape');
 
-    // 2. Impossible Toggle — click and dismiss cleanly
-    await page.getByTestId('experiment-row-impossible-toggle').click();
+    // 2. Prompt-to-SVG Studio — switch prompt seed and verify live vector synthesis
+    await page.getByTestId('experiment-row-prompt-to-svg-studio').click();
     dialog = page.locator('dialog[open]');
-    await dialog.getByRole('switch').click();
-    await expect(dialog.getByText(/nope\. not today\./i)).toBeVisible();
+    await dialog.getByRole('button', { name: 'orbital signal rings' }).click();
+    await expect(
+      dialog.getByRole('img', { name: /generated orbit svg mark/i })
+    ).toBeVisible();
     await page.keyboard.press('Escape');
 
-    // 3. Construct
-    await page.getByTestId('experiment-row-the-construct-not-found').click();
+    // 3. Contextual Refactor Lab — switch refactor case and After view mode
+    await page.getByTestId('experiment-row-contextual-refactor-lab').click();
     dialog = page.locator('dialog[open]');
-    await expect(dialog.getByText('ACTIVE NODES: 4/12')).toBeVisible();
-    await dialog.getByRole('button', { name: 'Toggle construct node 2' }).click();
-    await expect(dialog.getByText('ACTIVE NODES: 5/12')).toBeVisible();
-    await page.keyboard.press('Escape');
-
-    // 4. Flip Tip
-    await page.getByTestId('experiment-row-flip-to-tip').click();
-    dialog = page.locator('dialog[open]');
-    await dialog.getByRole('button', { name: /flip to tip \$5/i }).click();
-    await expect(dialog.getByText(/tipped \$5/i)).toBeVisible();
-    await page.keyboard.press('Escape');
-
-    // 5. Make It Pop
-    await page.getByTestId('experiment-row-make-it-pop').click();
-    dialog = page.locator('dialog[open]');
-    await dialog.getByRole('button', { name: 'Pop letter P' }).first().click();
-    await expect(dialog.getByText('ACTIVATE ANY LETTERFORM (1)')).toBeVisible();
-    await page.keyboard.press('Escape');
-
-    // 6. Pending experiments show honest placeholder (no range sliders)
-    await page.getByRole('button', { name: /show pending \(3\)/i }).click();
-    await page.getByTestId('experiment-row-magnetic-dock').click();
-    dialog = page.locator('dialog[open]');
-    await expect(dialog.getByTestId('experiment-placeholder')).toBeVisible();
-    await expect(dialog.getByText('// INITIALIZATION PENDING')).toBeVisible();
-    await expect(dialog.locator('input[type="range"]')).toHaveCount(0);
+    await dialog.getByRole('button', { name: /array index/i }).click();
+    await dialog.getByRole('button', { name: 'after', exact: true }).click();
+    await expect(dialog.getByTestId('refactor-code-output')).toContainText(
+      'getProjectById'
+    );
     await page.keyboard.press('Escape');
   });
 
@@ -405,7 +386,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(950);
-    await page.getByTestId('experiment-row-hot-slice').focus();
+    await page.getByTestId('experiment-row-agent-workflow-visualizer').focus();
     await page.getByRole('button', { name: /telegram/i }).hover();
     await page.waitForTimeout(420);
     await page.screenshot({
@@ -429,7 +410,7 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     const page = await context.newPage();
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    // 1 & 2: Initial neural init + staggered Steam Reveal
+    // 1 & 2: Initial drone delivery + Steam Reveal
     await page.waitForTimeout(1100);
 
     // 3: Independent icon hovers
@@ -444,11 +425,11 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.waitForTimeout(450);
 
     // 4 & 5: Contextual project previews + code backdrop transitions
-    await page.getByTestId('experiment-row-the-construct-not-found').hover();
+    await page.getByTestId('experiment-row-agent-workflow-visualizer').hover();
     await page.waitForTimeout(500);
-    await page.getByTestId('experiment-row-hot-slice').hover();
+    await page.getByTestId('experiment-row-prompt-to-svg-studio').hover();
     await page.waitForTimeout(500);
-    await page.getByTestId('experiment-row-impossible-toggle').hover();
+    await page.getByTestId('experiment-row-contextual-refactor-lab').hover();
     await page.waitForTimeout(500);
 
     // 6: Command palette open & close
@@ -457,11 +438,11 @@ test.describe('Core Oinam — Terminal Editorial & Quiet Intelligence E2E Suite'
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
 
-    // 7: Project dialog interaction
-    await page.getByTestId('experiment-row-hot-slice').click();
-    await page.waitForTimeout(400);
-    await page.locator('dialog[open]').getByRole('button', { name: 'Toggle wedge 2 of 6' }).click();
-    await page.waitForTimeout(450);
+    // 7: Project dialog interaction (Agent Workflow Visualizer)
+    await page.getByTestId('experiment-row-agent-workflow-visualizer').click();
+    await page.waitForTimeout(350);
+    await page.locator('dialog[open]').getByRole('button', { name: /run pipeline/i }).click();
+    await page.waitForTimeout(1200);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
 
