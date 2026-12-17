@@ -85,3 +85,10 @@
 - **Decision:** Replace modal experiment overlays (`ProjectModal`, `LabShell`, interactive timeline simulations, `ContextualPreview`, and `gsap` / `@gsap/react`) with three compact inline concept cards directly inside `experiments/` (`components/workspace/workspace-index.tsx` + `components/workspace/experiment-graphic.tsx`), each strictly bounded within the existing `58ch` column (`56×48px`–`74×58px` pure SVG/CSS micro-animation + `JetBrains Mono` title + 1–2 line plain-English summary).
 - **Rationale:** Keeping all three concepts directly visible inline removes dialog fatigue, drops unnecessary JS animation weight back to near zero, preserves `CodeBackdrop` hover crossfades, and honors `prefers-reduced-motion` + `visibilitychange` natively.
 - **Trade-off:** Interactive multi-step playback and node scrubbing are traded for instant visual scannability and editorial quietness.
+
+
+## ADR-017: H3X Oinam Identity, GitHub Integration, Repo Hygiene & MIT Open-Source Release
+
+- **Decision:** Finalize external branding around **H3X Oinam** (`h3xoinam`, `https://github.com/h3x-oinam`), integrate the monochrome hero GitHub portrait (`public/assets/github-profile.jpg`) and 5-item Octocat Steam Reveal navigation bar, remove `docs/IMPLEMENTATION_STATUS.md`, standardize `package.json` / `bun.lock` / `localStorage` key (`h3x-oinam:sound-enabled`), and release the portfolio workspace under the **MIT License** (`LICENSE`) with clear contributor attribution guidance and visual assets under `docs/assets/`.
+- **Rationale:** Consolidating naming across code, docs, and open-source metadata removes transitional template drift, while releasing under MIT with clear attribution lets developers fork and study the architecture cleanly without leaving personal assets or stale status trackers behind.
+- **Trade-off:** Changing the `localStorage` sound preference key resets any prior opt-in audio preference from earlier local development sessions back to the default muted state.

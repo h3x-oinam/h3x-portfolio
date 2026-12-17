@@ -10,7 +10,7 @@ import {
 } from 'react';
 import { playMicroSound, type SoundKind } from '@/lib/sound-engine';
 
-const SOUND_STORAGE_KEY = 'mister-oinam:sound-enabled';
+const SOUND_STORAGE_KEY = 'h3x-oinam:sound-enabled';
 
 interface SoundContextValue {
   soundEnabled: boolean;

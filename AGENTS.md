@@ -1,4 +1,4 @@
-# AGENTS.md — Mister Oinam
+# AGENTS.md — H3X Oinam
 
 Durable operating instructions for engineers and AI coding agents working on this repository.
 
@@ -11,7 +11,6 @@ Before editing code or UI, read these documents in order:
 3. `docs/MOTION_DIRECTIVE.md` (Quiet Intelligence motion language, Steam Reveal specs, durations, reduced-motion & lifecycle rules)
 4. `docs/ARCHITECTURE.md` (component boundaries, centralized registries, modal/audio lifecycle, placeholder model)
 5. `docs/DECISIONS.md` (recorded architectural and creative ADRs)
-6. `docs/IMPLEMENTATION_STATUS.md` (verified baseline, audit remediation tracking, outstanding owner inputs)
 
 ## Technology Stack
 
@@ -50,7 +49,7 @@ Every substantive change must pass all checks before completion:
 ```sh
 bun run typecheck   # tsc --noEmit
 bun run lint        # eslint .
-bun test            # unit tests (tests/unit/)
+bun run test        # unit tests (tests/unit/)
 bun run build       # next build (production)
 bun run test:e2e    # Playwright regression tests (tests/e2e/)
 ```

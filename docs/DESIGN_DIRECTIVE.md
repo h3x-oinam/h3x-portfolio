@@ -1,10 +1,10 @@
 # Design Directive — Terminal Editorial
 
-This document is the visual and interaction specification for **Mister Oinam**, combining Nordic Lagom restraint, editorial typography, terminal-inspired structure, and AI-native clarity.
+This document is the visual and interaction specification for **H3X Oinam**, combining Nordic Lagom restraint, editorial typography, terminal-inspired structure, and AI-native clarity.
 
 ## Brand Identity
 
-Mister Oinam represents three interconnected identities:
+H3X Oinam represents three interconnected identities:
 - **The Builder:** Designing and developing meaningful software, products, and intelligent systems.
 - **The Experimenter:** Exploring AI, creative engineering, interactive interfaces, and emerging technologies.
 - **The Thinker:** Exploring philosophy, human curiosity, and interdisciplinary ideas.
@@ -32,9 +32,9 @@ Defined in `app/globals.css` via Tailwind v4 `@theme inline`:
 
 | Role | Font Family | Weight | Scale |
 | --- | --- | --- | --- |
-| Personal identity (`Mister Oinam`) | `Instrument Serif` | `400` (regular) | `clamp(1.625rem, 1.45rem + 0.65vw, 2.5rem)` (~26px at 320px, ~28px at 390px, ~31px at 768px, ~33px at 1366px, ~36px at 1920px, capped at 40px on 3440px ultrawide) |
+| Personal identity (`H3X Oinam`) | `Instrument Serif` | `400` (regular) | `clamp(1.625rem, 1.45rem + 0.65vw, 2.5rem)` (~26px at 320px, ~28px at 390px, ~31px at 768px, ~33px at 1366px, ~36px at 1920px, capped at 40px on 3440px ultrawide) |
 | Biography & editorial prose | `Inter` | `400`, `500` | `15px–17px`, line-height `1.65` |
-| Navigation (`INDEX · EMAIL · TELEGRAM · X`) | `JetBrains Mono` | `400`, `500` | `12px–13px`, uppercase, tracking `0.08em` |
+| Navigation (`INDEX · GITHUB · EMAIL · TELEGRAM · X`) | `JetBrains Mono` | `400`, `500` | `12px–13px`, uppercase, tracking `0.08em` |
 | Workspace & project index | `JetBrains Mono` | `400`, `500` | `13px–14px` |
 | Technical metadata & footer | `JetBrains Mono` | `400` | `11px–12px` |
 | Decorative background code | `JetBrains Mono` | `400` | `12px`, `3.5%–5%` opacity, `aria-hidden="true"` |
@@ -49,7 +49,7 @@ The heading must establish identity quietly without overpowering the biography o
 
 ## Layout & Responsive Breakpoints
 
-- **Asymmetric left-anchored editorial column** (`max-w-[58ch]`), generous negative space, normal document flow (never `overflow: hidden` on the root scroll container, never fixed bottom footer).
+- **Asymmetric left-anchored editorial column** (`max-w-[58ch]`), two-column hero grid above the fold on `sm+` aligning the square monochrome GitHub portrait (`public/assets/github-profile.jpg`) flush with the workspace right boundary, generous negative space, and normal document flow (never `overflow: hidden` on the root scroll container, never fixed bottom footer).
 - **Small mobile (`320×568`):** Single column, `px-4`, zero background code texture, naturally wrapping 44px touch targets, zero horizontal overflow.
 - **Mobile (`390×844`):** Clean single column, `px-5`, comfortable vertical rhythm, 44px touch targets, natural footer wrap.
 - **Tablet (`768×1024`):** Comfortable left-offset editorial column (`md:pl-[10vw]`), generous whitespace.
