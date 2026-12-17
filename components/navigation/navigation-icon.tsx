@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
 
-export type NavIconKind = 'index' | 'email' | 'telegram' | 'x';
+export type NavIconKind = 'index' | 'github' | 'email' | 'telegram' | 'x';
 
 interface NavigationIconProps {
   kind: NavIconKind;
@@ -224,6 +224,43 @@ export function NavigationIcon({
             transition={{
               ...baseTransition,
               delay: reducedMotion ? 0 : 0.11,
+            }}
+          />
+        </svg>
+      );
+
+    case 'github':
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className={className}
+          aria-hidden="true"
+          data-nav-icon="github"
+        >
+          {/* GitHub Octocat silhouette outline */}
+          <motion.path
+            d="M15 21V17.4C15 16.4 14.65 15.6 14.06 15.05C17.2 14.7 20.5 13.5 20.5 8.1A5.3 5.3 0 0 0 19.05 4.4A4.9 4.9 0 0 0 18.95 2.5C18.95 2.5 17.75 2.15 15.05 3.95A13.2 13.2 0 0 0 8.95 3.95C6.25 2.15 5.05 2.5 5.05 2.5A4.9 4.9 0 0 0 4.95 4.4A5.3 5.3 0 0 0 3.5 8.1C3.5 13.48 6.8 14.68 9.94 15.07C9.35 15.62 9 16.4 9 17.4V21"
+            stroke="#A6B8A0"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={pathInitial}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={baseTransition}
+          />
+          <motion.path
+            d="M9 18.2C4.6 19.5 4.5 16.2 2.8 15.7"
+            stroke="#A6B8A0"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={pathInitial}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{
+              ...baseTransition,
+              delay: reducedMotion ? 0 : 0.09,
             }}
           />
         </svg>

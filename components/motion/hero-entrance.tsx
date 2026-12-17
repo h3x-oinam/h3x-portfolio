@@ -222,17 +222,25 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
               }
         }
       >
-        <Image
-          src="/assets/h3x-oinam-coding-droid.png"
-          alt="H3X Oinam pixel-art coding droid"
-          width={539}
-          height={455}
-          unoptimized
-          priority
-          data-testid="identity-droid"
-          style={{ imageRendering: 'pixelated' }}
-          className="h-auto w-[144px] select-none mix-blend-lighten min-[380px]:w-[156px] sm:w-[164px] lg:w-[174px]"
-        />
+        <a
+          href={SITE_CONFIG.github.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
+          data-testid="github-profile-link"
+          className="group block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A6B8A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090B]"
+        >
+          <Image
+            src="/assets/github-profile.jpg"
+            alt="H3X Oinam monochrome pixel-art workspace portrait"
+            width={1024}
+            height={1024}
+            unoptimized
+            priority
+            data-testid="github-profile-image"
+            className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
+          />
+        </a>
       </motion.div>
     </header>
   );

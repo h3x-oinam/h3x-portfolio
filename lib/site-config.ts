@@ -29,6 +29,12 @@ export const SITE_CONFIG = {
     // Pending final owner verification before production release
     ownerVerified: false,
   },
+  github: {
+    label: 'GITHUB',
+    href: 'https://github.com/h3x-oinam',
+    handle: '@h3x-oinam',
+    status: 'available' as AvailabilityStatus,
+  },
   channels: [
     {
       id: 'telegram',

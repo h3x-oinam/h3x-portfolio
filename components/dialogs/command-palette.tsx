@@ -182,30 +182,51 @@ export function CommandPalette({
       },
     ];
 
-    const channelItems: PaletteActionItem[] = SITE_CONFIG.channels.filter(
-      (ch) => ch.status !== 'hidden'
-    ).map((ch) => ({
-      id: `channel-${ch.id}`,
-      label: ch.label,
-      group: 'CHANNELS',
-      hint: ch.status === 'available' && ch.handle ? ch.handle : 'COMING SOON',
-      keywords: ['social', 'profile', ch.id, ch.label],
-      icon: 'channel',
-      onRun: () => {
-        setQuery('');
-        setSelectedIndex(0);
-        if (ch.status === 'available' && ch.href) {
+    const channelItems: PaletteActionItem[] = [
+      {
+        id: 'channel-github',
+        label: SITE_CONFIG.github.label,
+        group: 'CHANNELS',
+        hint: SITE_CONFIG.github.handle,
+        keywords: ['social', 'profile', 'github', 'code', 'h3x-oinam'],
+        icon: 'channel',
+        onRun: () => {
+          setQuery('');
+          setSelectedIndex(0);
           onClose();
-          window.open(ch.href, '_blank', 'noopener,noreferrer');
-        } else {
-          onOpenPlaceholder({
-            title: ch.placeholderTitle,
-            label: '// INITIALIZATION PENDING',
-            detail: ch.placeholderDetail,
-          });
-        }
+          window.open(SITE_CONFIG.github.href, '_blank', 'noopener,noreferrer');
+        },
       },
-    }));
+      ...SITE_CONFIG.channels
+        .filter((ch) => ch.status !== 'hidden')
+        .map(
+          (ch): PaletteActionItem => ({
+            id: `channel-${ch.id}`,
+            label: ch.label,
+            group: 'CHANNELS',
+            hint:
+              ch.status === 'available' && ch.handle
+                ? ch.handle
+                : 'COMING SOON',
+            keywords: ['social', 'profile', ch.id, ch.label],
+            icon: 'channel',
+            onRun: () => {
+              setQuery('');
+              setSelectedIndex(0);
+              if (ch.status === 'available' && ch.href) {
+                onClose();
+                window.open(ch.href, '_blank', 'noopener,noreferrer');
+              } else {
+                onOpenPlaceholder({
+                  title: ch.placeholderTitle,
+                  label: '// INITIALIZATION PENDING',
+                  detail: ch.placeholderDetail,
+                });
+              }
+            },
+          })
+        ),
+    ];
 
     return [...projectItems, ...workspaceItems, ...actionItems, ...channelItems];
   }, [

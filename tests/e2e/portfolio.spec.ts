@@ -15,7 +15,7 @@ const TARGET_VIEWPORTS = [
 ] as const;
 
 test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite', () => {
-  test('renders Terminal Editorial identity, two-column far-right coding droid, exact 4-item navigation, and Personal Manifest footer without legacy relics', async ({
+  test('renders Terminal Editorial identity, two-column far-right GitHub portrait, exact 5-item navigation, and Personal Manifest footer without legacy relics', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -28,34 +28,53 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     const heading = page.getByRole('heading', { level: 1, name: 'H3X Oinam' });
     await expect(heading).toBeVisible();
-    const droid = page.getByTestId('identity-droid');
-    await expect(droid).toBeVisible();
+    await expect(page.getByTestId('identity-droid')).toHaveCount(0);
+    const githubLink = page.getByTestId('github-profile-link');
+    const portrait = page.getByTestId('github-profile-image');
+    await expect(githubLink).toHaveAttribute('href', 'https://github.com/h3x-oinam');
+    await expect(githubLink).toHaveAttribute('target', '_blank');
+    await expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(portrait).toBeVisible();
     const bio = page.getByTestId('hero-bio');
     const swarmCard = page.getByTestId('experiment-row-swarm-orchestrator');
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
 
-    const [h1Box, droidBox, bioBox, cardBox, navBox] = await Promise.all([
+    const [h1Box, portraitBox, bioBox, cardBox, navBox] = await Promise.all([
       heading.boundingBox(),
-      droid.boundingBox(),
+      portrait.boundingBox(),
       bio.boundingBox(),
       swarmCard.boundingBox(),
       nav.boundingBox(),
     ]);
     expect(h1Box).not.toBeNull();
-    expect(droidBox).not.toBeNull();
+    expect(portraitBox).not.toBeNull();
     expect(bioBox).not.toBeNull();
     expect(cardBox).not.toBeNull();
     expect(navBox).not.toBeNull();
 
-    // Two-column desktop hero: droid width ~160-185px, far right, flush with workspace cards below
-    expect(droidBox!.width).toBeGreaterThanOrEqual(155);
-    expect(droidBox!.width).toBeLessThanOrEqual(190);
-    expect(droidBox!.x).toBeGreaterThan(h1Box!.x + h1Box!.width + 20);
-    expect(droidBox!.x).toBeGreaterThanOrEqual(bioBox!.x + bioBox!.width - 2);
+    // Two-column desktop hero: square portrait ~180-200px, far right, flush with workspace cards below
+    expect(portraitBox!.width).toBeGreaterThanOrEqual(176);
+    expect(portraitBox!.width).toBeLessThanOrEqual(204);
+    expect(Math.abs(portraitBox!.width - portraitBox!.height)).toBeLessThanOrEqual(2);
+    expect(portraitBox!.x).toBeGreaterThan(h1Box!.x + h1Box!.width + 20);
+    expect(portraitBox!.x).toBeGreaterThanOrEqual(bioBox!.x + bioBox!.width - 2);
     expect(
-      Math.abs(droidBox!.x + droidBox!.width - (cardBox!.x + cardBox!.width))
+      Math.abs(portraitBox!.x + portraitBox!.width - (cardBox!.x + cardBox!.width))
     ).toBeLessThanOrEqual(6);
-    expect(droidBox!.y + droidBox!.height).toBeLessThanOrEqual(navBox!.y + 4);
+    expect(portraitBox!.y + portraitBox!.height).toBeLessThanOrEqual(navBox!.y + 4);
+
+    // Ensure no circular crop, border, shadow, or extra glow on the GitHub profile image
+    const portraitStyle = await portrait.evaluate((el) => {
+      const style = window.getComputedStyle(el);
+      return {
+        borderRadius: style.borderRadius,
+        boxShadow: style.boxShadow,
+        borderTopWidth: style.borderTopWidth,
+      };
+    });
+    expect(portraitStyle.borderRadius).toBe('0px');
+    expect(portraitStyle.boxShadow).toBe('none');
+    expect(portraitStyle.borderTopWidth).toBe('0px');
 
     await expect(page.getByTestId('ai-brand-symbol')).toHaveAttribute('data-logo-mode', 'loop');
     await expect(page.getByText('h3xoinam', { exact: true })).toBeVisible();
@@ -63,6 +82,21 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await expect(
       page.getByText('Building at the intersection of artificial intelligence, technology, design and human curiosity.')
     ).toBeVisible();
+
+    const navLabels = await nav.locator('a, button').allInnerTexts();
+    expect(navLabels.map((text) => text.trim())).toEqual([
+      '[ INDEX ]',
+      'GITHUB',
+      'EMAIL',
+      'TELEGRAM',
+      'X',
+    ]);
+
+    const navGithubLink = nav.getByRole('link', { name: /github/i });
+    await expect(navGithubLink).toHaveAttribute('href', 'https://github.com/h3x-oinam');
+    await expect(navGithubLink).toHaveAttribute('target', '_blank');
+    await expect(navGithubLink).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(navGithubLink.locator('svg')).toHaveCount(0);
 
     await expect(nav.getByRole('button', { name: /index/i })).toBeVisible();
     await expect(nav.getByRole('button', { name: /copy email address/i })).toBeVisible();
@@ -97,12 +131,13 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     const items = [
       { kind: 'index', locator: nav.getByRole('button', { name: /index/i }) },
+      { kind: 'github', locator: nav.getByRole('link', { name: /github/i }) },
       { kind: 'email', locator: nav.getByRole('button', { name: /copy email address/i }) },
       { kind: 'telegram', locator: nav.getByRole('button', { name: /telegram/i }) },
       { kind: 'x', locator: nav.getByRole('button', { name: /^x /i }) },
     ] as const;
 
-    // In default idle state, all 4 icons are mounted in continuous ambient loop mode
+    // In default idle state, all 5 icons are mounted in continuous ambient loop mode
     for (const item of items) {
       await expect(page.getByTestId(`steam-icon-${item.kind}`)).toHaveAttribute(
         'data-steam-mode',
@@ -136,11 +171,21 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     // Keyboard focus settles matching icon cleanly, then resumes loop on blur
     await items[1].locator.focus();
-    await expect(page.getByTestId('steam-icon-email')).toHaveAttribute(
+    await expect(page.getByTestId('steam-icon-github')).toHaveAttribute(
       'data-steam-mode',
       'active'
     );
     await items[1].locator.blur();
+    await expect(page.getByTestId('steam-icon-github')).toHaveAttribute(
+      'data-steam-mode',
+      'loop'
+    );
+    await items[2].locator.focus();
+    await expect(page.getByTestId('steam-icon-email')).toHaveAttribute(
+      'data-steam-mode',
+      'active'
+    );
+    await items[2].locator.blur();
     await expect(page.getByTestId('steam-icon-email')).toHaveAttribute(
       'data-steam-mode',
       'loop'
@@ -339,6 +384,10 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       'data-steam-mode',
       'reduced'
     );
+    await expect(page.getByTestId('steam-icon-github')).toHaveAttribute(
+      'data-steam-mode',
+      'reduced'
+    );
     await expect(page.getByTestId('ai-brand-symbol')).toHaveAttribute(
       'data-logo-mode',
       'reduced'
@@ -449,6 +498,8 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     // 3: Independent icon hovers
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     await nav.getByRole('button', { name: /index/i }).hover();
+    await page.waitForTimeout(450);
+    await nav.getByRole('link', { name: /github/i }).hover();
     await page.waitForTimeout(450);
     await nav.getByRole('button', { name: /copy email address/i }).hover();
     await page.waitForTimeout(450);

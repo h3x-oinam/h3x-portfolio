@@ -71,7 +71,12 @@ describe('portfolio-utils & data integrity', () => {
     }
   });
 
-  test('social channels never fabricate handles or point to generic homepages', () => {
+  test('github identity and social channels remain honest without fabricated handles', () => {
+    assert.equal(SITE_CONFIG.github.label, 'GITHUB');
+    assert.equal(SITE_CONFIG.github.href, 'https://github.com/h3x-oinam');
+    assert.equal(SITE_CONFIG.github.handle, '@h3x-oinam');
+    assert.equal(SITE_CONFIG.github.status, 'available');
+
     assert.deepEqual(
       SITE_CONFIG.channels.map((c) => c.id),
       ['telegram', 'x']

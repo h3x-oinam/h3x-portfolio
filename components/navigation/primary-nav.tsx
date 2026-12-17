@@ -125,8 +125,37 @@ export function PrimaryNav({
 
         <span className="relative inline-flex items-center">
           <SteamIcon
-            kind="email"
+            kind="github"
             index={1}
+            active={isItemActive('github')}
+            pageVisible={pageVisible}
+          />
+          <a
+            href={SITE_CONFIG.github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => triggerSound('tick')}
+            onPointerEnter={handlePointerEnter('github')}
+            onPointerLeave={handlePointerLeave('github')}
+            onFocus={() => setFocusedItem('github')}
+            onBlur={() =>
+              setFocusedItem((prev) => (prev === 'github' ? null : prev))
+            }
+            aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
+            className="inline-flex min-h-[44px] items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+          >
+            {SITE_CONFIG.github.label}
+          </a>
+        </span>
+
+        <span aria-hidden="true" className="select-none text-[#A1A1AA]/60">
+          ·
+        </span>
+
+        <span className="relative inline-flex items-center">
+          <SteamIcon
+            kind="email"
+            index={2}
             active={isItemActive('email')}
             pageVisible={pageVisible}
           />
@@ -165,7 +194,7 @@ export function PrimaryNav({
             <span className="relative inline-flex items-center">
               <SteamIcon
                 kind={channel.id}
-                index={idx + 2}
+                index={idx + 3}
                 active={isItemActive(channel.id)}
                 pageVisible={pageVisible}
               />
