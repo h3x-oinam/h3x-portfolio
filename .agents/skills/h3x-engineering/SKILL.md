@@ -3,7 +3,7 @@ name: h3x-engineering
 description: Governs architecture, implementation, refactoring, debugging, verification, documentation, and controlled releases for the H3X Oinam portfolio. Use for substantive engineering work, refactors, bug fixes, tests, reviews, and release prep in this repository.
 license: MIT
 metadata:
-  repo: https://github.com/h3x-oinam/h3x-oinam
+  repo: https://github.com/h3x-oinam/h3x-portfolio
   upstream_mattpocock_skills: 61703f8f71d668e40369940cc95e0d758d02e67b
   upstream_cursor_pstack: afb86ec1a63782b2fbf7c7baa77753f5b232135d
   upstream_poteto_eval: eb55343ae3a4756eb49fee9367d1e870992414b4
@@ -11,7 +11,7 @@ metadata:
 
 # H3X Oinam Engineering Protocol
 
-Canonical engineering workflow and durable invariants for `h3x-oinam/h3x-oinam`, usable offline with zero external network assumptions.
+Canonical engineering workflow and durable invariants for `h3x-oinam/h3x-portfolio`, usable offline with zero external network assumptions.
 
 ## 1. Project Invariants & Design Restraints
 

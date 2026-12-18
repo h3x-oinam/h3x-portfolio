@@ -5,10 +5,10 @@
   "packageManager": "bun@1.3.14",
   "license": "MIT",
   "description": "An AI-native developer portfolio built with Next.js, blending Terminal Editorial minimalism, Quiet Intelligence motion, and static-first engineering.",
-  "homepage": "https://github.com/h3x-oinam/h3x-oinam",
+  "homepage": "https://github.com/h3x-oinam/h3x-portfolio",
   "repository": {
     "type": "git",
-    "url": "https://github.com/h3x-oinam/h3x-oinam.git"
+    "url": "https://github.com/h3x-oinam/h3x-portfolio.git"
   },
   "scripts": {
     "dev": "next dev",

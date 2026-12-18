@@ -80,7 +80,7 @@ export const SITE_CONFIG = {
   copyright: '© 2026 H3X Oinam',
   license: {
     label: 'MIT License',
-    href: 'https://github.com/h3x-oinam/h3x-oinam/blob/main/LICENSE',
+    href: 'https://github.com/h3x-oinam/h3x-portfolio/blob/main/LICENSE',
     creditHref: 'https://github.com/h3x-oinam',
   },
   eofMarker: 'EOF_',

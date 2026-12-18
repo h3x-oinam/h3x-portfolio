@@ -174,7 +174,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       footer.getByRole('link', { name: 'MIT License' })
     ).toHaveAttribute(
       'href',
-      'https://github.com/h3x-oinam/h3x-oinam/blob/main/LICENSE'
+      'https://github.com/h3x-oinam/h3x-portfolio/blob/main/LICENSE'
     );
 
     expect(consoleErrors).toEqual([]);

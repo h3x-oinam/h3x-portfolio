@@ -6,6 +6,7 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ### Changed
 
+- Migrated the portfolio repository from `h3x-oinam/h3x-oinam` to `h3x-oinam/h3x-portfolio` (`package.json`, `lib/site-config.ts`, `SECURITY.md`, `AGENTS.md`, tests, and agent metadata) to separate the portfolio app from the future profile repository.
 - Replaced `eslint`, `eslint-config-next`, and `eslint.config.mjs` with unified `@biomejs/biome` linting/formatting (`biome.json`, `.editorconfig`).
 - Redesigned `README.md` with Nordic Lagom Pixel Noir layout (`h3x-banner.webp`, `h3x-workspace.webp`, `h3x-footer.webp`).
 - Upgraded inline `experiments/` cards with live directory status readouts, category/stack metadata, active technical-note reveal, inset active indicator, and reactive SVG telemetry (`components/workspace/workspace-index.tsx`, `components/workspace/experiment-graphic.tsx`, `app/globals.css`).
