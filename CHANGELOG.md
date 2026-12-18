@@ -5,12 +5,15 @@ All notable releases for **H3X Oinam** (`h3x-oinam`) are documented here, follow
 ## [Unreleased]
 
 ### Added
+- **Animated Portrait & Reduced-Motion Fallback:** Added looping monochrome pixel-art hero portrait (`public/assets/github-profile.gif`) paired with automatic static fallback (`public/assets/github-profile.jpg`) under `prefers-reduced-motion: reduce`, with Playwright verification in `tests/e2e/portfolio.spec.ts`.
+- **GitHub Community Health Policies:** Added `SECURITY.md`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/bug_report.yml`, and `.github/ISSUE_TEMPLATE/config.yml`.
 - **Modal Fallback Accessibility:** Trapped `Tab`/`Shift+Tab` focus, `Escape` dismissal, `aria-modal="true"`, and trigger focus restoration when native `<dialog>.showModal()` is unavailable.
 - **Canonical Engineering Workflow:** Added `.agents/skills/h3x-engineering/SKILL.md` consolidating architectural invariants, design restraints, verification protocol, and release discipline.
 - **Error Boundaries & Operational Resilience:** Added Next.js 16 `app/error.tsx`, `app/global-error.tsx`, and `app/not-found.tsx`, `onError` monochrome fallback on the hero GitHub portrait, `parseOptionalSiteUrl()` validation, and `dialog.showModal` guard.
 - **GitHub Actions CI Workflow:** Added `.github/workflows/ci.yml` running `bun install --frozen-lockfile`, `bun run verify`, and Chromium Playwright E2E (`bun run test:e2e -- --workers=2`) on `main` pushes, pull requests, and manual triggers with `contents: read` permissions and failure-only artifact uploads.
 
 ### Changed
+- **GitHub Profile & Portfolio README Upgrade:** Reframed `README.md` for its dual role as the `@h3x-oinam` GitHub profile home page and H3X Oinam portfolio codebase, embedding `public/assets/github-profile.gif`, adaptive badges (`badge-portfolio.svg`, `badge-static.svg`, `badge-a11y.svg`), security iconography (`icon-security.svg`), and verified engineering links.
 - **README & Visual Assets Redesign:** Replaced `docs/assets/` captures with unified Terminal Noir WebP renders (`banner.webp`, `laptop-and-mobile.webp`, `experiments.webp`, `footer.webp`), adaptive Light/Dark SVG badges and iconography (`docs/assets/svg/`), and streamlined documentation tables in `README.md`.
 - **Hook & State Consolidation:** Shared `hooks/use-page-visible.ts` and `hooks/use-reduced-motion-safe.ts`, centralized email clipboard status inside `PortfolioShell`, memoized `SoundProvider` context, and cleaned up dead motion tokens and redundant palette state resets.
 

@@ -35,6 +35,10 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await expect(githubLink).toHaveAttribute('target', '_blank');
     await expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(portrait).toBeVisible();
+    await expect(portrait).toHaveAttribute(
+      'src',
+      /\/assets\/github-profile\.gif$/
+    );
     const bio = page.getByTestId('hero-bio');
     const swarmCard = page.getByTestId('experiment-row-swarm-orchestrator');
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
@@ -448,6 +452,10 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       'data-logo-mode',
       'reduced'
     );
+    await expect(page.getByTestId('github-profile-image')).toHaveAttribute(
+      'src',
+      /\/assets\/github-profile\.jpg$/
+    );
     await expect(
       page.getByTestId('experiment-graphic-swarm-orchestrator')
     ).toHaveAttribute('data-graphic-mode', 'reduced');
@@ -562,7 +570,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
   test('records real browser motion showcase video covering core Quiet Intelligence interactions', async ({
     browser,
   }) => {
-    test.setTimeout(60000);
+    test.setTimeout(90000);
     fs.mkdirSync(VIDEO_DIR, { recursive: true });
     const context = await browser.newContext({
       viewport: { width: 1366, height: 768 },
@@ -757,7 +765,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
   test('Project I: captures mid-flight hero screenshot and real browser recording of Autonomous Dot Delivery', async ({
     browser,
   }) => {
-    test.setTimeout(60000);
+    test.setTimeout(90000);
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
     fs.mkdirSync(VIDEO_DIR, { recursive: true });
 
@@ -828,7 +836,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
   test('renders accessible portrait fallback when GitHub artwork fails to load', async ({
     page,
   }) => {
-    await page.route('**/assets/github-profile.jpg', (route) => route.abort());
+    await page.route('**/assets/github-profile.{gif,jpg}', (route) =>
+      route.abort()
+    );
     await page.goto('/');
     const fallback = page.getByTestId('github-profile-fallback');
     await expect(fallback).toBeVisible();

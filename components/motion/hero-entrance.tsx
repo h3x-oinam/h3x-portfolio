@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   HERO_CHOREOGRAPHY,
   MOTION_DURATION,
@@ -14,13 +14,14 @@ import { AiBrandSymbol } from '@/components/identity/ai-brand-symbol';
 import { AutonomousDrone } from '@/components/identity/autonomous-drone';
 import { useFlightGeometry } from '@/hooks/use-flight-geometry';
 import { useDroneMission } from '@/hooks/use-drone-mission';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 
 interface HeroEntranceProps {
   isDialogOpen?: boolean;
 }
 
 export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionSafe();
   const heroRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLButtonElement>(null);
   const iGlyphRef = useRef<HTMLSpanElement>(null);
@@ -65,6 +66,11 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
     }
   }, []);
 
+  const activeAvatarSrc = reducedMotion
+    ? SITE_CONFIG.github.staticAvatarSrc
+    : SITE_CONFIG.github.avatarSrc;
+  const activeAvatarSize = reducedMotion ? 1024 : 384;
+
   const portraitFrameClass =
     'block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px]';
   const portraitContent = avatarFailed ? (
@@ -83,10 +89,10 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
   ) : (
     <Image
       ref={avatarRef}
-      src={SITE_CONFIG.github.avatarSrc}
+      src={activeAvatarSrc}
       alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
-      width={1024}
-      height={1024}
+      width={activeAvatarSize}
+      height={activeAvatarSize}
       unoptimized
       priority
       onError={() => setAvatarFailed(true)}
