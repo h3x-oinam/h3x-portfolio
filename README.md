@@ -90,7 +90,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Verify locally with `bun run verify` and `bun run test:e2e -- --workers=2`. Customize identity in [`lib/site-config.ts`](./lib/site-config.ts) and projects in [`lib/portfolio-data.ts`](./lib/portfolio-data.ts).
+Verify locally with `bun run verify`. For Chromium E2E tests, install the browser first with `bunx playwright install chromium` (add `--with-deps` on Linux), then run `bun run test:e2e -- --workers=2`. Customize identity in [`lib/site-config.ts`](./lib/site-config.ts) and projects in [`lib/portfolio-data.ts`](./lib/portfolio-data.ts).
 
 <a id="security"></a>
 
