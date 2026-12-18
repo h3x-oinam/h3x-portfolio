@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="16" viewBox="0 0 880 16" fill="none" aria-hidden="true">
+  <style>
+    .line { stroke: #d4d4d8; }
+    .cross { stroke: #3f523a; }
+    @media (prefers-color-scheme: dark) {
+      .line { stroke: #27272a; }
+      .cross { stroke: #a6b8a0; }
+    }
+  </style>
+  <line class="line" x1="0" y1="8" x2="424" y2="8" stroke-width="1"/>
+  <line class="line" x1="456" y1="8" x2="880" y2="8" stroke-width="1"/>
+  <path class="cross" d="M440 2V14M434 8H446" stroke-width="1.2"/>
+</svg>

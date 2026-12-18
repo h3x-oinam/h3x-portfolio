@@ -1,75 +1,92 @@
-<div align="center">
+<div id="top" align="center">
 
 <a href="https://github.com/h3x-oinam">
-  <img src="./docs/assets/banner.webp" alt="H3X Oinam — Builder, AI-Native, Explorer" width="100%" />
+  <img src="./docs/assets/banner.webp" alt="H3X Oinam | Builder, AI-Native, Explorer" width="100%" />
 </a>
 
-<h1>H3X Oinam</h1>
-
-<p><code>BUILDER / AI-NATIVE / EXPLORER</code></p>
-
-<p>Building at the intersection of artificial intelligence, technology, design and human curiosity.</p>
-
-<blockquote>Human by nature. Curious by default. Building with AI.</blockquote>
+<br />
 
 <p>
-  <a href="#the-workspace">Workspace</a> &middot;
-  <a href="#responsive-experience">Responsive</a> &middot;
-  <a href="#experimental-workspace">Experiments</a> &middot;
-  <a href="#interaction-craftsmanship">Interactions</a> &middot;
-  <a href="#quick-start">Quick Start</a> &middot;
-  <a href="#documentation">Docs</a> &middot;
-  <a href="#license">MIT License</a>
+  <a href="https://nextjs.org"><img src="./docs/assets/svg/badge-nextjs.svg" alt="Next.js 16.5" height="26" /></a>&nbsp;
+  <a href="https://react.dev"><img src="./docs/assets/svg/badge-react.svg" alt="React 19" height="26" /></a>&nbsp;
+  <a href="https://www.typescriptlang.org"><img src="./docs/assets/svg/badge-typescript.svg" alt="TypeScript" height="26" /></a>&nbsp;
+  <a href="https://tailwindcss.com"><img src="./docs/assets/svg/badge-tailwind.svg" alt="Tailwind v4" height="26" /></a>&nbsp;
+  <a href="https://bun.sh"><img src="./docs/assets/svg/badge-bun.svg" alt="Bun 1.3" height="26" /></a>&nbsp;
+  <a href="./LICENSE"><img src="./docs/assets/svg/badge-mit.svg" alt="MIT License" height="26" /></a>
 </p>
+
+<p>
+  <a href="#workspace">Workspace</a> &middot;
+  <a href="#experiments">Experiments</a> &middot;
+  <a href="#interactions">Interactions</a> &middot;
+  <a href="#quick-start">Quick Start</a> &middot;
+  <a href="#customize">Customize</a> &middot;
+  <a href="#license">License</a>
+</p>
+
+<p>Static-first personal workspace pairing <strong>Terminal Noir</strong> editorial restraint with <strong>Quiet Intelligence</strong> motion, built on Next.js 16 and React 19 with zero backend complexity.</p>
+
+<img src="./docs/assets/svg/divider.svg" alt="" width="100%" />
 
 </div>
 
----
+<a id="workspace"></a>
 
-A calm, static-first personal workspace built on Next.js 16 and React 19, pairing **Terminal Noir** editorial typography with **Quiet Intelligence** motion and zero backend complexity.
+## <img src="./docs/assets/svg/icon-workspace.svg" width="18" height="18" align="absmiddle" alt="" /> Workspace
 
-## The workspace
+<a href="#workspace">
+  <img src="./docs/assets/laptop-and-mobile.webp" alt="H3X Oinam desktop and mobile responsive workspace showcase" width="100%" />
+</a>
 
-<img src="./docs/assets/laptop.webp" alt="H3X Oinam desktop workspace rendered at 1366x768" width="100%" />
+| Viewport | Layout & Interactive Behavior |
+| :--- | :--- |
+| **Desktop (`1366x768+`)** | Asymmetric hero pairing `H3X Oinam` identity and looping neural mark with a monochrome portrait flush to `$ ls ./workspace`, plus subtle context-reactive code on the right margin. |
+| **Mobile (`320px-639px`)** | Collapses into an airy single column with `>= 44px` tap targets, wrapped navigation, immediate first-tap actions, and zero horizontal overflow up to 200% zoom. |
 
-Above the fold pairs the restrained serif identity and looping neural mark on the left with a monochrome GitHub portrait aligned flush to the `$ ls ./workspace` boundary, leaving subtle context-reactive code on the right margin.
+<div align="center">
+  <img src="./docs/assets/svg/divider.svg" alt="" width="100%" />
+</div>
 
-## Responsive experience
+<a id="experiments"></a>
 
-<p align="center">
-  <img src="./docs/assets/mobile.webp" alt="H3X Oinam mobile layout rendered at 390x844" width="340" />
-</p>
+## <img src="./docs/assets/svg/icon-lattice.svg" width="18" height="18" align="absmiddle" alt="" /> Experiments
 
-On smaller screens, the composition collapses into a clean single column with generous negative space, naturally wrapping `>= 44px` navigation targets, immediate first-tap actions, and full zero-overflow support across narrow viewports and 200% browser zoom.
+<a href="#experiments">
+  <img src="./docs/assets/experiments.webp" alt="H3X Oinam workspace experiments directory: Swarm Orchestrator, MCP x Skill Runtime, and MD Directive Engine" width="100%" />
+</a>
 
-## Experimental workspace
+Inside `$ ls ./workspace`, `experiments/` presents three inline pure CSS and SVG micro-graphics without heavy modal bloat. Hovering or focusing a concept updates the desktop source-code backdrop live, while `selected-work/` and `field-notes/` keep honest `(coming soon)` placeholders until published.
 
-<img src="./docs/assets/experiments.webp" alt="Inline concept cards inside experiments/: Swarm Orchestrator, MCP x Skill Runtime, and MD Directive Engine" width="100%" />
+| Mark | Concept | Architecture Focus |
+| :---: | :--- | :--- |
+| <img src="./docs/assets/svg/icon-swarm.svg" width="18" height="18" alt="Swarm Orchestrator" /> | **Swarm Orchestrator** | Concentric orbits modeling coordinator delegation across isolated worktrees and a shared message board. |
+| <img src="./docs/assets/svg/icon-mcp.svg" width="18" height="18" alt="MCP x Skill Runtime" /> | **MCP x Skill Runtime** | Sweeping radar illustrating progressive `SKILL.md` discovery bound to scoped JSON-RPC MCP tool schemas. |
+| <img src="./docs/assets/svg/icon-directives.svg" width="18" height="18" alt="MD Directive Engine" /> | **MD Directive Engine** | Layered ripple emitter expressing deterministic instruction precedence across `AGENTS.md`, skills, and checks. |
 
-Inside `$ ls ./workspace` (`experiments/`), three inline visual concepts explore modern agentic engineering patterns using lightweight pure CSS and SVG loops rather than heavy interactive backends:
+<div align="center">
+  <img src="./docs/assets/svg/divider.svg" alt="" width="100%" />
+</div>
 
-- **Swarm Orchestrator:** Concentric multi-agent orbits representing coordinator delegation across isolated worktrees and a shared message board.
-- **MCP x Skill Runtime:** Sweeping radar signal illustrating lazy `SKILL.md` discovery paired with on-demand MCP schema binding.
-- **MD Directive Engine:** Layered ripple emitter expressing deterministic precedence across `AGENTS.md`, design specifications, and verification hooks.
+<a id="interactions"></a>
 
-Hovering or focusing a concept card updates the quiet source-code excerpt in the desktop margin. The companion `selected-work/` and `field-notes/` entries preserve transparent placeholder states until published.
+## <img src="./docs/assets/svg/icon-drone.svg" width="20" height="14" align="absmiddle" alt="" /> Interactions
 
-## Interaction craftsmanship
+| Layer | Design & Implementation |
+| :--- | :--- |
+| <img src="./docs/assets/svg/icon-drone.svg" width="16" height="11" align="absmiddle" alt="" /> **Autonomous Dot Delivery** | Concealed `z-10` flight layer behind the `z-20` hexagonal neural mark launches a micro-drone on load or replay along cubic Bezier arcs to deliver the `i` dot in `H3X Oinam`. |
+| <img src="./docs/assets/svg/icon-steam.svg" width="15" height="15" align="absmiddle" alt="" /> **Steam Reveal Navigation** | Five `24x24` sage SVG icons (`[ INDEX ]`, `GITHUB`, `EMAIL`, `TELEGRAM`, `X`) ascend in a staggered idle loop, settle cleanly on hover or focus with zero text shift, and pause in hidden tabs. |
+| <img src="./docs/assets/svg/icon-terminal.svg" width="15" height="15" align="absmiddle" alt="" /> **Command Index & Audio** | `Cmd/Ctrl+K` native `<dialog>` combobox (`showModal()` plus keyboard-trapped fallback), single-owner clipboard feedback, and opt-in Web Audio synthesis (`h3x-oinam:sound-enabled`). |
+| <img src="./docs/assets/svg/icon-lattice.svg" width="15" height="15" align="absmiddle" alt="" /> **Resilience & Boundaries** | Full `prefers-reduced-motion` parity, native Next.js 16 `error.tsx` / `global-error.tsx` / `not-found.tsx` recovery routes, `onError` portrait fallback, and URL validation. |
 
-- **Autonomous Dot Delivery:** On load, refresh, or logo replay, an 8-node geometric lattice emblem masks a concealed `z-10` flight layer so a miniature drone emerges behind the `z-20` mark, carries and places the lowercase `i` dot in `H3X Oinam` along cubic Bézier paths, and returns out of sight.
-- **Steam Reveal navigation:** Five cohesive `24x24` sage SVG icons rise calmly above `[ INDEX ] · GITHUB · EMAIL · TELEGRAM · X` in a staggered ambient loop, settle cleanly on hover or keyboard focus with zero text shift, and pause automatically in hidden tabs.
-- **Command palette (`Cmd/Ctrl+K`):** Accessible combobox navigation inside a single-modal native `<dialog>` shell (`showModal()`) with active scroll tracking, Escape dismissal, focus return, and state reset on every close path.
-- **Optional sound system & reduced motion:** Tactile Web Audio synthesis remains muted by default (`localStorage`), throttles bursts, caps concurrent voices, and disables ambient loops cleanly when `prefers-reduced-motion: reduce` is active.
+<div align="center">
+  <img src="./docs/assets/svg/divider.svg" alt="" width="100%" />
+</div>
 
-Architectural constraints and engineering invariants live in [`.agents/skills/h3x-engineering/SKILL.md`](./.agents/skills/h3x-engineering/SKILL.md).
+<a id="quick-start"></a>
 
-## Engineering foundation
+## Quick Start
 
-Built static-first with **Next.js 16.5** (App Router, Turbopack), **React 19**, **Tailwind CSS v4**, **Framer Motion**, strict **TypeScript**, **Bun**, **ESLint 9**, and **Playwright** browser tests. Canonical package scripts and dependencies live in [package.json](./package.json), and semantic tokens live in [app/globals.css](./app/globals.css) and [lib/motion-tokens.ts](./lib/motion-tokens.ts).
-
-## Quick start
-
-Requires [Bun](https://bun.sh/) (`>= 1.3`). Runs completely statically with zero database or environment configuration required:
+Requires [Bun](https://bun.sh/) (`>= 1.3`). Runs statically with zero database or required environment variables:
 
 ```sh
 git clone https://github.com/h3x-oinam/h3x-oinam.git
@@ -78,33 +95,58 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Verify types, lint, unit tests, production build, and Chromium Playwright tests locally:
+Run full typechecking, linting, unit tests, production build, and Chromium Playwright verification locally:
 
 ```sh
 bun run verify
 bun run test:e2e -- --workers=2
 ```
 
-## Fork and customize
+<a id="customize"></a>
 
-Personal identity, navigation availability (`available` | `coming-soon` | `hidden`), workspace entries, and hero artwork are centralized outside layout components:
+## Customize
 
-1. Identity, bio, links, manifesto, and changelog: [`lib/site-config.ts`](./lib/site-config.ts)
-2. Workspace directories, concepts, and code excerpts: [`lib/portfolio-data.ts`](./lib/portfolio-data.ts)
-3. Monochrome hero portrait: [`public/assets/github-profile.jpg`](./public/assets/github-profile.jpg)
+Identity, availability status (`available` | `coming-soon` | `hidden`), workspace entries, and hero artwork are centralized outside layout components:
 
-## Documentation
+| Customization Target | Source File | What It Controls |
+| :--- | :--- | :--- |
+| **Identity & Links** | [`lib/site-config.ts`](./lib/site-config.ts) | Name, descriptor, bio, GitHub/contact/social status, manifesto, changelog |
+| **Workspace & Concepts** | [`lib/portfolio-data.ts`](./lib/portfolio-data.ts) | Directory states, concept cards, and reactive backdrop code snippets |
+| **Hero Artwork** | [`public/assets/github-profile.jpg`](./public/assets/github-profile.jpg) | Monochrome square workspace portrait |
 
-- [`AGENTS.md`](./AGENTS.md): Repository entry instructions and non-negotiable guardrails
-- [`.agents/skills/h3x-engineering/SKILL.md`](./.agents/skills/h3x-engineering/SKILL.md): Canonical engineering workflow, architectural invariants, and verification standards
-- [`CHANGELOG.md`](./CHANGELOG.md): Release history
+<details>
+<summary>Repository layout, engineering skill, and CI workflow</summary>
+
+```text
+h3x-oinam/
+├── .agents/skills/h3x-engineering/SKILL.md  # Canonical workflow & design invariants
+├── .github/workflows/ci.yml                 # Frozen verify + Chromium E2E pipeline
+├── app/                                     # Static Server Components, tokens & error routes
+├── components/                              # Shell, motion, navigation, dialogs, workspace
+├── hooks/                                   # Reduced motion, page visibility, drone & timeouts
+├── lib/                                     # Site config, portfolio data, audio & clipboard
+├── docs/assets/                             # README visuals and adaptive SVG iconography
+├── AGENTS.md                                # Repository entry instructions
+└── CHANGELOG.md                             # Release history
+```
+
+- Engineering protocol & invariants: [`.agents/skills/h3x-engineering/SKILL.md`](./.agents/skills/h3x-engineering/SKILL.md)
+- Agent operating contract: [`AGENTS.md`](./AGENTS.md)
+- Semantic palette & motion tokens: [`app/globals.css`](./app/globals.css) and [`lib/motion-tokens.ts`](./lib/motion-tokens.ts)
+- Release history: [`CHANGELOG.md`](./CHANGELOG.md)
+
+</details>
+
+<a id="license"></a>
 
 ## License
 
-Released under the [MIT License](./LICENSE). The license only requires preserving the copyright and permission notice in copies or substantial portions of the software.
+Released under the [MIT License](./LICENSE). Copies or substantial portions of the software must retain the copyright and permission notice.
 
-If you fork this workspace to build your own portfolio, please replace the personal bio, branding, and [`public/assets/github-profile.jpg`](./public/assets/github-profile.jpg) portrait with your own, and if you choose to credit the original work, a link back to [h3x-oinam](https://github.com/h3x-oinam/h3x-oinam) is appreciated.
+If you fork this workspace to build your own portfolio, please replace the personal bio, branding, and [`public/assets/github-profile.jpg`](./public/assets/github-profile.jpg) portrait with your own. Attribution back to [h3x-oinam](https://github.com/h3x-oinam/h3x-oinam) is appreciated.
 
 <br />
 
-`Human by nature. Curious by default. Building with AI.`
+<a href="#top">
+  <img src="./docs/assets/footer.webp" alt="H3X Oinam Personal Manifest: Human by nature. Curious by default. Building with AI. EOF_" width="100%" />
+</a>
