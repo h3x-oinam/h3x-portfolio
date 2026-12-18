@@ -93,6 +93,17 @@ export const SITE_CONFIG = {
   },
   changelog: [
     {
+      version: '0.6.0',
+      date: '2026-12-18',
+      summary:
+        'Repository split, Biome migration, atmospheric terminal loop, and centered mobile layout.',
+      highlights: [
+        'Migrated the portfolio repository to h3x-oinam/h3x-portfolio and replaced ESLint with unified Biome linting and formatting.',
+        'Added a fixed-size 28s monochrome atmospheric terminal loop with seamless half-repeats and rebuilt the < 640px mobile view as a centered editorial stack.',
+        'Refreshed README.md with Nordic Lagom Pixel Noir assets, upgraded inline experiment cards with reactive SVG telemetry, and pruned legacy assets.',
+      ],
+    },
+    {
       version: '0.5.0',
       date: '2026-12-18',
       summary:
