@@ -4,7 +4,7 @@ Personal portfolio (`h3x-oinam/h3x-oinam`) built static-first on Next.js, React,
 
 - **Engineering workflow & invariants:** Before substantive implementation, refactoring, debugging, testing, or release work, load and follow [.agents/skills/h3x-engineering/SKILL.md](./.agents/skills/h3x-engineering/SKILL.md).
 - **Non-negotiable boundaries:** Keep pages static-first with zero backend, database, Sentry, Macroscope, runtime secrets, or fabricated telemetry. Enforce honest `AvailabilityStatus` gating via `lib/portfolio-utils.ts`, Terminal Noir AA contrast, direct prose without em dashes, and single-modal `<dialog>` orchestration.
-- **Verification & hygiene:** Run `bun run verify` and `bun run test:e2e -- --workers=2` from [package.json](./package.json) before claiming completion. Never weaken tests or checks to pass, never commit secrets or `test-results/`, keep [CHANGELOG.md](./CHANGELOG.md) current, and require explicit owner approval before merging `main` or deploying to production.
+- **Verification & hygiene:** Use Bun exclusively (`bun install --frozen-lockfile`, `bun run ...`, `bun.lock`); never run `npm`, `pnpm`, or `yarn` or commit non-Bun lockfiles. Run `bun run verify` and `bun run test:e2e -- --workers=2` from [package.json](./package.json) before claiming completion. Never weaken tests or checks to pass, never commit secrets or `test-results/`, keep [CHANGELOG.md](./CHANGELOG.md) current, and require explicit owner approval before merging `main` or deploying to production.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
