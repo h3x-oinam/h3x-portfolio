@@ -7,9 +7,13 @@ import { usePageVisible } from '@/hooks/use-page-visible';
 
 interface ExperimentGraphicProps {
   kind: ExperimentId;
+  active?: boolean;
 }
 
-export function ExperimentGraphic({ kind }: ExperimentGraphicProps) {
+export function ExperimentGraphic({
+  kind,
+  active = false,
+}: ExperimentGraphicProps) {
   const uid = useId();
   const reducedMotion = useReducedMotionSafe();
   const pageVisible = usePageVisible();
@@ -19,6 +23,7 @@ export function ExperimentGraphic({ kind }: ExperimentGraphicProps) {
     <span
       data-testid={`experiment-graphic-${kind}`}
       data-graphic-mode={reducedMotion ? 'reduced' : 'loop'}
+      data-graphic-active={active ? 'true' : 'false'}
       data-anim-paused={isHidden ? 'true' : 'false'}
       aria-hidden="true"
       className="relative flex h-[48px] w-[56px] shrink-0 items-center justify-center min-[380px]:h-[56px] min-[380px]:w-[70px] sm:h-[58px] sm:w-[74px]"
@@ -91,7 +96,28 @@ export function ExperimentGraphic({ kind }: ExperimentGraphicProps) {
             })}
           </g>
 
-          {/* Coordinator core */}
+          {/* Coordinator radial link lattice */}
+          <g
+            stroke="#A6B8A0"
+            strokeWidth="0.75"
+            className="exp-active-accent"
+          >
+            <line x1="44" y1="35" x2="44" y2="12" />
+            <line x1="44" y1="35" x2="67" y2="35" />
+            <line x1="44" y1="35" x2="44" y2="58" />
+            <line x1="44" y1="35" x2="21" y2="35" />
+          </g>
+
+          {/* Coordinator core + halo */}
+          <circle
+            cx="44"
+            cy="35"
+            r="5.5"
+            fill="none"
+            stroke="#A6B8A0"
+            strokeWidth="0.9"
+            className="exp-active-accent"
+          />
           <circle cx="44" cy="35" r="2.2" fill="#F4F4F5" />
         </svg>
       ) : kind === 'mcp-skill-runtime' ? (
@@ -124,6 +150,18 @@ export function ExperimentGraphic({ kind }: ExperimentGraphicProps) {
             <line x1="26.3" y1="17.3" x2="61.7" y2="52.7" strokeOpacity="0.12" />
             <line x1="61.7" y1="17.3" x2="26.3" y2="52.7" strokeOpacity="0.12" />
           </g>
+
+          {/* Active scope lock ring */}
+          <circle
+            cx="44"
+            cy="35"
+            r="28.5"
+            fill="none"
+            stroke="#A6B8A0"
+            strokeWidth="0.85"
+            strokeDasharray="3 4"
+            className="exp-active-accent"
+          />
 
           {/* Origin point */}
           <circle cx="44" cy="35" r="1.65" fill="#F4F4F5" fillOpacity="0.85" />
@@ -235,6 +273,20 @@ export function ExperimentGraphic({ kind }: ExperimentGraphicProps) {
               strokeOpacity="0.88"
               vectorEffect="non-scaling-stroke"
             />
+          </g>
+
+          {/* Directive boundary bracket ticks */}
+          <g
+            fill="none"
+            stroke="#A6B8A0"
+            strokeWidth="1"
+            strokeLinecap="square"
+            className="exp-active-accent"
+          >
+            <path d="M18 14 H22.5 M18 14 V18.5" />
+            <path d="M70 14 H65.5 M70 14 V18.5" />
+            <path d="M18 56 H22.5 M18 56 V51.5" />
+            <path d="M70 56 H65.5 M70 56 V51.5" />
           </g>
 
           {/* Central 5-dot '+' Directive Emitter with 9.6s mechanical quarter-turns */}
