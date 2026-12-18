@@ -10,9 +10,11 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
-    labels:
-      - "dependencies"
-      - "security"
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">= 6.0.0"]
+      - dependency-name: "@types/node"
+        versions: [">= 23.0.0"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -24,6 +26,3 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "ci(deps)"
-    labels:
-      - "ci"
-      - "dependencies"
