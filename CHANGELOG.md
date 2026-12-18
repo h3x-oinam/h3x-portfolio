@@ -6,10 +6,17 @@ All notable releases for **H3X Oinam** (`h3x-oinam`) are documented here, follow
 
 ### Added
 - **Canonical Engineering Workflow:** Added `.agents/skills/h3x-engineering/SKILL.md` consolidating architectural invariants, design restraints, verification protocol, and release discipline.
+- **Error Boundaries & Operational Resilience:** Added Next.js 16 `app/error.tsx`, `app/global-error.tsx`, and `app/not-found.tsx`, `onError` monochrome fallback on the hero GitHub portrait, `parseOptionalSiteUrl()` validation, and `dialog.showModal` guard.
 - **GitHub Actions CI Workflow:** Added `.github/workflows/ci.yml` running `bun install --frozen-lockfile`, `bun run verify`, and Chromium Playwright E2E (`bun run test:e2e -- --workers=2`) on `main` pushes, pull requests, and manual triggers with `contents: read` permissions and failure-only artifact uploads.
 
+### Changed
+- **Hook & State Consolidation:** Shared `hooks/use-page-visible.ts` and `hooks/use-reduced-motion-safe.ts`, centralized email clipboard status inside `PortfolioShell`, memoized `SoundProvider` context, and cleaned up dead motion tokens and redundant palette state resets.
+
+### Fixed
+- Prevented `lib/sound-engine.ts` from acquiring/leaking concurrent voice slots while `AudioContext` is suspended or before oscillator creation succeeds, and cleared cached context in test resets.
+
 ### Removed
-- Consolidated `docs/DESIGN_SYSTEM.md`, `docs/ARCHITECTURE.md`, and `docs/DECISIONS.md` into `AGENTS.md` and `.agents/skills/h3x-engineering/SKILL.md` while keeping `docs/assets/` intact.
+- Consolidated `docs/DESIGN_SYSTEM.md`, `docs/ARCHITECTURE.md`, and `docs/DECISIONS.md` into `AGENTS.md` and `.agents/skills/h3x-engineering/SKILL.md` (keeping `docs/assets/` intact), and removed the unused direct `postcss` devDependency.
 
 ## [0.4.0] - 2026-12-17
 

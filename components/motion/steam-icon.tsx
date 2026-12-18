@@ -1,12 +1,12 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import {
   MOTION_DURATION,
   MOTION_EASE,
   STEAM_REVEAL,
 } from '@/lib/motion-tokens';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import {
   NavigationIcon,
   type NavIconKind,
@@ -19,39 +19,13 @@ interface SteamIconProps {
   pageVisible: boolean;
 }
 
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
-function subscribeReducedMotion(onStoreChange: () => void): () => void {
-  if (typeof window === 'undefined' || !window.matchMedia) {
-    return () => {};
-  }
-  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
-  mql.addEventListener('change', onStoreChange);
-  return () => mql.removeEventListener('change', onStoreChange);
-}
-
-function getReducedMotionSnapshot(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) {
-    return false;
-  }
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
-function getServerReducedMotionSnapshot(): boolean {
-  return false;
-}
-
 export function SteamIcon({
   kind,
   index,
   active,
   pageVisible,
 }: SteamIconProps) {
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getServerReducedMotionSnapshot
-  );
+  const reducedMotion = useReducedMotionSafe();
 
   const shouldLoop = !reducedMotion && !active && pageVisible;
   const phaseDelay = index * STEAM_REVEAL.loopStaggerSeconds;

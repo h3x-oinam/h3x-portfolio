@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { PROJECTS } from '@/lib/portfolio-data';
 import { getProjectById } from '@/lib/portfolio-utils';
@@ -36,10 +36,19 @@ function PortfolioShellInner() {
   const reducedMotion = useReducedMotionSafe();
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
   const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
-  const [paletteCopyStatus, setPaletteCopyStatus] = useState<
+  const [emailCopyStatus, setEmailCopyStatus] = useState<
     'idle' | 'copied' | 'failed'
   >('idle');
   const toastTimer = useTimeout();
+  const focusRafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (focusRafRef.current !== null) {
+        window.cancelAnimationFrame(focusRafRef.current);
+      }
+    };
+  }, []);
 
   const closeDialog = useCallback(() => {
     setActiveDialog(null);
@@ -49,12 +58,16 @@ function PortfolioShellInner() {
     setActiveDialog({ type: 'palette' });
   }, []);
 
-  // Experiments live inline — selecting from Command Palette focuses the card instead of opening a dialog
+  // Experiments live inline: selecting from Command Palette focuses the card instead of opening a dialog
   const focusProjectCard = useCallback(
     (projectId: string) => {
       setActiveDialog(null);
       setActivePreviewId(projectId);
-      window.requestAnimationFrame(() => {
+      if (focusRafRef.current !== null) {
+        window.cancelAnimationFrame(focusRafRef.current);
+      }
+      focusRafRef.current = window.requestAnimationFrame(() => {
+        focusRafRef.current = null;
         const el = document.getElementById(`experiment-card-${projectId}`);
         if (el) {
           el.scrollIntoView({
@@ -97,17 +110,17 @@ function PortfolioShellInner() {
     return () => window.removeEventListener('keydown', handleGlobalKey);
   }, []);
 
-  const handleCopyEmailFromPalette = useCallback(async () => {
+  const handleCopyEmail = useCallback(async () => {
     if (SITE_CONFIG.email.status !== 'available') return;
     const ok = await copyTextToClipboard(SITE_CONFIG.email.address);
     if (ok) {
       triggerSound('confirm');
-      setPaletteCopyStatus('copied');
-      toastTimer.schedule(() => setPaletteCopyStatus('idle'), 2600);
+      setEmailCopyStatus('copied');
+      toastTimer.schedule(() => setEmailCopyStatus('idle'), 2600);
     } else {
       triggerSound('toggle');
-      setPaletteCopyStatus('failed');
-      toastTimer.schedule(() => setPaletteCopyStatus('idle'), 4500);
+      setEmailCopyStatus('failed');
+      toastTimer.schedule(() => setEmailCopyStatus('idle'), 4500);
     }
   }, [toastTimer, triggerSound]);
 
@@ -125,35 +138,16 @@ function PortfolioShellInner() {
 
           <section aria-label="Primary actions">
             <PrimaryNav
+              emailCopyStatus={emailCopyStatus}
+              onCopyEmail={handleCopyEmail}
               onOpenPalette={openPalette}
               onOpenPlaceholder={openPlaceholder}
             />
-            {paletteCopyStatus !== 'idle' ? (
-              <div aria-live="polite" className="mt-1">
-                {paletteCopyStatus === 'copied' ? (
-                  <p
-                    role="status"
-                    className="font-mono text-[11px] tracking-[0.04em] text-[#A6B8A0]"
-                  >
-                    ✓ Email copied from index ({SITE_CONFIG.email.address})
-                  </p>
-                ) : (
-                  <p
-                    role="alert"
-                    className="font-mono text-[11px] tracking-[0.04em] text-[#D4D4D8]"
-                  >
-                    Clipboard unavailable. Copy manually:{' '}
-                    {SITE_CONFIG.email.address}
-                  </p>
-                )}
-              </div>
-            ) : null}
           </section>
 
           <WorkspaceIndex
             activePreviewId={activePreviewId}
             onPreviewChange={setActivePreviewId}
-            onFocusProject={focusProjectCard}
             onOpenPlaceholder={openPlaceholder}
           />
 
@@ -171,7 +165,7 @@ function PortfolioShellInner() {
         onOpenPlaceholder={openPlaceholder}
         onOpenChangelog={openChangelog}
         onOpenInspect={openInspect}
-        onCopyEmail={handleCopyEmailFromPalette}
+        onCopyEmail={handleCopyEmail}
       />
 
       <ComingSoonModal

@@ -137,5 +137,5 @@ export function useFlightGeometry({
     };
   }, [heroRef, measure]);
 
-  return { geometry, fontsReady, remeasure: measure };
+  return { geometry, fontsReady };
 }

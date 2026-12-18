@@ -9,12 +9,10 @@ export const MOTION_DURATION = {
   neuralInit: 0.45,
   neuralCycle: 3.6,
   footerActivation: 0.5,
-  entranceTotal: 0.85,
 } as const;
 
 export const MOTION_EASE = {
   primary: [0.22, 1, 0.36, 1] as const,
-  dissolve: [0.4, 0, 1, 1] as const,
 } as const;
 
 export const STEAM_REVEAL = {
@@ -26,7 +24,6 @@ export const STEAM_REVEAL = {
 } as const;
 
 export const HERO_CHOREOGRAPHY = {
-  neuralDelay: 0,
   identityDelay: 0.1,
   bioDelay: 0.18,
   descriptorDelay: 0.24,

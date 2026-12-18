@@ -20,7 +20,6 @@ import { ExperimentGraphic } from './experiment-graphic';
 interface WorkspaceIndexProps {
   activePreviewId: string | null;
   onPreviewChange: (projectId: string | null) => void;
-  onFocusProject?: (projectId: string) => void;
   onOpenPlaceholder: (payload: {
     title: string;
     label: string;
@@ -31,7 +30,6 @@ interface WorkspaceIndexProps {
 export function WorkspaceIndex({
   activePreviewId,
   onPreviewChange,
-  onFocusProject,
   onOpenPlaceholder,
 }: WorkspaceIndexProps) {
   const { triggerSound } = useSound();
@@ -57,7 +55,6 @@ export function WorkspaceIndex({
 
   const handleCardSelect = (project: PortfolioProject) => {
     triggerSound('tick');
-    onFocusProject?.(project.id);
     onPreviewChange(project.id);
   };
 

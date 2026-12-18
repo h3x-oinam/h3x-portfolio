@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { SITE_CONFIG } from '@/lib/site-config';
 
-export const alt = `${SITE_CONFIG.name} — ${SITE_CONFIG.descriptor}`;
+export const alt = `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`;
 export const size = {
   width: 1200,
   height: 630,

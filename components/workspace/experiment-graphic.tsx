@@ -1,32 +1,19 @@
 'use client';
 
-import { useId, useSyncExternalStore } from 'react';
+import { useId } from 'react';
 import type { ExperimentId } from '@/lib/portfolio-data';
 import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+import { usePageVisible } from '@/hooks/use-page-visible';
 
 interface ExperimentGraphicProps {
   kind: ExperimentId;
 }
 
-function subscribeVisibility(callback: () => void) {
-  if (typeof document === 'undefined') return () => {};
-  document.addEventListener('visibilitychange', callback);
-  return () => document.removeEventListener('visibilitychange', callback);
-}
-
-function getHiddenSnapshot() {
-  if (typeof document === 'undefined') return false;
-  return document.hidden;
-}
-
 export function ExperimentGraphic({ kind }: ExperimentGraphicProps) {
   const uid = useId();
   const reducedMotion = useReducedMotionSafe();
-  const isHidden = useSyncExternalStore(
-    subscribeVisibility,
-    getHiddenSnapshot,
-    () => false
-  );
+  const pageVisible = usePageVisible();
+  const isHidden = !pageVisible;
 
   return (
     <span

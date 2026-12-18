@@ -5,9 +5,9 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type RefObject,
 } from 'react';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import {
   DRONE_TIMINGS,
   buildFlightPaths,
@@ -22,28 +22,6 @@ import {
   type DroneMissionType,
   type FlightGeometry,
 } from '@/lib/drone-config';
-
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
-function subscribeReducedMotion(onStoreChange: () => void): () => void {
-  if (typeof window === 'undefined' || !window.matchMedia) {
-    return () => {};
-  }
-  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
-  mql.addEventListener('change', onStoreChange);
-  return () => mql.removeEventListener('change', onStoreChange);
-}
-
-function getReducedMotionSnapshot(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) {
-    return false;
-  }
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
-function getServerReducedMotionSnapshot(): boolean {
-  return false;
-}
 
 interface UseDroneMissionOptions {
   heroRef: RefObject<HTMLElement | null>;
@@ -68,8 +46,8 @@ export interface DroneMissionState {
 function getAmbientIdleThresholdMs(): number {
   if (typeof window !== 'undefined') {
     const testOverride = (
-      window as unknown as { __CORE_OINAM_IDLE_MS__?: number }
-    ).__CORE_OINAM_IDLE_MS__;
+      window as unknown as { __H3X_OINAM_IDLE_MS__?: number }
+    ).__H3X_OINAM_IDLE_MS__;
     if (typeof testOverride === 'number' && testOverride >= 50) {
       return testOverride;
     }
@@ -85,11 +63,7 @@ export function useDroneMission({
   fontsReady,
   isDialogOpen,
 }: UseDroneMissionOptions): DroneMissionState {
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getServerReducedMotionSnapshot
-  );
+  const reducedMotion = useReducedMotionSafe();
 
   const [phase, setPhase] = useState<DroneMissionPhase>('DOCKED');
   const [missionType, setMissionType] = useState<DroneMissionType | null>(null);
@@ -100,6 +74,7 @@ export function useDroneMission({
 
   const phaseRef = useRef<DroneMissionPhase>('DOCKED');
   const missionTypeRef = useRef<DroneMissionType | null>(null);
+  const dotDetachedRef = useRef(false);
   const rafRef = useRef<number | null>(null);
   const initialTimerRef = useRef<number | null>(null);
   const ambientTimerRef = useRef<number | null>(null);
@@ -140,14 +115,21 @@ export function useDroneMission({
     }
   }, []);
 
+  const syncDotDetached = useCallback((detached: boolean) => {
+    if (dotDetachedRef.current !== detached) {
+      dotDetachedRef.current = detached;
+      setDotDetached(detached);
+    }
+  }, []);
+
   const cancelMission = useCallback(() => {
     stopAnimationFrame();
     phaseRef.current = 'DOCKED';
     missionTypeRef.current = null;
     setPhase('DOCKED');
     setMissionType(null);
-    setDotDetached(false);
-  }, [stopAnimationFrame]);
+    syncDotDetached(false);
+  }, [stopAnimationFrame, syncDotDetached]);
 
   const startMission = useCallback(
     (type: DroneMissionType) => {
@@ -179,7 +161,7 @@ export function useDroneMission({
       missionTypeRef.current = type;
       setMissionType(type);
       if (isDelivery) {
-        setDotDetached(true);
+        syncDotDetached(true);
       }
       updatePhase('PREPARING');
 
@@ -213,7 +195,7 @@ export function useDroneMission({
       };
 
       const step = (now: number) => {
-        const elapsed = now - startTime;
+        const elapsed = Math.max(0, now - startTime);
 
         if (elapsed < tPrepareEnd) {
           updatePhase('PREPARING');
@@ -301,7 +283,7 @@ export function useDroneMission({
           );
         } else if (elapsed < tReturnEnd) {
           if (isDelivery) {
-            setDotDetached(false);
+            syncDotDetached(false);
           }
           updatePhase('RETURNING');
           const raw = clamp01((elapsed - tDeliverEnd) / timings.returningMs);
@@ -322,7 +304,7 @@ export function useDroneMission({
           applyTransform(x, y, tilt, scale, opacity, null, null, 0);
         } else {
           stopAnimationFrame();
-          setDotDetached(false);
+          syncDotDetached(false);
           phaseRef.current = 'DOCKED';
           missionTypeRef.current = null;
           setPhase('DOCKED');
@@ -339,7 +321,7 @@ export function useDroneMission({
 
       rafRef.current = window.requestAnimationFrame(step);
     },
-    [droneNodeRef, payloadDotRef, stopAnimationFrame, updatePhase]
+    [droneNodeRef, payloadDotRef, stopAnimationFrame, syncDotDetached, updatePhase]
   );
 
   const triggerUserReplay = useCallback(() => {

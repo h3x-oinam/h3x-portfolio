@@ -1,19 +1,17 @@
 'use client';
 
-import {
-  useCallback,
-  useEffect,
-  useState,
-  type PointerEvent,
-} from 'react';
+import { useState, type PointerEvent } from 'react';
 import { SITE_CONFIG, type ProfileChannel } from '@/lib/site-config';
-import { copyTextToClipboard } from '@/lib/clipboard';
-import { useTimeout } from '@/hooks/use-timeout';
+import { usePageVisible } from '@/hooks/use-page-visible';
 import { useSound } from '@/components/shared/sound-provider';
 import { SteamIcon } from '@/components/motion/steam-icon';
 import type { NavIconKind } from './navigation-icon';
 
+type CopyState = 'idle' | 'copied' | 'failed';
+
 interface PrimaryNavProps {
+  emailCopyStatus: CopyState;
+  onCopyEmail: () => void;
   onOpenPalette: () => void;
   onOpenPlaceholder: (payload: {
     title: string;
@@ -22,29 +20,16 @@ interface PrimaryNavProps {
   }) => void;
 }
 
-type CopyState = 'idle' | 'copied' | 'failed';
-
 export function PrimaryNav({
+  emailCopyStatus,
+  onCopyEmail,
   onOpenPalette,
   onOpenPlaceholder,
 }: PrimaryNavProps) {
   const { triggerSound } = useSound();
-  const [copyState, setCopyState] = useState<CopyState>('idle');
   const [hoveredItem, setHoveredItem] = useState<NavIconKind | null>(null);
   const [focusedItem, setFocusedItem] = useState<NavIconKind | null>(null);
-  const [pageVisible, setPageVisible] = useState(true);
-  const resetTimer = useTimeout();
-
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    const handleVisibility = () => {
-      setPageVisible(!document.hidden);
-    };
-    handleVisibility();
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () =>
-      document.removeEventListener('visibilitychange', handleVisibility);
-  }, []);
+  const pageVisible = usePageVisible();
 
   const handlePointerEnter =
     (kind: NavIconKind) => (event: PointerEvent<HTMLElement>) => {
@@ -60,19 +45,6 @@ export function PrimaryNav({
 
   const isItemActive = (kind: NavIconKind) =>
     hoveredItem === kind || focusedItem === kind;
-
-  const handleCopyEmail = useCallback(async () => {
-    const ok = await copyTextToClipboard(SITE_CONFIG.email.address);
-    if (ok) {
-      triggerSound('confirm');
-      setCopyState('copied');
-      resetTimer.schedule(() => setCopyState('idle'), 2400);
-    } else {
-      triggerSound('toggle');
-      setCopyState('failed');
-      resetTimer.schedule(() => setCopyState('idle'), 4500);
-    }
-  }, [resetTimer, triggerSound]);
 
   const handleChannelClick = (channel: ProfileChannel) => {
     triggerSound('tick');
@@ -158,7 +130,7 @@ export function PrimaryNav({
         SITE_CONFIG.email.status === 'available' ? (
           <button
             type="button"
-            onClick={handleCopyEmail}
+            onClick={onCopyEmail}
             onPointerEnter={handlePointerEnter('email')}
             onPointerLeave={handlePointerLeave('email')}
             onFocus={() => setFocusedItem('email')}
@@ -166,13 +138,13 @@ export function PrimaryNav({
               setFocusedItem((prev) => (prev === 'email' ? null : prev))
             }
             aria-label={
-              copyState === 'copied'
+              emailCopyStatus === 'copied'
                 ? `Copied email address ${SITE_CONFIG.email.address}`
                 : `Copy email address ${SITE_CONFIG.email.address}`
             }
             className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
           >
-            {copyState === 'copied' ? (
+            {emailCopyStatus === 'copied' ? (
               <span className="text-[#A6B8A0]">COPIED ✓</span>
             ) : (
               SITE_CONFIG.email.label
@@ -299,7 +271,7 @@ export function PrimaryNav({
       </nav>
 
       <div aria-live="polite" className="min-h-[18px]">
-        {copyState === 'copied' ? (
+        {emailCopyStatus === 'copied' ? (
           <p
             role="status"
             className="font-mono text-[11px] tracking-[0.04em] text-[#A6B8A0]"
@@ -307,7 +279,7 @@ export function PrimaryNav({
             ✓ Email copied to clipboard ({SITE_CONFIG.email.address})
           </p>
         ) : null}
-        {copyState === 'failed' ? (
+        {emailCopyStatus === 'failed' ? (
           <p
             role="alert"
             className="font-mono text-[11px] tracking-[0.04em] text-[#D4D4D8]"

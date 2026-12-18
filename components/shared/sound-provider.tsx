@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from 'react';
@@ -64,8 +65,13 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     [soundEnabled]
   );
 
+  const contextValue = useMemo(
+    () => ({ soundEnabled, toggleSound, triggerSound }),
+    [soundEnabled, toggleSound, triggerSound]
+  );
+
   return (
-    <SoundContext.Provider value={{ soundEnabled, toggleSound, triggerSound }}>
+    <SoundContext.Provider value={contextValue}>
       {children}
     </SoundContext.Provider>
   );
