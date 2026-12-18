@@ -5,7 +5,11 @@ All notable releases for **H3X Oinam** (`h3x-oinam`) are documented here, follow
 ## [Unreleased]
 
 ### Added
+- **Canonical Engineering Workflow:** Added `.agents/skills/h3x-engineering/SKILL.md` consolidating architectural invariants, design restraints, verification protocol, and release discipline.
 - **GitHub Actions CI Workflow:** Added `.github/workflows/ci.yml` running `bun install --frozen-lockfile`, `bun run verify`, and Chromium Playwright E2E (`bun run test:e2e -- --workers=2`) on `main` pushes, pull requests, and manual triggers with `contents: read` permissions and failure-only artifact uploads.
+
+### Removed
+- Consolidated `docs/DESIGN_SYSTEM.md`, `docs/ARCHITECTURE.md`, and `docs/DECISIONS.md` into `AGENTS.md` and `.agents/skills/h3x-engineering/SKILL.md` while keeping `docs/assets/` intact.
 
 ## [0.4.0] - 2026-12-17
 
