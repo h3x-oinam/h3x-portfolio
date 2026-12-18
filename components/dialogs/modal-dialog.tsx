@@ -32,7 +32,11 @@ export function ModalDialog({
     if (!dialog) return;
 
     if (!dialog.open) {
-      dialog.showModal();
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
     }
 
     const handleClose = () => {

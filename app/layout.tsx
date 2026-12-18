@@ -25,9 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const metadataBase = SITE_CONFIG.metadata.siteUrl
-  ? new URL(SITE_CONFIG.metadata.siteUrl)
-  : undefined;
+const metadataBase = SITE_CONFIG.metadata.siteUrl;
 
 export const metadata: Metadata = {
   ...(metadataBase ? { metadataBase } : {}),

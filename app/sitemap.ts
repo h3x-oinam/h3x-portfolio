@@ -7,10 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [];
   }
 
-  const base = siteUrl.replace(/\/$/, '');
   return [
     {
-      url: `${base}/`,
+      url: new URL('/', siteUrl).href,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,

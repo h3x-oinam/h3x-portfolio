@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -55,6 +55,42 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
   const subtleShift = reducedMotion ? 0 : HERO_CHOREOGRAPHY.maxTranslatePx;
   const isFlightActive = mission.phase !== 'DOCKED';
   const dotDiameter = geometry?.dotDiameter ?? 3.4;
+
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  // A priority image can fail before hydration attaches onError, so also
+  // inspect the element's load state once it mounts.
+  const avatarRef = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth === 0) {
+      setAvatarFailed(true);
+    }
+  }, []);
+
+  const portraitFrameClass =
+    'block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px]';
+  const portraitContent = avatarFailed ? (
+    <span
+      data-testid="github-profile-fallback"
+      className="flex aspect-square w-full flex-col items-center justify-center gap-3 border border-[#27272A] bg-[#111113]"
+    >
+      <AiBrandSymbol className="h-10 w-10 text-[#A6B8A0]" />
+      <span className="font-mono text-[11px] tracking-[0.06em] text-[#A1A1AA]">
+        {SITE_CONFIG.github.handle}
+      </span>
+    </span>
+  ) : (
+    <Image
+      ref={avatarRef}
+      src={SITE_CONFIG.github.avatarSrc}
+      alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
+      width={1024}
+      height={1024}
+      unoptimized
+      priority
+      onError={() => setAvatarFailed(true)}
+      data-testid="github-profile-image"
+      className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
+    />
+  );
 
   // Split "H3X Oinam" cleanly around the lowercase "i" while preserving exact semantic text
   const name = SITE_CONFIG.name;
@@ -230,34 +266,16 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
               rel="noopener noreferrer"
               aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
               data-testid="github-profile-link"
-              className="group block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A6B8A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090B]"
+              className={`group ${portraitFrameClass} focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A6B8A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090B]`}
             >
-              <Image
-                src={SITE_CONFIG.github.avatarSrc}
-                alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
-                width={1024}
-                height={1024}
-                unoptimized
-                priority
-                data-testid="github-profile-image"
-                className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
-              />
+              {portraitContent}
             </a>
           ) : (
             <div
               data-testid="github-profile-coming-soon"
-              className="block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px]"
+              className={portraitFrameClass}
             >
-              <Image
-                src={SITE_CONFIG.github.avatarSrc}
-                alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
-                width={1024}
-                height={1024}
-                unoptimized
-                priority
-                data-testid="github-profile-image"
-                className="block aspect-square h-auto w-full select-none"
-              />
+              {portraitContent}
             </div>
           )}
         </motion.div>

@@ -5,11 +5,16 @@ import {
   resetSoundEngineForTest,
 } from '../../lib/sound-engine';
 
+const originalDateNow = Date.now;
+let clockOffsetMs = 0;
+
 describe('sound-engine lifecycle', () => {
   const originalWindow = globalThis.window;
 
   afterEach(() => {
     resetSoundEngineForTest();
+    Date.now = originalDateNow;
+    clockOffsetMs = 0;
     if (originalWindow === undefined) {
       // @ts-expect-error restoring undefined window in headless test env
       delete globalThis.window;
@@ -90,4 +95,161 @@ describe('sound-engine lifecycle', () => {
     assert.equal(oscDisconnected, 4);
     assert.equal(gainDisconnected, 4);
   });
+
+  test('suspended AudioContext never leaks voices and plays once running', () => {
+    let resumeCalls = 0;
+    const kinds = ['tick', 'pop', 'confirm', 'toggle'] as const;
+
+    class SuspendedAudioContext {
+      static instance: SuspendedAudioContext | null = null;
+      state = 'suspended';
+      currentTime = 0;
+      destination = {};
+      constructor() {
+        SuspendedAudioContext.instance = this;
+      }
+      resume() {
+        resumeCalls += 1;
+        return Promise.reject(new Error('autoplay blocked'));
+      }
+      createOscillator() {
+        return {
+          type: 'sine',
+          frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+          onended: null as null | (() => void),
+          connect() {},
+          start() {},
+          stop() {},
+          disconnect() {},
+        };
+      }
+      createGain() {
+        return {
+          gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+          connect() {},
+          disconnect() {},
+        };
+      }
+    }
+
+    // @ts-expect-error injecting minimal window stub for unit test
+    globalThis.window = { AudioContext: SuspendedAudioContext };
+
+    for (let round = 0; round < 3; round += 1) {
+      for (const kind of kinds) {
+        resetThrottleOnly();
+        assert.equal(playMicroSound(kind), false);
+      }
+    }
+    assert.ok(resumeCalls > 0);
+
+    // Context becomes running: audio must work, proving no voices leaked
+    SuspendedAudioContext.instance!.state = 'running';
+    resetThrottleOnly();
+    assert.equal(playMicroSound('tick'), true);
+  });
+
+  test('node creation failure does not corrupt the voice count', () => {
+    let failNext = false;
+    const endedCallbacks: Array<() => void> = [];
+
+    class FlakyAudioContext {
+      state = 'running';
+      currentTime = 0;
+      destination = {};
+      resume() {
+        return Promise.resolve();
+      }
+      createOscillator() {
+        if (failNext) {
+          failNext = false;
+          throw new Error('node allocation failed');
+        }
+        const osc = {
+          type: 'sine',
+          frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+          onended: null as null | (() => void),
+          connect() {},
+          start() {},
+          stop() {
+            endedCallbacks.push(() => osc.onended?.());
+          },
+          disconnect() {},
+        };
+        return osc;
+      }
+      createGain() {
+        return {
+          gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+          connect() {},
+          disconnect() {},
+        };
+      }
+    }
+
+    // @ts-expect-error injecting minimal window stub for unit test
+    globalThis.window = { AudioContext: FlakyAudioContext };
+
+    // One live voice, then a failed allocation must not release it
+    assert.equal(playMicroSound('pop'), true);
+    failNext = true;
+    assert.equal(playMicroSound('tick'), false);
+
+    assert.equal(playMicroSound('confirm'), true);
+    assert.equal(playMicroSound('toggle'), true);
+    resetThrottleOnly();
+    assert.equal(playMicroSound('tick'), true);
+    resetThrottleOnly();
+    // Four voices are live, so a fifth stays capped
+    assert.equal(playMicroSound('pop'), false);
+    assert.equal(endedCallbacks.length, 4);
+  });
+
+  test('reset clears the cached AudioContext', () => {
+    let constructed = 0;
+    class CountingAudioContext {
+      state = 'running';
+      currentTime = 0;
+      destination = {};
+      constructor() {
+        constructed += 1;
+      }
+      resume() {
+        return Promise.resolve();
+      }
+      createOscillator() {
+        return {
+          type: 'sine',
+          frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+          onended: null as null | (() => void),
+          connect() {},
+          start() {},
+          stop() {},
+          disconnect() {},
+        };
+      }
+      createGain() {
+        return {
+          gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+          connect() {},
+          disconnect() {},
+        };
+      }
+    }
+
+    // @ts-expect-error injecting minimal window stub for unit test
+    globalThis.window = { AudioContext: CountingAudioContext };
+
+    assert.equal(playMicroSound('tick'), true);
+    resetSoundEngineForTest();
+    assert.equal(playMicroSound('tick'), true);
+    assert.equal(constructed, 2);
+  });
 });
+
+// Advances the clock past per-kind throttling without touching voice
+// accounting, so tests can observe whether voices leaked.
+function resetThrottleOnly() {
+  clockOffsetMs += 1000;
+  Date.now = () => originalDateNow() + clockOffsetMs;
+}

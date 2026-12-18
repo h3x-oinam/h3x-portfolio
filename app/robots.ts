@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    ...(siteUrl ? { sitemap: `${siteUrl.replace(/\/$/, '')}/sitemap.xml` } : {}),
+    ...(siteUrl ? { sitemap: new URL('/sitemap.xml', siteUrl).href } : {}),
   };
 }
