@@ -4,6 +4,8 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-18
+
 ### Changed
 
 - Added a fixed-size monochrome atmospheric terminal backdrop with a slow seamless `28s` CSS scroll loop (`15%` idle code opacity, `9%` border, tab-visibility pause, and reduced-motion static fallback) in `components/identity/code-backdrop.tsx`, `lib/motion-tokens.ts`, and `app/globals.css`.
