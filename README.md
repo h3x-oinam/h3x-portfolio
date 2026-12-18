@@ -22,18 +22,16 @@
 
 ## <img src="./docs/assets/svg/icon-terminal.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;01 / Identity
 
-<table>
-  <tr>
-    <td width="33%" align="center" valign="middle">
-      <a href="https://github.com/h3x-oinam"><img src="./public/assets/github-profile.gif" width="160" alt="Animated monochrome pixel-art portrait of H3X Oinam coding in a rainy cafe" /></a>
-    </td>
-    <td width="67%" align="left" valign="middle">
-      <p><strong>H3X Oinam</strong><br /><sub>BUILDER / AI-NATIVE / EXPLORER</sub></p>
-      <p><strong>Builder. Experimenter. Thinker.</strong><br />Exploring software architecture, AI-native interfaces and interdisciplinary design.</p>
-      <p><a href="https://github.com/h3x-oinam">@h3x-oinam</a> &middot; <a href="./public/assets/github-profile.jpg">Static portrait</a></p>
-    </td>
-  </tr>
-</table>
+<p align="left">
+  <a href="https://github.com/h3x-oinam"><img src="./public/assets/github-profile.gif" width="160" alt="Animated monochrome pixel-art portrait of Oliver Oinam coding in a rainy cafe" /></a>
+</p>
+
+**Oliver Oinam** (`H3X Oinam`)<br />
+<sub>BUILDER / AI-NATIVE / EXPLORER</sub>
+
+**Builder. Experimenter. Thinker.** Exploring software architecture, AI-native interfaces and interdisciplinary design.
+
+[@h3x-oinam](https://github.com/h3x-oinam) &middot; [oinam.labs@gmail.com](mailto:oinam.labs@gmail.com) &middot; [Static portrait](./public/assets/github-profile.jpg)
 
 <a id="workspace"></a>
 
@@ -158,13 +156,13 @@ Runs `tsc --noEmit`, ESLint, Bun unit tests, production `next build` and Chromiu
 
 ### <img src="./docs/assets/svg/icon-security.svg" width="20" height="20" align="absmiddle" alt="" /> &nbsp;Security &amp; governance
 
-[Security policy](./SECURITY.md) &middot; [Pull request checklist](./.github/pull_request_template.md) &middot; [Bug report template](./.github/ISSUE_TEMPLATE/bug_report.yml) &middot; [Changelog](./CHANGELOG.md)
+[Security policy](./SECURITY.md) &middot; [Contributing guide](./CONTRIBUTING.md) &middot; [Code of conduct](./CODE_OF_CONDUCT.md) &middot; [Pull request checklist](./.github/pull_request_template.md) &middot; [Bug report template](./.github/ISSUE_TEMPLATE/bug_report.yml) &middot; [Changelog](./CHANGELOG.md)
 
 <a id="license"></a>
 
 ### License
 
-Free to use, copy, modify and build upon for personal or commercial projects under the [MIT License](./LICENSE). Retain the copyright and permission notice (crediting [H3X Oinam](https://github.com/h3x-oinam)), and replace the personal biography, branding and portrait when adapting this workspace.
+Free to use, copy, modify and build upon for personal or commercial projects under the [MIT License](./LICENSE). Retain the copyright and permission notice (crediting [Oliver Oinam / H3X Oinam](https://github.com/h3x-oinam)), and replace the personal biography, branding and portrait when adapting this workspace.
 
 <details>
 <summary>Optional attribution snippet</summary>

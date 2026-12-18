@@ -41,10 +41,9 @@ export const SITE_CONFIG = {
   bio: 'Building at the intersection of artificial intelligence, technology, design and human curiosity.',
   email: {
     label: 'EMAIL',
-    address: 'hello@misteroinam.dev',
+    address: 'oinam.labs@gmail.com',
     status: 'available' as AvailabilityStatus,
-    // Pending final owner verification before production release
-    ownerVerified: false,
+    ownerVerified: true,
   },
   github: {
     label: 'GITHUB',
@@ -87,12 +86,22 @@ export const SITE_CONFIG = {
   eofMarker: 'EOF_',
   buildDate: process.env.NEXT_PUBLIC_BUILD_DATE || null,
   metadata: {
-    title: 'H3X Oinam | Builder, AI-Native, Explorer',
+    title: 'Oliver Oinam (H3X Oinam) | Builder, AI-Native, Explorer',
     description:
-      'Personal digital workspace of H3X Oinam: building at the intersection of artificial intelligence, technology, design, and human curiosity.',
+      'Personal digital workspace of Oliver Oinam (H3X Oinam): building at the intersection of artificial intelligence, technology, design, and human curiosity.',
     siteUrl: parseOptionalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   },
   changelog: [
+    {
+      version: '0.5.0',
+      date: '2026-12-18',
+      summary:
+        'Identity alignment, CI supply-chain hardening, and repository governance suite.',
+      highlights: [
+        'Unified display identity (Oliver Oinam under H3X Oinam), verified contact email (oinam.labs@gmail.com), and borderless profile README.',
+        'Pinned GitHub Actions workflows to immutable commit SHAs, added Dependabot coverage, Next.js error boundaries, and 100% community health documentation.',
+      ],
+    },
     {
       version: '0.4.0',
       date: '2026-12-17',
