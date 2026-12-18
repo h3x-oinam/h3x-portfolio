@@ -33,6 +33,7 @@ export const SITE_CONFIG = {
     label: 'GITHUB',
     href: 'https://github.com/h3x-oinam',
     handle: '@h3x-oinam',
+    avatarSrc: '/assets/github-profile.jpg',
     status: 'available' as AvailabilityStatus,
   },
   channels: [
@@ -69,6 +70,15 @@ export const SITE_CONFIG = {
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   },
   changelog: [
+    {
+      version: '0.4.0',
+      date: '2026-12-17',
+      summary: 'GitHub identity integration, accessibility hardening, and open-source release.',
+      highlights: [
+        'Added two-column monochrome GitHub portrait, 5-item Octocat Steam Reveal nav, and MIT license.',
+        'Scoped Command Palette keyboard Enter behavior, added combobox ARIA & scroll-into-view, fixed hero logo stacking order, and enforced availability gating.',
+      ],
+    },
     {
       version: '0.3.0',
       date: '2026-12-17',

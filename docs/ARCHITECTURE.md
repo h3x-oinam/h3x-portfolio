@@ -1,101 +1,40 @@
 # Architecture — H3X Oinam
 
-## Overview
+Static-first Next.js 16 (App Router, Turbopack) application with zero backend databases, external inference APIs, or runtime secrets.
 
-Static-first Next.js 16 App Router application with zero backend database dependencies. Server Components render initial metadata, layout, fonts, and structural framing; isolated Client Components manage interactive dialogs, clipboard state, workspace expansion, experiments, and optional Web Audio feedback.
+## Rendering & Component Boundaries
 
-## Directory & Module Boundaries
+`app/page.tsx` and `app/layout.tsx` remain Server Components handling fonts (`Instrument Serif`, `Inter`, `JetBrains Mono`), metadata, and structural framing. Client state (`'use client'`) is isolated under `PortfolioShell` (`components/shared/portfolio-shell.tsx`).
 
 ```text
-app/
-  layout.tsx             # Root HTML, Google Fonts (Instrument Serif, Inter, JetBrains Mono), Metadata, Viewport
-  page.tsx               # Server entry point assembling static identity + PortfolioShell
-  globals.css            # Tailwind v4 theme tokens, native <dialog> scroll containment, base focus rules
-  icon.svg               # Original AI brand symbol favicon
-  opengraph-image.tsx    # Dynamic static-generated OG/Twitter social card (1200x630)
-  robots.ts              # Robots rules
-  sitemap.ts             # Public routes sitemap (published routes only)
-
+app/                Root Server Components, @theme CSS tokens, SVG icon, OG image, robots, sitemap
 components/
-  identity/
-    ai-brand-symbol.tsx  # Original 8-node AI lattice with ambient loop & concealed #09090B hex docking
-    autonomous-drone.tsx # Ultra-minimal micro-drone vector silhouette for Project I dot delivery
-    code-backdrop.tsx    # Context-aware decorative source-code texture + contextual preview host
-  motion/
-    steam-icon.tsx       # Shared interruptible Steam Reveal emergence/dissolution wrapper
-    hero-entrance.tsx    # Coordinated two-column hero entrance, dot delivery & right-column GitHub portrait
-  navigation/
-    navigation-icon.tsx  # Five optically consistent 24x24 SVGs (Index, GitHub Octocat, Email, Telegram, X)
-    primary-nav.tsx      # 5-item nav ([ INDEX ] · GITHUB · EMAIL · TELEGRAM · X) with ambient Steam Reveal
-  workspace/
-    workspace-index.tsx  # $ ls ./workspace index with compact inline experiment cards
-    experiment-graphic.tsx # Pure CSS-animated 88x70 SVG micro-graphics (Swarm, MCP Radar, Directive Emitter)
-  dialogs/
-    modal-dialog.tsx     # Shared native <dialog> wrapper (showModal, light dismiss fallback, scroll containment)
-    command-palette.tsx  # Cmd/Ctrl+K searchable index + Inspect workspace command (focuses inline experiment cards)
-    coming-soon-modal.tsx# Shared // INITIALIZATION PENDING dialog with [ RETURN TO INDEX ]
-    changelog-modal.tsx  # Verified release notes dialog
-    inspect-modal.tsx    # Optional developer workspace inspection modal (stack, tokens, motion)
-  footer/
-    manifest-footer.tsx  # // PERSONAL MANIFEST footer with one-time IntersectionObserver activation
-  shared/
-    sound-provider.tsx   # React context managing localStorage-persisted mute/unmute state
-    portfolio-shell.tsx  # Top-level client coordinator owning utility dialogs & code backdrop preview state
-
-lib/
-  motion-tokens.ts       # Centralized Quiet Intelligence durations, easing, Steam Reveal bounds
-  drone-config.ts        # Calibrated Project I Bézier flight curves, easing, and glyph dot metrics
-  site-config.ts         # Centralized identity, bio, manifesto, verified GitHub/contact/social profiles
-  portfolio-data.ts      # Centralized project registry, workspace directories & project code snippets
-  portfolio-utils.ts     # Pure helpers (command filtering, project lookup, visibility & demo counts)
-  clipboard.ts           # Truthful clipboard helper (Clipboard API + execCommand fallback, returns boolean)
-  sound-engine.ts        # Throttled, voice-capped Web Audio synthesizer with node cleanup
-
-hooks/
-  use-drone-mission.ts   # RAF-driven Project I flight state machine, triggers, and interruption recovery
-  use-flight-geometry.ts # Measured glyph dot & docking hub geometry synchronized with fonts/resize
-  use-timeout.ts         # Safe single/keyed timer hook that clears timeouts on unmount and re-trigger
-  use-reduced-motion-safe.ts # SSR-safe prefers-reduced-motion media query hook via useSyncExternalStore
+  identity/         8-node neural symbol, concealed-docking micro-drone SVG, context code backdrop
+  motion/           Coordinated two-column hero entrance & Steam Reveal wrapper
+  navigation/       5 cohesive 24x24 SVGs & PrimaryNav ([ INDEX ] · GITHUB · EMAIL · TELEGRAM · X)
+  workspace/        $ ls ./workspace directory list & pure-SVG inline concept graphics
+  dialogs/          Native <dialog> wrapper, CommandPalette, Inspect, Changelog, ComingSoon modals
+  footer/           // PERSONAL MANIFEST footer with one-time IntersectionObserver activation
+  shared/           PortfolioShell (single modal + preview coordinator) & SoundProvider
+hooks/              useDroneMission, useFlightGeometry, useTimeout, useReducedMotionSafe
+lib/                site-config, portfolio-data, portfolio-utils, motion-tokens, drone-config, sound-engine, clipboard
+tests/              Bun unit tests (tests/unit/) & Playwright E2E suite (tests/e2e/)
 ```
 
-## Centralized Availability & Placeholder Model
+## Centralized Data & Availability Contract
 
-Every external link, profile, workspace directory, and interactive demonstration declares an explicit `AvailabilityStatus`:
+All personal identity fields, contact links, manifesto lines, changelog items, and workspace/concept entries live in [lib/site-config.ts](../lib/site-config.ts) and [lib/portfolio-data.ts](../lib/portfolio-data.ts). Every profile link, navigation entry, directory, and project declares an explicit `AvailabilityStatus`:
 
-- `'available'`: Verified destination or working interactive implementation.
-- `'coming-soon'`: Intentionally preserved item not yet live. Opens the shared `// INITIALIZATION PENDING` state with clear text and `[ Back to index ]` action. Never links to generic homepages or `href="#"`.
-- `'hidden'`: Retained in code/config but omitted from rendered UI and sitemap.
+- `'available'`: Active destination, copy action, or inline concept card.
+- `'coming-soon'`: Rendered transparently and opens the shared `// INITIALIZATION PENDING` dialog with zero fabricated URLs.
+- `'hidden'`: Omitted from rendered navigation, workspace directories, demo counts, hero portrait, command palette, and sitemap (`lib/portfolio-utils.ts` enforces this consistently).
 
-Projects track two independent statuses:
-- `demoStatus`: `'available' | 'coming-soon'` (whether an internal interactive demonstration exists).
-- `liveUrlStatus`: `'available' | 'coming-soon'` + optional `liveUrl` (whether an external deployed URL is verified).
+## Modal & Audio Lifecycle
 
-Activating a verified Telegram handle, X handle, email, or external project URL requires editing only `lib/site-config.ts` or `lib/portfolio-data.ts`.
+- **Single Active Dialog:** `PortfolioShell` tracks one `ActiveDialog` union (`null | 'palette' | 'placeholder' | 'changelog' | 'inspect'`) rendered through native `<dialog>` (`showModal()`), guaranteeing top-layer stacking, focus trap, `Escape` dismissal, `closedBy` outside-click fallback, and trigger focus return. `CommandPalette` unmounts its inner body on close so queries/selection always reset cleanly.
+- **Tactile Web Audio:** Muted by default (`h3x-oinam:sound-enabled` in `localStorage`). `AudioContext` initializes lazily only after explicit user interaction; `lib/sound-engine.ts` throttles bursts (`45ms`), caps concurrent voices (`max 4`), and disconnects completed nodes. Every timer uses `hooks/use-timeout.ts`.
 
-## Modal State Architecture
+## Deployment Profile
 
-`PortfolioShell` owns a single discriminated union:
-
-```ts
-type ActiveDialog =
-  | null
-  | { type: 'palette' }
-  | { type: 'placeholder'; title: string; label: string; detail: string }
-  | { type: 'changelog' }
-  | { type: 'inspect' };
-```
-
-Only one dialog can be active at a time. `ModalDialog` renders a native `<dialog>` element opened via `showModal()`, providing browser-native top-layer rendering, inert background, focus trapping, `Escape` dismissal, and focus restoration to the triggering control.
-
-## Audio Lifecycle
-
-- Default state: muted (`false`), persisted under `h3x-oinam:sound-enabled` in `localStorage`.
-- `AudioContext` is instantiated lazily only after an explicit user click toggles sound on or triggers interaction while enabled.
-- Rapid sounds (e.g., slider/hover ticks) are throttled (`45ms` minimum interval per kind), concurrent voices are capped (`max 4`), and every `OscillatorNode` and `GainNode` disconnects in `osc.onended`.
-- All demo timers use `useTimeout` so closing a modal immediately cancels pending callbacks and prevents ghost sounds.
-
-## Deployment Requirements
-
-- Fully static-compatible for Vercel (`next build` succeeds with zero required runtime env vars).
-- Build date (`NEXT_PUBLIC_BUILD_DATE`) is computed once at build time in `next.config.ts` so the footer displays an actual verified build date.
-- `robots.ts` and `sitemap.ts` omit unfinished internal routes and use `NEXT_PUBLIC_SITE_URL` only when a verified domain is configured.
+- Purely static production output (`bun run build`); requires no environment variables to run locally.
+- Optional `NEXT_PUBLIC_SITE_URL` configures canonical `metadataBase`, `robots.txt`, and `sitemap.xml` for Vercel deployment. `NEXT_PUBLIC_BUILD_DATE` is injected at build time via `next.config.ts`.

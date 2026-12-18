@@ -1,32 +1,37 @@
 # Changelog
 
-All notable releases for the **H3X Oinam** personal digital workspace are documented here.
+All notable releases for **H3X Oinam** (`h3x-oinam`) are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.4.0] - 2026-12-17
 
 ### Added
-- **GitHub Identity Integration:** Added the two-column monochrome pixel-art GitHub portrait linked to `https://github.com/h3x-oinam` alongside the 5-item `[ INDEX ] · GITHUB · EMAIL · TELEGRAM · X` navigation bar and matching Octocat Steam Reveal animation.
-- **Open-Source Release & Repository Hygiene:** Added an MIT `LICENSE` with attribution guidance, redesigned `README.md` with custom Terminal Editorial visuals and live previews, aligned package/storage identifiers to `h3x-oinam`, and removed outdated pre-release tracking docs.
+- **GitHub Identity Integration:** Two-column monochrome GitHub portrait (`public/assets/github-profile.jpg`), 5-item `[ INDEX ] · GITHUB · EMAIL · TELEGRAM · X` navigation bar, and Octocat Steam Reveal animation.
+- **Open-Source Release & Review Hygiene:** Added MIT `LICENSE`, `greptile.json`, Terminal Noir `README.md`, and consolidated `docs/DESIGN_SYSTEM.md` alongside production WebP previews in `docs/assets/`.
+
+### Changed
+- Aligned `package.json`, `bun.lock`, `CHANGELOG.md`, `SITE_CONFIG`, and `localStorage` sound preference key (`h3x-oinam:sound-enabled`) around `h3x-oinam` `0.4.0`.
+- Consolidated `DESIGN_DIRECTIVE.md` and `MOTION_DIRECTIVE.md` into `docs/DESIGN_SYSTEM.md` and recorded supersession status across historical ADRs in `docs/DECISIONS.md`.
+- Referenced `@theme inline` CSS variables directly inside `@layer base` rules and parameterized hero portrait metadata from `SITE_CONFIG`.
 
 ### Fixed
-- Scoped Command Palette `Enter` shortcuts strictly to the combobox input, added combobox ARIA attributes, scrolled active options into view, and reset search state on every close path (`Ctrl/Cmd+K`, `Escape`, Close).
-- Removed intermediate `z-0` stacking wrapper around the hero identity row so the micro-drone cleanly clears and docks behind the `z-20` neural symbol.
-- Enforced `available` / `coming-soon` / `hidden` status rules consistently across workspace directories, demo counts, Command Palette items, navigation controls, and hero portrait rendering.
+- Scoped Command Palette `Enter` handling strictly to the combobox input, added `aria-activedescendant` + scroll-into-view, and unmounted inner palette state cleanly on every close path.
+- Removed intermediate `z-0` stacking barrier above `AiBrandSymbol` so the autonomous micro-drone launches and docks cleanly behind the neural lattice.
+- Enforced `available` / `coming-soon` / `hidden` status gating consistently across workspace directories, demo counts, palette items, navigation items, and hero portrait rendering.
+
+### Removed
+- Removed unused `getVisibleProjects` helper, outdated `docs/IMPLEMENTATION_STATUS.md`, redundant `docs/DESIGN_DIRECTIVE.md` and `docs/MOTION_DIRECTIVE.md`, and oversized `.png`/`.jpg` documentation captures replaced by `.webp`.
 
 ## [0.3.0] - 2026-12-17
 
 ### Added
-- **H3X Oinam Identity & Autonomous Dot Delivery:** Established the original 8-node geometric AI symbol with concealed hexagonal docking and a calibrated micro-drone delivery animation for the lowercase `i` glyph in `H3X Oinam`.
-- **Ambient Navigation & Reactive Code Texture:** Added staggered looping `24×24` Steam Reveal navigation cues with zero layout shift alongside context-aware background code crossfades.
-- **Inline Workspace Concept Cards:** Designed three compact, pure-SVG cards (**Swarm Orchestrator**, **MCP × Skill Runtime**, **MD Directive Engine**) rendered directly inside `./workspace/experiments/` with reduced-motion and hidden-tab guards.
+- **Autonomous Dot Delivery & Inline Concept Cards:** Added 8-node looping neural mark with `#09090B` hexagonal docking occlusion, RAF cubic Bézier micro-drone dot delivery, ambient Steam Reveal navigation cues, reactive backdrop code crossfades, and pure-SVG inline concept cards (`Swarm Orchestrator`, `MCP × Skill Runtime`, `MD Directive Engine`).
 
 ## [0.2.0] - 2026-12-17
 
 ### Added
-- **Terminal Editorial Design System:** Defined semantic palette tokens, restrained `Instrument Serif`, `Inter`, and `JetBrains Mono` typography, and crisp hairline geometry.
-- **Static-First Architecture:** Built the `$ ls ./workspace` layout, `// PERSONAL MANIFEST` footer, `Cmd/Ctrl+K` searchable index, native `<dialog>` utilities, and optional Web Audio tactile feedback.
+- **Terminal Editorial Baseline:** Implemented Next.js 16 + React 19 + Tailwind CSS v4 static-first architecture, `$ ls ./workspace` layout, Personal Manifest footer, `Cmd/Ctrl+K` palette, native `<dialog>` shell, and opt-in Web Audio feedback.
 
 ## [0.1.0] - 2026-12-16
 
 ### Added
-- Initial static-first Next.js and TypeScript workspace structure and early editorial layout exploration.
+- Initial Next.js and TypeScript workspace structure and editorial layout exploration.

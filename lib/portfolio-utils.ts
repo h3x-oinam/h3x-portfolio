@@ -40,17 +40,6 @@ export function getProjectById(
   return projects.find((project) => project.id === id);
 }
 
-export function getVisibleProjects(
-  projects: readonly PortfolioProject[],
-  showAll: boolean
-): PortfolioProject[] {
-  const nonHidden = projects.filter(
-    (project) => project.publicationStatus !== 'hidden'
-  );
-  if (showAll) return nonHidden;
-  return nonHidden.filter((project) => project.featured);
-}
-
 export function getProjectsByDirectory(
   projects: readonly PortfolioProject[],
   directory: WorkspaceDirectoryId

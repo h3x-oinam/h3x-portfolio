@@ -233,8 +233,8 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
               className="group block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A6B8A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090B]"
             >
               <Image
-                src="/assets/github-profile.jpg"
-                alt="H3X Oinam monochrome pixel-art workspace portrait"
+                src={SITE_CONFIG.github.avatarSrc}
+                alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
                 width={1024}
                 height={1024}
                 unoptimized
@@ -249,8 +249,8 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
               className="block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px]"
             >
               <Image
-                src="/assets/github-profile.jpg"
-                alt="H3X Oinam monochrome pixel-art workspace portrait"
+                src={SITE_CONFIG.github.avatarSrc}
+                alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
                 width={1024}
                 height={1024}
                 unoptimized

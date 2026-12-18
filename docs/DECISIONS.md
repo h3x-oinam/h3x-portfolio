@@ -1,94 +1,109 @@
 # Architectural & Creative Decisions (ADR Log)
 
 ## ADR-001: Standardize on Next.js 16, React 19, and Bun
-- **Context:** The inherited prototype ran Next.js 15.4.9 with a mismatched `eslint-config-next` 16.0.8, a `lockfileVersion: 2` `bun.lock` incompatible with local Bun 1.3.14, 11 unused template dependencies, and `eslint.ignoreDuringBuilds: true`.
-- **Decision:** Upgrade to patched stable Next.js 16.x (`16.5.3`) with matching `eslint-config-next` (`16.5.3`), standardize on Bun for install/scripts/unit tests, remove all verified unused dependencies, delete legacy `.eslintrc.json`, and enforce lint and TypeScript checks cleanly.
-- **Trade-off:** Requires removing the legacy Next 15 `eslint` key and `webpack` override from `next.config.ts` to embrace Next 16 Turbopack cleanly.
+- **Status:** Active
+- **Context:** The inherited prototype ran Next.js 15.4.9 with mismatched `eslint-config-next`, an outdated lockfile, unused packages, and suppressed build lint checks.
+- **Decision:** Upgrade to patched Next.js 16.x (`16.5.3`) with React 19, matching `eslint-config-next`, ESLint 9 flat config, and Bun for install/scripts/tests.
+- **Consequences:** Enforces strict TypeScript and ESLint cleanly on Turbopack with deterministic lockfile installs.
 
 ## ADR-002: Remove AMA Submission Form Instead of Building a Backend
-- **Context:** Audit Finding 01 identified that the inherited AMA modal stored submissions in local React state while telling users their questions were "queued".
-- **Decision:** Remove AMA completely per the Master Directive (Sections 07 and 16). Maintain a static-first architecture with zero unnecessary backend or database dependencies.
-- **Trade-off:** Visitors contact Mister Oinam via the verified Email action (and Telegram/X once configured) rather than an in-page form.
+- **Status:** Active
+- **Context:** Inherited AMA modal stored questions in transient React state while claiming submissions were queued.
+- **Decision:** Remove AMA completely and maintain a zero-backend, static-first architecture.
+- **Consequences:** Visitors reach out via verified contact links without misleading persistence UI.
 
 ## ADR-003: Native `<dialog>` + Single Discriminated Modal State
-- **Context:** Audit Finding 06 showed three independent boolean modal states could overlap at `z-50`, lacked focus traps, and leaked stale search state.
-- **Decision:** Consolidate all modals into a single `ActiveDialog` union state rendered inside a shared native `<dialog>` component using `showModal()`, paired with CSS `overscroll-behavior: contain` scroll containment and a lightweight `closedBy` click-outside fallback.
-- **Trade-off:** Native `<dialog>` top-layer animation uses CSS transitions rather than Framer Motion `AnimatePresence` exit unmount wrappers, trading flashy bounce exits for rock-solid browser accessibility, focus containment, and focus return.
+- **Status:** Active
+- **Context:** Independent boolean flags risked overlapping modals, missing focus traps, and stale search state.
+- **Decision:** Consolidate all modals into one `ActiveDialog` union rendered inside `<dialog>` (`showModal()`), with CSS `overscroll-behavior: contain` and `closedBy` fallback.
+- **Consequences:** Native browser top-layer containment, `Escape` handling, and automatic focus restoration.
 
 ## ADR-004: Remove Third-Party Reference Motifs & Clouded Leopard Mascot
-- **Context:** Section 12 directs removing the handwritten signature, rotating diamond, decorative underlines, floating bird icon, and third-party-inspired telemetry footer, and reviewing the clouded leopard sticker.
-- **Decision:** Remove all third-party-inspired elements, including the clouded leopard sticker from the main composition, because the cartoon laptop-cat sticker conflicts with the calm Terminal Editorial aesthetic and original geometric AI symbol.
-- **Trade-off:** Main page becomes more restrained and cohesive; any future mascot experiment can live inside `experiments/` if desired later.
+- **Status:** Active
+- **Context:** Early starter motifs (signature graphic, rotating diamond, floating bird, mascot sticker) clashed with an independent identity.
+- **Decision:** Replace with an original geometric 8-node lattice mark (`AiBrandSymbol`) and monochrome artwork.
+- **Consequences:** Cohesive, restrained visual identity free of borrowed branding.
 
-## ADR-005: Preserve All 5 Working Experiments + Honest Placeholders for 3 Pending Ones
-- **Context:** Audit Findings 02 and 05 found placeholder `https://vercel.com` URLs on all 8 projects and a stub intensity slider shared by `Magnetic Dock`, `Sonic Scrubber`, and `Dial-a-Shader`.
-- **Decision:** Extract each working experiment (`Construct`, `Flip Tip`, `Hot Slice`, `Impossible Toggle`, `Make It Pop`) into an isolated component with cleanup and keyboard support (fixing Hot Slice keyboard accessibility and timer leaks), and replace the 3 unfinished stubs with the shared `// INITIALIZATION PENDING` placeholder state. Keep `selected-work/` and `field-notes/` in `$ ls ./workspace` as honest coming-soon directories while surfacing direct one-click access to all 5 working experiments.
-- **Trade-off:** Clicking `Magnetic Dock`, `Sonic Scrubber`, or `Dial-a-Shader` shows an honest status screen instead of a non-functional slider.
+## ADR-005: Preserve 5 Working Experiments + Honest Placeholders for 3 Pending Ones
+- **Status:** Superseded by [ADR-013](#adr-013-replace-starter-copied-experiments-with-original-core-oinam-ai-native-tools)
+- **Context:** Inherited portfolio had 8 placeholder experiments pointing to generic fallback URLs or stub sliders.
+- **Decision:** Isolated 5 working interactive demos and added honest `// INITIALIZATION PENDING` placeholders for 3 incomplete stubs.
+- **Consequences:** Eliminated broken fallback links prior to designing original H3X Oinam experiments.
 
 ## ADR-006: Replace Telemetry Footer with Personal Manifest
-- **Context:** Audit Finding 11 and Section 20 identified hardcoded fake weather (`24.2°C`), fake gaming status, and hardcoded git hash (`REV 8C5B83A`) copied from a third-party reference.
-- **Decision:** Replace the telemetry footer with the `// PERSONAL MANIFEST` footer (`Human by nature. Curious by default. Building with AI.`), an actual build-time date, Changelog modal trigger, optional sound toggle, `⌘K` index trigger, and `EOF_` marker.
-- **Trade-off:** Drops the IST clock and viewport readout in favor of an original, non-derivative identity footer with zero fake data.
+- **Status:** Active
+- **Context:** Earlier prototype displayed hardcoded fake weather, gaming status, and static git commit hashes.
+- **Decision:** Replace with the `// PERSONAL MANIFEST` footer, actual build date, Changelog dialog, sound toggle, `⌘K` index trigger, and `EOF_` marker.
+- **Consequences:** Zero fabricated live telemetry on screen.
 
-## ADR-007: Owner-Unverified External Profiles Stay Intentionally Pending
-- **Context:** No verified personal email, Telegram URL, X profile URL, production domain, or external project demo URLs have been confirmed by the owner beyond placeholder values in the starter repo (`hello@misteroinam.dev`, `https://x.com/misteroinam`).
-- **Decision:** Mark Telegram and X as `coming-soon` in `lib/site-config.ts` until verified URLs are provided, and clearly mark the contact email in `lib/site-config.ts` as pending owner verification while keeping the truthful copy-to-clipboard behavior fully functional (with honest fallback error messaging if clipboard access fails). Document every pending owner input in `docs/IMPLEMENTATION_STATUS.md`.
-- **Trade-off:** External profile clicks open the shared `// INITIALIZATION PENDING` dialog instead of risking broken 404s or unverified third-party handles.
+## ADR-007: Owner-Unverified External Profiles Stay Pending
+- **Status:** Partially superseded by [ADR-017](#adr-017-h3x-oinam-identity-github-integration-repo-hygiene--mit-open-source-release) (`github` live; `telegram`, `x`, and `email` owner verification pending)
+- **Context:** Personal profile URLs (`Telegram`, `X`) and custom domain email have not yet been finalized for production.
+- **Decision:** Keep unverified channels in typed `'coming-soon'` state via `lib/site-config.ts` rather than guessing handles.
+- **Consequences:** Pending profiles open an honest initialization screen instead of broken 404 routes.
 
 ## ADR-008: Quiet Intelligence Motion System Without GSAP or Canvas Overhead
-- **Context:** Master Motion Directive v3.0 specifies Steam Reveal navigation iconography, 450ms AI neural initialization, non-blocking hero choreography, contextual project previews, context-aware source-code crossfades, refined dialog transitions, and one-time footer activation.
-- **Decision:** Implement the entire motion system using the existing stack (`framer-motion` + CSS `@starting-style` + inline SVG + `IntersectionObserver`) with centralized tokens in `lib/motion-tokens.ts` and zero additional animation packages (no GSAP, no WebGL/Canvas).
-- **Trade-off:** Avoids duplicate animation runtimes and keeps initial JS delta minimal while delivering interruptible state transitions and full `prefers-reduced-motion` compliance.
+- **Status:** Partially superseded by ADR-015, restored and Active per [ADR-016](#adr-016-compact-inline-svg-concept-cards-in-place-of-experiment-modals)
+- **Context:** Motion architecture required coordinated reveals without multi-runtime JS bundle bloat.
+- **Decision:** Implement motion with Framer Motion, CSS `@starting-style`/keyframes, inline SVG, `IntersectionObserver`, and centralized tokens (`lib/motion-tokens.ts`).
+- **Consequences:** Lean initial bundle with full `prefers-reduced-motion` compliance.
 
 ## ADR-009: Lightweight Developer Inspection Mode via Command Palette
-- **Context:** Section 23 proposes an optional, visually subordinate `Inspect workspace` experience if core motion phases are stable.
-- **Decision:** Ship a lightweight static `InspectModal` accessible solely via the `Cmd/Ctrl+K` command palette (`INSPECT WORKSPACE`), exposing verified stack, Terminal Editorial color tokens, and Quiet Intelligence motion tokens with zero secrets, environment variables, or backend dependencies.
-- **Trade-off:** Zero impact on primary page visual stillness while rewarding curious engineers exploring the command palette.
+- **Status:** Active
+- **Context:** Engineers exploring the Command Palette benefit from transparent stack inspection.
+- **Decision:** Provide `InspectModal` inside `⌘K` surfacing stack, palette tokens, and motion timings with zero secrets.
+- **Consequences:** Preserves minimalist primary viewport while exposing architecture metadata on demand.
 
-## ADR-010: Owner Override — Ambient Looping Steam Reveal on Navigation Icons
-- **Context:** After live preview review at `http://localhost:3005`, the owner explicitly directed that the four Steam Reveal navigation icons (`INDEX`, `EMAIL`, `TELEGRAM`, `X`) should steam upward automatically in a loop by default in the idle state rather than waiting for pointer hover.
-- **Decision:** Run a restrained, staggered `3.4s` ambient loop (`0.75s` phase offset per icon, GPU-composited `transform`/`opacity` only) across all four navigation icons by default. Hover or keyboard focus settles the active item crisply at full opacity, `visibilitychange` pauses hidden tabs, and `prefers-reduced-motion: reduce` disables looping in favor of static icons.
-- **Trade-off:** Intentionally overrides the earlier "no idle decorative loop" rule for the signature navigation motif alone while keeping all other page surfaces calm and static.
+## ADR-010: Ambient Looping Steam Reveal on Navigation Icons
+- **Status:** Active (extended to 5 icons in [ADR-017](#adr-017-h3x-oinam-identity-github-integration-repo-hygiene--mit-open-source-release))
+- **Context:** Owner requested idle looping Steam Reveal cues above primary nav items so the motif is perceptible without hover.
+- **Decision:** Run a staggered `3.4s` GPU-composited loop that settles on hover/focus, pauses in hidden tabs, and turns static under reduced motion.
+- **Consequences:** Communicates motion identity calmly at rest while remaining interruptible.
 
 ## ADR-011: Brand Rename to Core Oinam & Ambient Looping Neural Symbol
-- **Context:** The owner updated the personal display identity from "Mister Oinam" (`~/misteroinam`) to **Core Oinam** (`coreoinam`) and directed the 8-node AI lattice logo to animate continuously in a calm loop.
-- **Decision:** Updated centralized identity/metadata strings in `lib/site-config.ts`, updated `HeroEntrance` to render `coreoinam` cleanly, and updated `AiBrandSymbol` with a restrained `3.6s` sequential node-and-lattice pulse loop that pauses in hidden tabs (`visibilitychange`) and renders statically under `prefers-reduced-motion: reduce`.
-- **Trade-off:** Kept `hello@misteroinam.dev` unchanged until the owner confirms a new email domain rather than inventing an unverified address.
+- **Status:** Partially superseded by [ADR-017](#adr-017-h3x-oinam-identity-github-integration-repo-hygiene--mit-open-source-release) (brand updated to **H3X Oinam**; looping neural symbol remains Active)
+- **Context:** Transitional brand refinement away from initial template naming plus looping logo request.
+- **Decision:** Animated the 8-node lattice sequentially in a `3.6s` tab-visibility-aware loop.
+- **Consequences:** Established the ambient geometric centerpiece retained in H3X Oinam.
 
 ## ADR-012: Project I — Autonomous Dot Delivery via RAF Bézier Driver & Local Hex Occlusion
-- **Context:** Directive V4.0 introduces a signature autonomous micro-drone that emerges from behind the 8-node neural logo, transports the lowercase `i` dot in `Core Oinam` onto its exact Instrument Serif position, and returns behind the logo.
-- **Decision:** Keep the literal semantic `<h1>Core Oinam</h1>` intact with a calibrated temporary dot mask during detachment, add a `#09090B` hexagonal occlusion polygon inside `AiBrandSymbol` (`z-20`) so the `z-10` drone physically clears and enters the logo without a rectangular patch, and run cubic Bézier flight + gravity release through a `requestAnimationFrame` DOM-transform driver (`use-drone-mission.ts`) with zero per-frame React state updates and zero added dependencies.
-- **Trade-off:** Uses empirical Instrument Serif glyph-box ratios calibrated in Chromium rather than custom font path parsing, keeping bundle overhead tiny and text selection/accessibility 100% native.
+- **Status:** Active
+- **Context:** Signature hero interaction launches a micro-drone from behind the neural symbol to place the lowercase `i` dot in the hero heading.
+- **Decision:** Preserve semantic `<h1>` typography with a calibrated dot mask, embed a `#09090B` hexagonal mask inside `AiBrandSymbol` (`z-20`) above `drone-flight-layer` (`z-10`), and drive cubic Bézier flight via `requestAnimationFrame` DOM transforms (`hooks/use-drone-mission.ts`).
+- **Consequences:** Zero per-frame React re-renders, native text accessibility, and clean docking concealment.
 
 ## ADR-013: Replace Starter Copied Experiments with Original Core Oinam AI-Native Tools
-- **Context:** The owner identified that the 8 inherited sample experiment names (`The Construct: Not Found`, `Flip to Tip`, `Hot Slice`, `Impossible Toggle`, `Make It Pop`, `Magnetic Dock`, `Sonic Scrubber`, `Dial-a-Shader`) originated from a third-party starter template and requested original Core Oinam AI-native engineering tools instead.
-- **Decision:** Removed all 8 starter samples and implemented 3 original, static-first interactive client-side tools inside `experiments/`: **Agent Workflow Visualizer** (featured flagship pipeline simulator with injectable failure/retry routing), **Prompt-to-SVG Studio** (deterministic seeded vector synthesizer with SVG clipboard export), and **Contextual Refactor Lab** (Before/Diff/After TypeScript refactoring inspector with copyable output).
-- **Trade-off:** Zero external API keys or backend services needed; all 3 tools work offline and instantaneously while expressing Core Oinam's AI-native engineering identity honestly.
+- **Status:** Superseded by [ADR-014](#adr-014-modern-agentic-stack-overhaul--minimalist-modal-craft)
+- **Context:** Replaced 8 inherited starter toys (`Hot Slice`, etc.) with 3 initial original interactive demos (`Agent Workflow Visualizer`, `Prompt-to-SVG Studio`, `Contextual Refactor Lab`).
+- **Decision:** Built client-only interactive demos before aligning concepts with the actual AI stack.
+- **Consequences:** Removed starter sample remnants cleanly.
 
+## ADR-014: Modern Agentic Stack Overhaul & Minimalist Modal Craft
+- **Status:** Partially superseded by [ADR-016](#adr-016-compact-inline-svg-concept-cards-in-place-of-experiment-modals) (retains the 3 modern concepts; drops experiment dialogs)
+- **Context:** Refocused workspace concepts on **Swarm Orchestrator**, **MCP × Skill Runtime**, and **MD Directive Engine**.
+- **Decision:** Authored custom hairline UI stages grounded in modern agentic workflows without third-party UI registry dependencies.
+- **Consequences:** Established the canonical 3 concepts and reactive backdrop code snippets in `lib/portfolio-data.ts`.
 
-## ADR-014 — Modern Agentic Stack Overhaul & Minimalist Modal Craft
+## ADR-015: Terminal Intelligence Lab V5.0 (Lazy GSAP + Canonical Simulation Clock)
+- **Status:** Superseded by [ADR-016](#adr-016-compact-inline-svg-concept-cards-in-place-of-experiment-modals)
+- **Context:** Full-screen topology simulations for Swarm Orchestrator, MCP × Skill Runtime, and MD Directive Engine required synchronized timeline scrubbing and SVG path drawing.
+- **Decision:** Introduced a `1180px` Terminal Intelligence Lab modal environment powered by a canonical event-sourced simulation clock and dynamically imported GSAP (`DrawSVGPlugin`, `MotionPathPlugin`).
+- **Consequences:** Added lazy-loaded GSAP chunk overhead for smooth timeline scrubbing until superseded by ADR-016.
 
-- **Decision:** Replace the initial 3 experiment concepts (`Agent Workflow Visualizer`, `Prompt-to-SVG Studio`, `Contextual Refactor Lab`) and their multi-box modal layouts with 3 minimalist, high-craft experiences grounded in Core Oinam's actual modern AI-native stack: **Swarm Orchestrator** (multi-agent coordinator, isolated worktrees, shared `@mention` board, stall recovery), **MCP × Skill Runtime** (progressive `SKILL.md` disclosure, plugin bundles, lazy MCP schemas, JSON-RPC tracing), and **MD Directive Engine** (layered `AGENTS.md`, design/motion directives, skills, and verification hooks).
-- **Rationale:** Owner review found the earlier concepts outdated relative to modern swarm/MCP/skill/plugin/MD-directive workflows and flagged nested bordered containers inside the project dialogs as visually bloated. Stripping double borders, introducing hairline dividers, `Instrument Serif` dialog titles, Framer Motion `layoutId` micro-indicators, and kinetic SVG signal pulses delivers a calm, coding-vibe Terminal Editorial experience without adding external UI registry runtime dependencies.
-- **Trade-off:** External registries (`@react-bits`, `@reui`) were evaluated and remain optional via `components.json` + `shadcn` MCP; authoring bespoke zero-bloat Framer Motion stages preserves strict token fidelity (`#09090B` / `#A6B8A0` / `#27272A`), zero bundle bloat, and SSR-safe `prefers-reduced-motion` parity.
-
-
-## ADR-015 — Terminal Intelligence Lab V5.0 (Lazy GSAP + Canonical Simulation Clock + Custom SVG Topologies)
-
-- **Decision:** Introduce a complementary **Terminal Intelligence Lab** modal environment (`1180px` max width, `#0D0E10` stage, `JetBrains Mono`) powered by a pure TypeScript canonical event-sourced simulation engine (`lib/lab/simulation-engine.ts`), `hooks/use-simulation-player.ts`, and **GSAP 3.15+** (`DrawSVGPlugin`, `MotionPathPlugin`) isolated strictly inside dynamically imported experiment chunks (`lib/lab/gsap-setup.ts`), using custom SVG connectors + semantic HTML node cards rather than React Flow, WebGL, or Canvas.
-- **Rationale:** These three fixed computational topologies (`6`-node Swarm network, `8`-stage MCP S-circuit, `5`-to-`3` Directive Compiler bus) benefit from exact graph-coordinate precision, zero React Flow viewport-pan boilerplate, effortless vertical mobile reflow, and deterministic `00:00.00` backward-scrubbing state fidelity via pure reducer folding. Keeping GSAP in lazy experiment imports ensures the homepage `/` initial JS bundle remains lean while giving GSAP `MotionPathPlugin` + `DrawSVGPlugin` direct DOM/SVG ownership at 60fps.
-- **Trade-off:** Introducing `gsap` and `@gsap/react` increases lazy chunk weight for experiment dialogs in exchange for smooth path construction and frame-accurate packet scrubbing; homepage load time stays unaffected.
-
-
-## ADR-016 — Compact Inline SVG Concept Cards in Place of Experiment Modals
-
-- **Decision:** Replace modal experiment overlays (`ProjectModal`, `LabShell`, interactive timeline simulations, `ContextualPreview`, and `gsap` / `@gsap/react`) with three compact inline concept cards directly inside `experiments/` (`components/workspace/workspace-index.tsx` + `components/workspace/experiment-graphic.tsx`), each strictly bounded within the existing `58ch` column (`56×48px`–`74×58px` pure SVG/CSS micro-animation + `JetBrains Mono` title + 1–2 line plain-English summary).
-- **Rationale:** Keeping all three concepts directly visible inline removes dialog fatigue, drops unnecessary JS animation weight back to near zero, preserves `CodeBackdrop` hover crossfades, and honors `prefers-reduced-motion` + `visibilitychange` natively.
-- **Trade-off:** Interactive multi-step playback and node scrubbing are traded for instant visual scannability and editorial quietness.
-
+## ADR-016: Compact Inline SVG Concept Cards in Place of Experiment Modals
+- **Status:** Active
+- **Context:** Large interactive experiment modals felt overly heavy compared to the calm editorial workspace.
+- **Decision:** Remove GSAP and modal simulations (`ADR-015`) and render all three concepts inline inside `./workspace/experiments/` using compact CSS-animated SVG micro-graphics (`components/workspace/experiment-graphic.tsx`), keeping `CodeBackdrop` hover crossfades.
+- **Consequences:** Zero dialog fatigue, zero GSAP dependency weight, and instant visual scannability.
 
 ## ADR-017: H3X Oinam Identity, GitHub Integration, Repo Hygiene & MIT Open-Source Release
+- **Status:** Active
+- **Context:** Published repository under `https://github.com/h3x-oinam/h3x-oinam`.
+- **Decision:** Finalized **H3X Oinam** branding (`h3xoinam`), integrated the two-column monochrome portrait (`public/assets/github-profile.jpg`) linking to GitHub, added the 5th Octocat Steam Reveal nav item, switched local sound storage to `h3x-oinam:sound-enabled`, and released under the [MIT License](../LICENSE).
+- **Consequences:** Unified public GitHub identity and open-source licensing.
 
-- **Decision:** Finalize external branding around **H3X Oinam** (`h3xoinam`, `https://github.com/h3x-oinam`), integrate the monochrome hero GitHub portrait (`public/assets/github-profile.jpg`) and 5-item Octocat Steam Reveal navigation bar, remove `docs/IMPLEMENTATION_STATUS.md`, standardize `package.json` / `bun.lock` / `localStorage` key (`h3x-oinam:sound-enabled`), and release the portfolio workspace under the **MIT License** (`LICENSE`) with clear contributor attribution guidance and visual assets under `docs/assets/`.
-- **Rationale:** Consolidating naming across code, docs, and open-source metadata removes transitional template drift, while releasing under MIT with clear attribution lets developers fork and study the architecture cleanly without leaving personal assets or stale status trackers behind.
-- **Trade-off:** Changing the `localStorage` sound preference key resets any prior opt-in audio preference from earlier local development sessions back to the default muted state.
+## ADR-018: Repository Refinement, Documentation Consolidation & Review Hygiene
+- **Status:** Active
+- **Context:** Pre-release repo accumulated overlapping design/motion/status docs, mixed asset formats (`.png`/`.jpg`), unused helper exports, minor hardcoded paths, and lacked Greptile configuration.
+- **Decision:** Consolidated `DESIGN_DIRECTIVE.md` + `MOTION_DIRECTIVE.md` into concise `docs/DESIGN_SYSTEM.md`, trimmed redundant tokens/scripts from `README.md` and `AGENTS.md`, removed dead `getVisibleProjects` helper, standardized production `.webp` documentation captures in `docs/assets/`, normalized `package.json` version to `0.4.0`, and added `greptile.json` (deferring GitHub Actions workflow creation until `workflow` OAuth scope is granted).
+- **Consequences:** Single source of truth per concern, smaller repo footprint, verified clean-clone reproducibility, and automated PR review configuration.

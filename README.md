@@ -1,187 +1,112 @@
 <div align="center">
 
 <a href="https://github.com/h3x-oinam">
-  <img src="./docs/assets/readme-hero-banner.jpg" alt="H3X Oinam — Builder, AI-Native, Explorer" width="100%" />
+  <img src="./docs/assets/banner.webp" alt="H3X Oinam — Builder, AI-Native, Explorer" width="100%" />
 </a>
 
-<br />
+<h1>H3X Oinam</h1>
 
-**Human by nature. Curious by default. Building with AI.**
+<p><code>BUILDER / AI-NATIVE / EXPLORER</code></p>
 
-An open-source personal digital workspace built on Next.js 16, combining **Terminal Editorial** restraint with **Quiet Intelligence** motion and zero backend bloat.
+<p>Building at the intersection of artificial intelligence, technology, design and human curiosity.</p>
 
-<p>
-  <img src="https://img.shields.io/badge/Next.js-16.5-111113?style=flat-square&labelColor=09090B&color=A6B8A0" alt="Next.js 16.5" />
-  <img src="https://img.shields.io/badge/React-19-111113?style=flat-square&labelColor=09090B&color=A6B8A0" alt="React 19" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-111113?style=flat-square&labelColor=09090B&color=A6B8A0" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/TypeScript-Strict-111113?style=flat-square&labelColor=09090B&color=A6B8A0" alt="TypeScript Strict" />
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-111113?style=flat-square&labelColor=09090B&color=A6B8A0" alt="MIT License" />
-  </a>
-</p>
+<blockquote>Human by nature. Curious by default. Building with AI.</blockquote>
 
 <p>
-  <a href="#preview">Preview</a> &middot;
-  <a href="#craft">Highlights</a> &middot;
-  <a href="#architecture">Architecture</a> &middot;
-  <a href="#quickstart">Quick Start</a> &middot;
-  <a href="#customize">Fork &amp; Customize</a> &middot;
-  <a href="#license">License &amp; Credit</a>
+  <a href="#the-workspace">Workspace</a> &middot;
+  <a href="#responsive-experience">Responsive</a> &middot;
+  <a href="#experimental-workspace">Experiments</a> &middot;
+  <a href="#interaction-craftsmanship">Interactions</a> &middot;
+  <a href="#quick-start">Quick Start</a> &middot;
+  <a href="#documentation">Docs</a> &middot;
+  <a href="#license">MIT License</a>
 </p>
 
 </div>
 
 ---
 
-<a id="preview"></a>
+A calm, static-first personal workspace built on Next.js 16 and React 19, pairing **Terminal Noir** editorial typography with **Quiet Intelligence** motion and zero backend complexity.
 
-## Interface Preview
+## The workspace
 
-Verified static production renders captured across desktop (`1366x768`) and mobile (`390x844`):
+<img src="./docs/assets/laptop.webp" alt="H3X Oinam desktop workspace rendered at 1366x768" width="100%" />
 
-| Desktop (`1366x768`) | Mobile (`390x844`) |
-| :---: | :---: |
-| <img src="./docs/assets/preview-desktop.png" alt="H3X Oinam desktop portfolio view" width="100%" /> | <img src="./docs/assets/preview-mobile.png" alt="H3X Oinam mobile portfolio view" width="240" /> |
+Above the fold pairs the restrained serif identity and looping neural mark on the left with a monochrome GitHub portrait aligned flush to the `$ ls ./workspace` boundary, leaving subtle context-reactive code on the right margin.
 
----
-
-<a id="craft"></a>
-
-## What Sets It Apart
-
-Designed to feel like an independent creative engineering instrument rather than a generic SaaS landing page or badge wall:
-
-| System | Implementation | Details |
-| :--- | :--- | :--- |
-| **Autonomous Dot Delivery** | `AiBrandSymbol` + `AutonomousDrone` + `requestAnimationFrame` | Concealed `#09090B` hexagonal docking behind an 8-node neural symbol (`z-20` over `z-10`), launching a 5-primitive micro-drone along cubic Bézier arcs to deliver the lowercase `i` dot in `H3X Oinam`. |
-| **Steam Reveal Navigation** | `[ INDEX ] · GITHUB · EMAIL · TELEGRAM · X` | Five `24x24` sage SVG icons (`#A6B8A0`) rising cleanly in a staggered `3.4s` loop with zero label shift, crisp focus/hover settling, and first-tap execution on mobile. |
-| **Inline Experiment Concepts** | `$ ls ./workspace` + `ExperimentGraphic` | Three lightweight pure CSS/SVG loops (**Swarm Orchestrator**, **MCP x Skill Runtime**, **MD Directive Engine**) paired with context-aware background code crossfades. |
-| **Single-Modal `⌘K` Index** | `CommandPalette` + native `<dialog>` | Combobox/listbox ARIA navigation (`Ctrl/Cmd+K`), active item scroll-into-view, focus trapping, Escape dismissal, and state reset on every close path. |
-| **Calm Accessibility & Audio** | `MotionConfig` + `SoundProvider` | WCAG 2.2 AA contrast tokens, `683x384` (200% browser zoom) overflow verification, full `prefers-reduced-motion` support, hidden-tab pause, and opt-in throttled Web Audio SFX. |
-
----
-
-<a id="architecture"></a>
-
-## Architecture & Visual System
+## Responsive experience
 
 <p align="center">
-  <img src="./docs/assets/readme-system-blueprint.jpg" alt="H3X Oinam static-first architecture and motion blueprint" width="100%" />
+  <img src="./docs/assets/mobile.webp" alt="H3X Oinam mobile layout rendered at 390x844" width="340" />
 </p>
 
-### Semantic Design Tokens
+On smaller screens, the composition collapses into a clean single column with generous negative space, naturally wrapping `>= 44px` navigation targets, immediate first-tap actions, and full zero-overflow support across narrow viewports and 200% browser zoom.
 
-| Token | Hex | Role | Contrast vs `#09090B` |
-| :--- | :--- | :--- | :--- |
-| **Canvas** | `#09090B` | Primary matte background | Base |
-| **Surface** | `#111113` | Dialogs, hovered concept rows | `1.05:1` |
-| **Primary Text** | `#F4F4F5` | Identity heading, active labels | `18.10:1` (AAA) |
-| **Secondary Text** | `#D4D4D8` | Editorial bio, navigation links | `13.46:1` (AAA) |
-| **Muted Text** | `#A1A1AA` | Paths, timestamps, placeholders | `7.76:1` (AAA) |
-| **Syntax Accent** | `#A6B8A0` | Neural lattice, drone, `$`, focus rings | `9.46:1` (AAA) |
-| **Structural Border** | `#27272A` | Hairline `1px` dividers | Non-text |
+## Experimental workspace
 
-### Core Stack
+<img src="./docs/assets/experiments.webp" alt="Inline concept cards inside experiments/: Swarm Orchestrator, MCP x Skill Runtime, and MD Directive Engine" width="100%" />
 
-- **Framework & Rendering:** Next.js 16.5 (App Router, Turbopack, Server Components at `app/page.tsx` & `app/layout.tsx`)
-- **UI & Motion:** React 19, Tailwind CSS v4, Framer Motion, `@phosphor-icons/react`, pure SVG keyframes, RAF geometry driver
-- **Quality Gates:** Strict TypeScript (`tsc --noEmit`), ESLint 9 (`eslint-config-next`), Bun unit tests (`node:test`), Chromium Playwright regression suite
+Inside `$ ls ./workspace` (`experiments/`), three inline visual concepts explore modern agentic engineering patterns using lightweight pure CSS and SVG loops rather than heavy interactive backends:
 
----
+- **Swarm Orchestrator:** Concentric multi-agent orbits representing coordinator delegation across isolated worktrees and a shared message board.
+- **MCP x Skill Runtime:** Sweeping radar signal illustrating lazy `SKILL.md` discovery paired with on-demand MCP schema binding.
+- **MD Directive Engine:** Layered ripple emitter expressing deterministic precedence across `AGENTS.md`, design specifications, and verification hooks.
 
-<a id="quickstart"></a>
+Hovering or focusing a concept card updates the quiet source-code excerpt in the desktop margin. The companion `selected-work/` and `field-notes/` entries preserve transparent placeholder states until published.
 
-## Quick Start
+## Interaction craftsmanship
 
-Requires [Bun](https://bun.sh/) (`>= 1.3`). Runs completely statically with zero database, backend, or API keys needed.
+- **Autonomous Dot Delivery:** On load, refresh, or logo replay, an 8-node geometric lattice emblem masks a concealed `z-10` flight layer so a miniature drone emerges behind the `z-20` mark, carries and places the lowercase `i` dot in `H3X Oinam` along cubic Bézier paths, and returns out of sight.
+- **Steam Reveal navigation:** Five cohesive `24x24` sage SVG icons rise calmly above `[ INDEX ] · GITHUB · EMAIL · TELEGRAM · X` in a staggered ambient loop, settle cleanly on hover or keyboard focus with zero text shift, and pause automatically in hidden tabs.
+- **Command palette (`Cmd/Ctrl+K`):** Accessible combobox navigation inside a single-modal native `<dialog>` shell (`showModal()`) with active scroll tracking, Escape dismissal, focus return, and state reset on every close path.
+- **Optional sound system & reduced motion:** Tactile Web Audio synthesis remains muted by default (`localStorage`), throttles bursts, caps concurrent voices, and disables ambient loops cleanly when `prefers-reduced-motion: reduce` is active.
+
+Architectural and motion details live in [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) and [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+
+## Engineering foundation
+
+Built static-first with **Next.js 16.5** (App Router, Turbopack), **React 19**, **Tailwind CSS v4**, **Framer Motion**, strict **TypeScript**, **Bun**, **ESLint 9**, and **Playwright** browser tests. Canonical package scripts and dependencies live in [package.json](./package.json), and semantic tokens live in [app/globals.css](./app/globals.css) and [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
+
+## Quick start
+
+Requires [Bun](https://bun.sh/) (`>= 1.3`). Runs completely statically with zero database or environment configuration required:
 
 ```sh
-# 1. Clone the repository
 git clone https://github.com/h3x-oinam/h3x-oinam.git
 cd h3x-oinam
-
-# 2. Install dependencies
-bun install
-
-# 3. Start local development server
+bun install --frozen-lockfile
 bun run dev
 ```
 
-### Verification Commands
+Verify types, lint, unit tests, production build, and Chromium Playwright tests locally:
 
 ```sh
-bun run typecheck   # TypeScript strict check
-bun run lint        # ESLint 9 flat config check
-bun run test        # Unit test suite (tests/unit/)
-bun run build       # Production static build
-bun run verify      # Runs typecheck + lint + test + build
-bun run test:e2e    # Playwright E2E regression tests (Chromium)
+bun run verify
+bun run test:e2e -- --workers=2
 ```
 
----
+## Fork and customize
 
-<a id="customize"></a>
+Personal identity, navigation availability (`available` | `coming-soon` | `hidden`), workspace entries, and hero artwork are centralized outside layout components:
 
-## Fork & Customize in Three Files
+1. Identity, bio, links, manifesto, and changelog: [`lib/site-config.ts`](./lib/site-config.ts)
+2. Workspace directories, concepts, and code excerpts: [`lib/portfolio-data.ts`](./lib/portfolio-data.ts)
+3. Monochrome hero portrait: [`public/assets/github-profile.jpg`](./public/assets/github-profile.jpg)
 
-Everything personal and configurable lives outside presentation components, making forks straightforward:
+## Documentation
 
-1. **Identity, Links & Changelog** -> Edit [`lib/site-config.ts`](./lib/site-config.ts) (`name`, `workspacePath`, `descriptor`, `bio`, `github`, `email`, `channels`, `manifesto`, and `changelog` using typed `'available' | 'coming-soon' | 'hidden'` states).
-2. **Workspace Concepts & Backdrop Code** -> Edit [`lib/portfolio-data.ts`](./lib/portfolio-data.ts) (`WORKSPACE_DIRECTORIES`, `PROJECTS`, `PROJECT_CODE_SNIPPETS`).
-3. **Hero Portrait** -> Replace [`public/assets/github-profile.jpg`](./public/assets/github-profile.jpg) with your own square portrait image.
+- [`AGENTS.md`](./AGENTS.md): Operational instructions, engineering constraints, and verification rules
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md): Rendering boundaries, availability model, modal/audio lifecycle
+- [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md): Visual tokens, typography, layout rules, Quiet Intelligence motion
+- [`docs/DECISIONS.md`](./docs/DECISIONS.md): Architectural and creative decision record (`ADR-001` to `ADR-018`)
+- [`CHANGELOG.md`](./CHANGELOG.md): Release history
 
-<details>
-<summary><strong>Repository Structure & Specification Docs</strong></summary>
+## License
 
-```text
-app/
-  globals.css                # Terminal Editorial @theme tokens, dark scrollbars, dialog transitions
-  layout.tsx & page.tsx      # Server Components loading fonts, metadata & PortfolioShell
-  icon.svg, opengraph-image.tsx, robots.ts, sitemap.ts
-components/
-  identity/                  # ai-brand-symbol.tsx, autonomous-drone.tsx, code-backdrop.tsx
-  motion/                    # hero-entrance.tsx, steam-icon.tsx
-  navigation/                # navigation-icon.tsx (5 SVGs), primary-nav.tsx
-  workspace/                 # workspace-index.tsx, experiment-graphic.tsx
-  dialogs/                   # modal-dialog.tsx, command-palette.tsx, inspect/changelog/coming-soon
-  footer/                    # manifest-footer.tsx
-  shared/                    # portfolio-shell.tsx, sound-provider.tsx
-hooks/                       # use-drone-mission.ts, use-flight-geometry.ts, use-timeout.ts, reduced-motion
-lib/                         # site-config.ts, portfolio-data.ts, portfolio-utils.ts, motion-tokens.ts, drone-config.ts
-docs/                        # Design, Motion, Architecture, Decisions & visual assets
-tests/                       # Unit (tests/unit/) & Playwright E2E suite (tests/e2e/)
-```
+Released under the [MIT License](./LICENSE). The license only requires preserving the copyright and permission notice in copies or substantial portions of the software.
 
-Architectural and visual specifications preserved in-repo:
-- [`AGENTS.md`](./AGENTS.md)
-- [`docs/DESIGN_DIRECTIVE.md`](./docs/DESIGN_DIRECTIVE.md)
-- [`docs/MOTION_DIRECTIVE.md`](./docs/MOTION_DIRECTIVE.md)
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
-- [`docs/DECISIONS.md`](./docs/DECISIONS.md)
-- [`CHANGELOG.md`](./CHANGELOG.md)
+If you fork this workspace to build your own portfolio, please replace the personal bio, branding, and [`public/assets/github-profile.jpg`](./public/assets/github-profile.jpg) portrait with your own, and if you choose to credit the original work, a link back to [h3x-oinam](https://github.com/h3x-oinam/h3x-oinam) is appreciated.
 
-</details>
-
----
-
-<a id="license"></a>
-
-## Open-Source License & Attribution
-
-Released under the **[MIT License](./LICENSE)** (`Copyright (c) 2026 H3X Oinam`).
-
-You are welcome to fork, learn from, modify, and deploy this template for your own personal portfolio. If you publish or share a derivative site built from this codebase, please keep the [MIT copyright notice](./LICENSE) intact, replace personal branding/assets (`H3X Oinam`, bio, and [`github-profile.jpg`](./public/assets/github-profile.jpg)) with your own, and give visible credit:
-
-```markdown
-Workspace design & codebase based on [h3x-oinam](https://github.com/h3x-oinam/h3x-oinam) (MIT).
-```
-
----
-
-<div align="center">
-
-If this architecture or minimalist motion system inspired your own workspace, consider giving the repo a star or forking it to build your version.
+<br />
 
 `Human by nature. Curious by default. Building with AI.`
-
-</div>
