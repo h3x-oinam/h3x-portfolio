@@ -103,7 +103,13 @@
 - **Consequences:** Unified public GitHub identity and open-source licensing.
 
 ## ADR-018: Repository Refinement, Documentation Consolidation & Review Hygiene
-- **Status:** Active
+- **Status:** Partially superseded by [ADR-019](#adr-019-github-actions-continuous-integration-workflow) (CI workflow deferral resolved)
 - **Context:** Pre-release repo accumulated overlapping design/motion/status docs, mixed asset formats (`.png`/`.jpg`), unused helper exports, minor hardcoded paths, and lacked Greptile configuration.
 - **Decision:** Consolidated `DESIGN_DIRECTIVE.md` + `MOTION_DIRECTIVE.md` into concise `docs/DESIGN_SYSTEM.md`, trimmed redundant tokens/scripts from `README.md` and `AGENTS.md`, removed dead `getVisibleProjects` helper, standardized production `.webp` documentation captures in `docs/assets/`, normalized `package.json` version to `0.4.0`, and added `greptile.json` (deferring GitHub Actions workflow creation until `workflow` OAuth scope is granted).
 - **Consequences:** Single source of truth per concern, smaller repo footprint, verified clean-clone reproducibility, and automated PR review configuration.
+
+## ADR-019: GitHub Actions Continuous Integration Workflow
+- **Status:** Active
+- **Context:** The CI workflow deferred in ADR-018 can now be published using the workspace-isolated `h3x-oinam` MCP credentials with `workflow` scope.
+- **Decision:** Added `.github/workflows/ci.yml` targeting `main` pushes, pull requests, and manual dispatch with least-privilege `contents: read` permissions, concurrency cancellation, Node.js `22`, Bun `1.3.14`, frozen dependency installation, `bun run verify` (`typecheck`, `lint`, unit tests, production build), and Chromium Playwright E2E (`bun run test:e2e -- --workers=2`) on `ubuntu-latest`, uploading `test-results/` and `playwright-report/` only on failure.
+- **Consequences:** Automated end-to-end verification runs on every PR and push to `main` with minimal permission surface.

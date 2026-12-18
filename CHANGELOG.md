@@ -2,6 +2,11 @@
 
 All notable releases for **H3X Oinam** (`h3x-oinam`) are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- **GitHub Actions CI Workflow:** Added `.github/workflows/ci.yml` running `bun install --frozen-lockfile`, `bun run verify`, and Chromium Playwright E2E (`bun run test:e2e -- --workers=2`) on `main` pushes, pull requests, and manual triggers with `contents: read` permissions and failure-only artifact uploads.
+
 ## [0.4.0] - 2026-12-17
 
 ### Added
