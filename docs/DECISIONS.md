@@ -86,15 +86,15 @@
 
 ## ADR-015: Terminal Intelligence Lab V5.0 (Lazy GSAP + Canonical Simulation Clock)
 - **Status:** Superseded by [ADR-016](#adr-016-compact-inline-svg-concept-cards-in-place-of-experiment-modals)
-- **Context:** Briefly introduced full-screen simulation modals with GSAP `DrawSVGPlugin`/`MotionPathPlugin` and custom timelines.
-- **Decision:** Removed GSAP and modal simulations after owner UI review favored compact minimalism.
-- **Consequences:** Zero GSAP bundle weight remains in the codebase.
+- **Context:** Full-screen topology simulations for Swarm Orchestrator, MCP × Skill Runtime, and MD Directive Engine required synchronized timeline scrubbing and SVG path drawing.
+- **Decision:** Introduced a `1180px` Terminal Intelligence Lab modal environment powered by a canonical event-sourced simulation clock and dynamically imported GSAP (`DrawSVGPlugin`, `MotionPathPlugin`).
+- **Consequences:** Added lazy-loaded GSAP chunk overhead for smooth timeline scrubbing until superseded by ADR-016.
 
 ## ADR-016: Compact Inline SVG Concept Cards in Place of Experiment Modals
 - **Status:** Active
 - **Context:** Large interactive experiment modals felt overly heavy compared to the calm editorial workspace.
-- **Decision:** Render all three concepts inline inside `./workspace/experiments/` using compact CSS-animated SVG micro-graphics (`components/workspace/experiment-graphic.tsx`), keeping `CodeBackdrop` hover crossfades.
-- **Consequences:** Zero dialog fatigue, near-zero animation overhead, and instant visual scannability.
+- **Decision:** Remove GSAP and modal simulations (`ADR-015`) and render all three concepts inline inside `./workspace/experiments/` using compact CSS-animated SVG micro-graphics (`components/workspace/experiment-graphic.tsx`), keeping `CodeBackdrop` hover crossfades.
+- **Consequences:** Zero dialog fatigue, zero GSAP dependency weight, and instant visual scannability.
 
 ## ADR-017: H3X Oinam Identity, GitHub Integration, Repo Hygiene & MIT Open-Source Release
 - **Status:** Active
