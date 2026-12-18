@@ -31,6 +31,12 @@ export function ModalDialog({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
+    const hasNativeModal = typeof dialog.showModal === 'function';
+    const previousFocus =
+      !hasNativeModal && document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
     const closeSafely = (notifyOnFallback: boolean) => {
       const isOpen = dialog.open || dialog.hasAttribute('open');
       if (!isOpen) return;
@@ -38,6 +44,7 @@ export function ModalDialog({
         dialog.close();
       } else {
         dialog.removeAttribute('open');
+        dialog.removeAttribute('aria-modal');
         if (notifyOnFallback) {
           onCloseRef.current();
         }
@@ -45,11 +52,65 @@ export function ModalDialog({
     };
 
     if (!dialog.open && !dialog.hasAttribute('open')) {
-      if (typeof dialog.showModal === 'function') {
+      if (hasNativeModal) {
         dialog.showModal();
       } else {
         dialog.setAttribute('open', '');
+        dialog.setAttribute('aria-modal', 'true');
       }
+    }
+
+    // Without native showModal(), trap Tab navigation, handle Escape, and restore focus
+    let removeFallbackKeyboard: (() => void) | undefined;
+    if (!hasNativeModal) {
+      const getFocusables = () =>
+        Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.getClientRects().length > 0);
+
+      if (!dialog.contains(document.activeElement)) {
+        const first = getFocusables()[0];
+        if (first) {
+          first.focus();
+        } else {
+          dialog.tabIndex = -1;
+          dialog.focus();
+        }
+      }
+
+      const onFallbackKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeSafely(true);
+          return;
+        }
+        if (e.key !== 'Tab') return;
+        const focusables = getFocusables();
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const current = document.activeElement;
+        if (e.shiftKey && (current === first || !dialog.contains(current))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (current === last || !dialog.contains(current))) {
+          e.preventDefault();
+          first.focus();
+        }
+      };
+
+      document.addEventListener('keydown', onFallbackKeyDown);
+      removeFallbackKeyboard = () => {
+        document.removeEventListener('keydown', onFallbackKeyDown);
+        if (previousFocus && document.contains(previousFocus)) {
+          previousFocus.focus();
+        }
+      };
     }
 
     const handleClose = () => {
@@ -97,6 +158,7 @@ export function ModalDialog({
     return () => {
       dialog.removeEventListener('close', handleClose);
       removeLightDismiss?.();
+      removeFallbackKeyboard?.();
       closeSafely(false);
     };
   }, [open]);

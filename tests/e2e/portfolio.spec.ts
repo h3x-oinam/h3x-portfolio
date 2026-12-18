@@ -868,4 +868,38 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       page.getByRole('button', { name: /mute interface sound effects/i })
     ).toHaveAttribute('aria-pressed', 'true');
   });
+
+  test('traps Tab focus and handles Escape cleanly when native dialog showModal is unavailable', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+        configurable: true,
+        value: undefined,
+      });
+      Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+        configurable: true,
+        value: undefined,
+      });
+    });
+
+    await page.goto('/');
+    const trigger = page.getByRole('button', { name: 'Changelog' });
+    await trigger.click();
+
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+
+    // Tabbing multiple times stays strictly inside the fallback dialog
+    for (let i = 0; i < 4; i += 1) {
+      await page.keyboard.press('Tab');
+      const inside = await dialog.evaluate((el) => el.contains(document.activeElement));
+      expect(inside).toBe(true);
+    }
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
 });
