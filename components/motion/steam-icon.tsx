@@ -88,7 +88,7 @@ export function SteamIcon({
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute -top-4 left-1/2 flex h-4 w-5 -translate-x-1/2 items-center justify-center sm:-top-5"
+      className="pointer-events-none absolute -top-1.5 left-1/2 flex h-4 w-5 -translate-x-1/2 items-center justify-center sm:-top-5"
     >
       <motion.span
         data-testid={`steam-icon-${kind}`}

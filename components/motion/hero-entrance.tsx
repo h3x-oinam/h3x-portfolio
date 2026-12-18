@@ -67,7 +67,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
   }, []);
 
   const portraitFrameClass =
-    'block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px]';
+    'block w-[156px] min-[380px]:w-[172px] sm:w-[176px] lg:w-[188px]';
   const portraitContent = avatarFailed ? (
     <span
       data-testid="github-profile-fallback"
@@ -121,7 +121,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
       data-dot-detached={mission.dotDetached ? 'true' : 'false'}
       data-missions-completed={mission.missionsCompleted}
       data-ambient-completed={mission.ambientCompleted ? 'true' : 'false'}
-      className="relative isolate grid grid-cols-1 gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-6"
+      className="relative isolate grid grid-cols-1 items-center gap-y-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-x-6 sm:gap-y-5"
     >
       {/* Concealed micro-drone & detached typographic dot layer (z-10 sits strictly behind z-20 neural logo) */}
       {isFlightActive ? (
@@ -150,98 +150,33 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
         </div>
       ) : null}
 
-      <div className="min-w-0 space-y-5">
-        <div className="relative z-20 flex items-center gap-3">
-          <button
-            ref={logoRef}
-            type="button"
-            onClick={mission.triggerUserReplay}
-            aria-label="Replay autonomous assembly animation"
-            className="group relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-transparent transition-colors duration-150 hover:border-[#A6B8A0]/45"
-          >
-            <AiBrandSymbol className="h-7 w-7 shrink-0 text-[#A6B8A0] transition-opacity duration-150 group-hover:opacity-100" />
-          </button>
+      <div className="relative z-20 row-start-1 flex items-center justify-self-center gap-3 pb-1 sm:col-start-1 sm:justify-self-start sm:pb-0">
+        <button
+          ref={logoRef}
+          type="button"
+          onClick={mission.triggerUserReplay}
+          aria-label="Replay autonomous assembly animation"
+          className="group relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-transparent transition-colors duration-150 hover:border-[#A6B8A0]/45 sm:h-8 sm:w-8"
+        >
+          <AiBrandSymbol className="h-7 w-7 shrink-0 text-[#A6B8A0] transition-opacity duration-150 group-hover:opacity-100" />
+        </button>
 
-          <p className="font-mono text-[12px] tracking-[0.06em] text-[#A1A1AA] sm:text-[13px]">
-            {SITE_CONFIG.workspacePath.startsWith('~/') ? (
-              <>
-                <span className="text-[#A6B8A0]">~/</span>
-                {SITE_CONFIG.workspacePath.slice(2)}
-              </>
-            ) : (
-              SITE_CONFIG.workspacePath
-            )}
-          </p>
-        </div>
+        <p className="font-mono text-[13px] tracking-[0.06em] text-[#A1A1AA]">
+          {SITE_CONFIG.workspacePath.startsWith('~/') ? (
+            <>
+              <span className="text-[#A6B8A0]">~/</span>
+              {SITE_CONFIG.workspacePath.slice(2)}
+            </>
+          ) : (
+            SITE_CONFIG.workspacePath
+          )}
+        </p>
+      </div>
 
-        <div className="relative z-0 space-y-2.5">
-          <motion.h1
-            aria-label={SITE_CONFIG.heroName}
-            className="font-serif font-normal leading-[1.08] tracking-[-0.005em] text-[#F4F4F5]"
-            style={{ fontSize: 'var(--text-identity)' }}
-            initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0 }
-                : {
-                    duration: MOTION_DURATION.reveal,
-                    delay: HERO_CHOREOGRAPHY.identityDelay,
-                    ease: MOTION_EASE.primary,
-                  }
-            }
-          >
-            {iIndex >= 0 ? (
-              <>
-                {beforeI}
-                <span
-                  ref={iGlyphRef}
-                  data-testid="identity-i-glyph"
-                  className="relative inline-block"
-                >
-                  i
-                  {mission.dotDetached ? (
-                    <span
-                      aria-hidden="true"
-                      data-testid="identity-i-dot-mask"
-                      style={{
-                        top: `${INSTRUMENT_SERIF_I_METRICS.maskTopRatio * 100}%`,
-                        height: `${INSTRUMENT_SERIF_I_METRICS.maskHeightRatio * 100}%`,
-                      }}
-                      className="pointer-events-none absolute -inset-x-[1.5px] bg-[#09090B]"
-                    />
-                  ) : null}
-                </span>
-                {afterI}
-              </>
-            ) : (
-              name
-            )}
-          </motion.h1>
-
-          <motion.p
-            className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#A6B8A0] sm:text-[12px]"
-            initial={
-              reducedMotion ? false : { opacity: 0.88, y: subtleShift * 0.6 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0 }
-                : {
-                    duration: MOTION_DURATION.reveal,
-                    delay: HERO_CHOREOGRAPHY.descriptorDelay,
-                    ease: MOTION_EASE.primary,
-                  }
-            }
-          >
-            {SITE_CONFIG.descriptor}
-          </motion.p>
-        </div>
-
-        <motion.p
-          data-testid="hero-bio"
-          className="relative z-0 max-w-[38ch] font-sans text-[15px] leading-[1.68] text-[#D4D4D8] sm:text-[16px] lg:text-[16.5px]"
+      <div className="relative z-0 row-start-3 min-w-0 text-center sm:col-start-1 sm:row-start-2 sm:self-end sm:text-left">
+        <motion.h1
+          aria-label={SITE_CONFIG.heroName}
+          className="font-serif font-normal text-[38px] leading-[1.05] tracking-[-0.005em] text-[#F4F4F5] min-[380px]:text-[42px] sm:text-[length:var(--text-identity)]"
           initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
           animate={{ opacity: 1, y: 0 }}
           transition={
@@ -249,18 +184,80 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
               ? { duration: 0 }
               : {
                   duration: MOTION_DURATION.reveal,
-                  delay: HERO_CHOREOGRAPHY.bioDelay,
+                  delay: HERO_CHOREOGRAPHY.identityDelay,
                   ease: MOTION_EASE.primary,
                 }
           }
         >
-          {SITE_CONFIG.bio}
-        </motion.p>
+          {iIndex >= 0 ? (
+            <>
+              {beforeI}
+              <span
+                ref={iGlyphRef}
+                data-testid="identity-i-glyph"
+                className="relative inline-block"
+              >
+                i
+                {mission.dotDetached ? (
+                  <span
+                    aria-hidden="true"
+                    data-testid="identity-i-dot-mask"
+                    style={{
+                      top: `${INSTRUMENT_SERIF_I_METRICS.maskTopRatio * 100}%`,
+                      height: `${INSTRUMENT_SERIF_I_METRICS.maskHeightRatio * 100}%`,
+                    }}
+                    className="pointer-events-none absolute -inset-x-[1.5px] bg-[#09090B]"
+                  />
+                ) : null}
+              </span>
+              {afterI}
+            </>
+          ) : (
+            name
+          )}
+        </motion.h1>
       </div>
+
+      <motion.p
+        className="relative z-0 row-start-4 -mt-2 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0] min-[380px]:text-[11.5px] sm:col-start-1 sm:row-start-3 sm:mt-0 sm:text-left sm:text-[12px] sm:tracking-[0.12em]"
+        initial={
+          reducedMotion ? false : { opacity: 0.88, y: subtleShift * 0.6 }
+        }
+        animate={{ opacity: 1, y: 0 }}
+        transition={
+          reducedMotion
+            ? { duration: 0 }
+            : {
+                duration: MOTION_DURATION.reveal,
+                delay: HERO_CHOREOGRAPHY.descriptorDelay,
+                ease: MOTION_EASE.primary,
+              }
+        }
+      >
+        {SITE_CONFIG.descriptor}
+      </motion.p>
+
+      <motion.p
+        data-testid="hero-bio"
+        className="relative z-0 row-start-5 mx-auto max-w-[34ch] text-center font-sans text-[15.5px] leading-[1.65] text-[#D4D4D8] sm:col-start-1 sm:row-start-4 sm:mx-0 sm:max-w-[38ch] sm:text-left sm:text-[16px] sm:leading-[1.68] lg:text-[16.5px]"
+        initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={
+          reducedMotion
+            ? { duration: 0 }
+            : {
+                duration: MOTION_DURATION.reveal,
+                delay: HERO_CHOREOGRAPHY.bioDelay,
+                ease: MOTION_EASE.primary,
+              }
+        }
+      >
+        {SITE_CONFIG.bio}
+      </motion.p>
 
       {SITE_CONFIG.github.status !== 'hidden' ? (
         <motion.div
-          className="relative z-0 justify-self-start sm:justify-self-end sm:self-end"
+          className="relative z-0 row-start-2 justify-self-center py-1 sm:col-start-2 sm:row-span-4 sm:row-start-1 sm:justify-self-end sm:self-end sm:py-0"
           initial={reducedMotion ? false : { opacity: 0.9, y: subtleShift }}
           animate={{ opacity: 1, y: 0 }}
           transition={

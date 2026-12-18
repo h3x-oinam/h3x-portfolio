@@ -217,10 +217,10 @@ export function PrimaryNav({
   }
 
   return (
-    <div className="space-y-2 pt-4 sm:pt-5">
+    <div className="space-y-1.5 pt-2 sm:space-y-2 sm:pt-5">
       <nav
         aria-label="Primary navigation"
-        className="flex flex-wrap items-center gap-x-1.5 gap-y-2 font-mono text-[11.5px] uppercase tracking-[0.06em] min-[360px]:gap-x-2.5 min-[360px]:text-[12px] min-[360px]:tracking-[0.08em] sm:gap-x-3 sm:text-[13px]"
+        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 font-mono text-[12px] uppercase tracking-[0.04em] min-[390px]:gap-x-3.5 min-[390px]:text-[12.5px] sm:justify-start sm:gap-x-3 sm:gap-y-2 sm:text-[13px] sm:tracking-[0.08em]"
       >
         <span className="relative inline-flex items-center">
           <SteamIcon
@@ -242,9 +242,11 @@ export function PrimaryNav({
               setFocusedItem((prev) => (prev === 'index' ? null : prev))
             }
             aria-label="Open project and command index"
-            className="inline-flex min-h-[44px] cursor-pointer items-center border-b border-[#A6B8A0]/70 px-0.5 text-[#A6B8A0] transition-colors duration-150 hover:border-[#F4F4F5] hover:text-[#F4F4F5] sm:min-h-[32px] sm:px-0"
+            className="group inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A6B8A0] transition-colors duration-150 hover:text-[#F4F4F5] sm:min-h-[32px] sm:px-0"
           >
-            [ INDEX ]
+            <span className="border-b border-[#A6B8A0]/70 pb-0.5 transition-colors duration-150 group-hover:border-[#F4F4F5]">
+              [ INDEX ]
+            </span>
           </button>
         </span>
 
@@ -253,7 +255,10 @@ export function PrimaryNav({
             key={entry.key}
             className="inline-flex items-center gap-1.5 min-[360px]:gap-2.5 sm:gap-3"
           >
-            <span aria-hidden="true" className="select-none text-[#A1A1AA]/60">
+            <span
+              aria-hidden="true"
+              className="hidden select-none text-[#A1A1AA]/60 sm:inline"
+            >
               ·
             </span>
             <span className="relative inline-flex items-center">
@@ -269,7 +274,7 @@ export function PrimaryNav({
         ))}
       </nav>
 
-      <div aria-live="polite" className="min-h-[18px]">
+      <div aria-live="polite" className="min-h-0 sm:min-h-[18px]">
         {emailCopyStatus === 'copied' ? (
           <p
             role="status"

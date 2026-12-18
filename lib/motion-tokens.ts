@@ -30,6 +30,10 @@ export const HERO_CHOREOGRAPHY = {
   maxTranslatePx: 5,
 } as const;
 
+export const TERMINAL_BACKDROP = {
+  loopDurationSec: 28,
+} as const;
+
 export const MOTION_TOKEN_SUMMARY = [
   {
     token: 'immediate',

@@ -17,7 +17,7 @@
 }
 
 :root {
-  --text-identity: clamp(1.625rem, 1.55rem + 0.52vw, 2.5rem);
+  --text-identity: clamp(2rem, 1.85rem + 0.85vw, 2.75rem);
   --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-dialog: 220ms;
 }
@@ -262,6 +262,20 @@ dialog.terminal-dialog::backdrop {
   opacity: 0.68;
 }
 
+@keyframes terminal-stream-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.terminal-stream-track {
+  will-change: transform;
+  animation: terminal-stream-scroll 28s linear infinite;
+}
+
 [data-anim-paused="true"] * {
   /* biome-ignore lint/complexity/noImportantStyles: force-pauses active SVG loops when tab is hidden */
   animation-play-state: paused !important;
@@ -274,9 +288,14 @@ dialog.terminal-dialog::backdrop {
   .exp-radar-arm,
   .exp-radar-blip,
   .exp-emitter-core,
-  .exp-ripple-ring {
+  .exp-ripple-ring,
+  .terminal-stream-track {
     /* biome-ignore lint/complexity/noImportantStyles: overrides looping animations under prefers-reduced-motion */
     animation: none !important;
+  }
+
+  .terminal-stream-copy {
+    display: none;
   }
 
   .exp-radar-arm {
