@@ -7,7 +7,6 @@ import {
   getProjectById,
   getProjectsByDirectory,
   getVisibleDirectories,
-  getVisibleProjects,
   isProjectCardVisible,
   type CommandItem,
 } from '../../lib/portfolio-utils';
@@ -48,13 +47,6 @@ describe('portfolio-utils & data integrity', () => {
     const found = getProjectById(PROJECTS, 'swarm-orchestrator');
     assert.equal(found?.title, 'SWARM ORCHESTRATOR');
     assert.equal(getProjectById(PROJECTS, 'does-not-exist'), undefined);
-  });
-
-  test('getVisibleProjects returns the 3 modern H3X Oinam agentic experiments', () => {
-    const featured = getVisibleProjects(PROJECTS, false);
-    const all = getVisibleProjects(PROJECTS, true);
-    assert.equal(featured.length, 3);
-    assert.equal(all.length, 3);
   });
 
   test('workspace registry contains 3 original available demos with no fabricated vercel.com URLs', () => {

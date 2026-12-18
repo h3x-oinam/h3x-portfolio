@@ -22,16 +22,14 @@
 
 @layer base {
   html {
-    background-color: #09090B;
-    color: #F4F4F5;
+    background-color: var(--color-canvas);
+    color: var(--color-fg-primary);
     color-scheme: dark;
-    scrollbar-color: #27272A #09090B;
-    scrollbar-width: thin;
   }
 
   body {
-    background-color: #09090B;
-    color: #F4F4F5;
+    background-color: var(--color-canvas);
+    color: var(--color-fg-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -39,7 +37,7 @@
   }
 
   * {
-    scrollbar-color: #27272A #09090B;
+    scrollbar-color: var(--color-border-structural) var(--color-canvas);
     scrollbar-width: thin;
   }
 
@@ -49,11 +47,11 @@
   }
 
   *::-webkit-scrollbar-track {
-    background: #09090B;
+    background: var(--color-canvas);
   }
 
   *::-webkit-scrollbar-thumb {
-    background: #27272A;
+    background: var(--color-border-structural);
   }
 
   *::-webkit-scrollbar-thumb:hover {
@@ -62,11 +60,11 @@
 
   ::selection {
     background-color: rgba(166, 184, 160, 0.24);
-    color: #F4F4F5;
+    color: var(--color-fg-primary);
   }
 
   :focus-visible {
-    outline: 2px solid #A6B8A0;
+    outline: 2px solid var(--color-accent-syntax);
     outline-offset: 3px;
   }
 }
