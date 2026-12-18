@@ -243,6 +243,15 @@ dialog.terminal-dialog::backdrop {
   animation: exp-ripple-push 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+.exp-active-accent {
+  opacity: 0.16;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-graphic-active="true"] .exp-active-accent {
+  opacity: 0.68;
+}
+
 [data-anim-paused="true"] * {
   animation-play-state: paused !important;
 }

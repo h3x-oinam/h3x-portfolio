@@ -132,6 +132,10 @@ export function WorkspaceIndex({
             );
           }
 
+          const activeExperiment = activeExperiments.find(
+            (project) => project.id === activePreviewId
+          );
+
           return (
             <div key={dir.id} className="border-b border-[#27272A] py-3">
               <div className="flex items-center justify-between gap-4 pb-3 font-mono text-[13px] sm:px-2 sm:text-[14px]">
@@ -143,6 +147,14 @@ export function WorkspaceIndex({
                     className="shrink-0 text-[#A6B8A0]"
                   />
                   <span>{dir.path}</span>
+                  {activeExperiment ? (
+                    <span
+                      data-testid="experiments-active-label"
+                      className="hidden truncate text-[11px] font-normal tracking-[0.04em] text-[#A6B8A0] min-[480px]:inline"
+                    >
+                      :: {activeExperiment.slug}
+                    </span>
+                  ) : null}
                 </span>
                 <span className="shrink-0 text-[11px] tracking-[0.04em] text-[#A6B8A0] tabular-nums">
                   {String(availableCount).padStart(2, '0')} items
@@ -173,13 +185,16 @@ export function WorkspaceIndex({
                             onPreviewChange(null);
                           }
                         }}
-                        className={`group flex w-full cursor-pointer items-center gap-2.5 border px-2.5 py-2 text-left transition-all duration-200 motion-safe:hover:-translate-x-0.5 min-[380px]:gap-3.5 min-[380px]:px-3 sm:gap-4 sm:px-4 sm:py-2.5 ${
+                        className={`group flex min-h-[48px] w-full cursor-pointer items-center gap-2.5 border px-2.5 py-2 text-left transition-[background-color,border-color,box-shadow,transform] duration-200 motion-safe:hover:-translate-x-0.5 min-[380px]:gap-3.5 min-[380px]:px-3 sm:gap-4 sm:px-4 sm:py-2.5 ${
                           isPreviewActive
-                            ? 'border-[#A6B8A0]/50 bg-[#111113]'
+                            ? 'border-[#A6B8A0]/55 bg-[#111113] shadow-[inset_2px_0_0_0_#A6B8A0]'
                             : 'border-[#27272A]/90 bg-[#09090B] hover:border-[#A6B8A0]/45 hover:bg-[#111113]'
                         }`}
                       >
-                        <ExperimentGraphic kind={project.demoType} />
+                        <ExperimentGraphic
+                          kind={project.demoType}
+                          active={isPreviewActive}
+                        />
 
                         <span className="min-w-0 flex-1">
                           <span className="flex items-baseline justify-between gap-2">
@@ -192,13 +207,40 @@ export function WorkspaceIndex({
                             >
                               {project.title}
                             </span>
-                            <span className="shrink-0 font-mono text-[10.5px] tracking-[0.04em] text-[#A1A1AA] tabular-nums">
-                              {project.year}
+                            <span className="flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] tracking-[0.04em] tabular-nums">
+                              <span
+                                className={
+                                  isPreviewActive
+                                    ? 'text-[#A6B8A0]'
+                                    : 'hidden text-[#A1A1AA] min-[480px]:inline'
+                                }
+                              >
+                                {isPreviewActive ? 'ACTIVE' : project.category}
+                              </span>
+                              <span
+                                className={`text-[#A1A1AA] ${
+                                  isPreviewActive
+                                    ? ''
+                                    : 'hidden min-[480px]:inline'
+                                }`}
+                                aria-hidden="true"
+                              >
+                                ·
+                              </span>
+                              <span className="text-[#A1A1AA]">
+                                {project.year}
+                              </span>
                             </span>
                           </span>
 
-                          <span className="mt-1 block font-sans text-[12.5px] leading-[1.5] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:text-[13px]">
-                            {project.description}
+                          <span className="mt-1 block font-sans text-[12.5px] leading-[1.45] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:text-[13px]">
+                            {isPreviewActive
+                              ? project.technicalNote
+                              : project.description}
+                          </span>
+
+                          <span className="mt-1 block truncate font-mono text-[10.5px] tracking-[0.04em] text-[#A1A1AA]">
+                            {project.stack.join(' · ')}
                           </span>
                         </span>
                       </button>

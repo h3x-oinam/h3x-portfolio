@@ -402,6 +402,12 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
       await card.click();
       await expect(page.locator('dialog[open]')).toHaveCount(0);
+      await expect(card).toHaveAttribute('data-preview-active', 'true');
+      await expect(page.getByTestId(`experiment-graphic-${id}`)).toHaveAttribute(
+        'data-graphic-active',
+        'true'
+      );
+      await expect(page.getByTestId('experiments-active-label')).toContainText(id);
     }
 
     // Selecting an experiment from Command Palette focuses inline card without opening a modal

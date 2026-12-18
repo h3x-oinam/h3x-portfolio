@@ -5,6 +5,7 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 ## [Unreleased]
 
 ### Changed
+- Upgraded inline `experiments/` cards with live directory status readouts, category/stack metadata, active technical-note reveal, inset active indicator, and reactive SVG telemetry (`components/workspace/workspace-index.tsx`, `components/workspace/experiment-graphic.tsx`, `app/globals.css`).
 - Trimmed `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/pull_request_template.md`, and `CHANGELOG.md` to bare-minimum essentials.
 
 ## [0.5.0] - 2026-12-18
