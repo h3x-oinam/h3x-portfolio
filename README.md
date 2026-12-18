@@ -241,9 +241,13 @@ h3x-oinam/
 
 ## License
 
-Released under the [MIT License](./LICENSE). Copies or substantial portions of the software must retain the copyright and permission notice.
+Free to use, copy, modify and build upon for personal or commercial projects under the [MIT License](./LICENSE).
 
-If you adapt this project for your own portfolio, please replace the personal biography, branding and portrait with your own. Attribution to [h3x-oinam](https://github.com/h3x-oinam/h3x-oinam) is appreciated.
+The only requirement is preserving the copyright and permission notice and **crediting [@h3x-oinam on GitHub](https://github.com/h3x-oinam)**. When adapting this project for your own portfolio, please replace the personal biography, branding and portrait with your own, and include attribution to the GitHub profile:
+
+```text
+Built on the H3X Oinam portfolio workspace by @h3x-oinam (https://github.com/h3x-oinam)
+```
 
 <br />
 

@@ -82,13 +82,29 @@ export function ManifestFooter({
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-[#27272A]/80 pt-4 font-mono text-[11px] tracking-[0.05em] text-[#A1A1AA]">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>{SITE_CONFIG.copyright}</span>
+          <a
+            href={SITE_CONFIG.license.creditHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[36px] items-center text-[#A1A1AA] transition-colors hover:text-[#F4F4F5] sm:min-h-0"
+          >
+            {SITE_CONFIG.copyright}
+          </a>
           {SITE_CONFIG.buildDate ? (
             <>
               <span aria-hidden="true">·</span>
               <span>Built: {SITE_CONFIG.buildDate}</span>
             </>
           ) : null}
+          <span aria-hidden="true">·</span>
+          <a
+            href={SITE_CONFIG.license.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[36px] items-center text-[#D4D4D8] underline decoration-[#27272A] underline-offset-4 transition-colors hover:text-[#A6B8A0] hover:decoration-[#A6B8A0] sm:min-h-0"
+          >
+            {SITE_CONFIG.license.label}
+          </a>
           <span aria-hidden="true">·</span>
           <button
             type="button"
