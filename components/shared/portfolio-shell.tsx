@@ -133,8 +133,8 @@ function PortfolioShellInner() {
     <div className="relative mx-auto min-h-dvh w-full max-w-[1440px]">
       <CodeBackdrop activeProject={previewProject} />
 
-      <main className="relative z-10 w-full px-4 py-7 min-[380px]:px-6 sm:py-10 md:pl-[9vw] md:pr-8 lg:py-9 lg:pl-[7vw] xl:py-14 xl:pl-[9vw] 2xl:pl-[10vw]">
-        <div className="relative z-10 flex w-full max-w-[58ch] flex-col gap-6 md:gap-7 lg:gap-6 xl:gap-8">
+      <main className="relative z-10 w-full px-5 pt-9 pb-12 min-[380px]:px-6 sm:py-10 md:pl-[9vw] md:pr-8 lg:py-9 lg:pl-[7vw] xl:py-14 xl:pl-[9vw] 2xl:pl-[10vw]">
+        <div className="relative z-10 flex w-full max-w-[58ch] flex-col gap-5 sm:gap-7 lg:gap-6 xl:gap-8">
           <HeroEntrance isDialogOpen={activeDialog !== null} />
 
           <section aria-label="Primary actions">

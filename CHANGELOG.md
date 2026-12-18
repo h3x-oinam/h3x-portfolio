@@ -6,6 +6,8 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ### Changed
 
+- Added a fixed-size monochrome atmospheric terminal backdrop with a slow seamless `28s` CSS scroll loop (`15%` idle code opacity, `9%` border, tab-visibility pause, and reduced-motion static fallback) in `components/identity/code-backdrop.tsx`, `lib/motion-tokens.ts`, and `app/globals.css`.
+- Rebuilt the mobile (`< 640px`) layout as a centered editorial stack (prominent `156px`/`172px` portrait, enlarged `38px`/`42px` `Oliver Oinam` masthead, single-line descriptor, single-line nav at `390px` with tight `[ INDEX ]` underline, and balanced two-row footer) while keeping desktop/laptop layout unchanged; aligned mobile H1 viewport assertions in `tests/e2e/portfolio.spec.ts`.
 - Migrated the portfolio repository from `h3x-oinam/h3x-oinam` to `h3x-oinam/h3x-portfolio` (`package.json`, `lib/site-config.ts`, `SECURITY.md`, `AGENTS.md`, tests, and agent metadata) to separate the portfolio app from the future profile repository.
 - Replaced `eslint`, `eslint-config-next`, and `eslint.config.mjs` with unified `@biomejs/biome` linting/formatting (`biome.json`, `.editorconfig`).
 - Redesigned `README.md` with Nordic Lagom Pixel Noir layout (`h3x-banner.webp`, `h3x-workspace.webp`, `h3x-footer.webp`).

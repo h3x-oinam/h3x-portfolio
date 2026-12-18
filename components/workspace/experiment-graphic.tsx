@@ -26,7 +26,7 @@ export function ExperimentGraphic({
       data-graphic-active={active ? 'true' : 'false'}
       data-anim-paused={isHidden ? 'true' : 'false'}
       aria-hidden="true"
-      className="relative flex h-[48px] w-[56px] shrink-0 items-center justify-center min-[380px]:h-[56px] min-[380px]:w-[70px] sm:h-[58px] sm:w-[74px]"
+      className="relative flex h-[44px] w-[48px] shrink-0 items-center justify-center min-[380px]:h-[50px] min-[380px]:w-[58px] sm:h-[58px] sm:w-[74px]"
     >
       {kind === 'swarm-orchestrator' ? (
         <svg

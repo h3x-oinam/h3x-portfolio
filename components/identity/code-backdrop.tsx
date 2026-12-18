@@ -1,7 +1,7 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
+import { usePageVisible } from '@/hooks/use-page-visible';
+import { TERMINAL_BACKDROP } from '@/lib/motion-tokens';
 import {
   type PortfolioProject,
   PROJECT_CODE_SNIPPETS,
@@ -12,8 +12,54 @@ interface CodeBackdropProps {
   activeProject: PortfolioProject | null;
 }
 
+function CodeBlock({
+  lines,
+  highlightLines,
+  isActive,
+  className = '',
+}: {
+  lines: readonly string[];
+  highlightLines: readonly number[];
+  isActive: boolean;
+  className?: string;
+}) {
+  return (
+    <ol className={`space-y-1 pb-6 ${className}`}>
+      {lines.map((line, idx) => {
+        const lineNum = idx + 1;
+        const isHighlighted = highlightLines.includes(lineNum);
+        return (
+          <li
+            key={`${lineNum}-${line}`}
+            className="flex items-baseline gap-3 whitespace-pre"
+          >
+            <span
+              className={`w-4 shrink-0 text-right tabular-nums transition-colors duration-300 ${
+                isActive ? 'text-white/[0.16]' : 'text-white/[0.10]'
+              }`}
+            >
+              {String(lineNum).padStart(2, '0')}
+            </span>
+            <span
+              className={`transition-colors duration-300 ${
+                isHighlighted
+                  ? 'text-white/[0.38]'
+                  : isActive
+                    ? 'text-white/[0.24]'
+                    : 'text-white/[0.15]'
+              }`}
+            >
+              {line || ' '}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
-  const reducedMotion = useReducedMotion();
+  const isPageVisible = usePageVisible();
 
   const snippet = activeProject
     ? PROJECT_CODE_SNIPPETS[activeProject.demoType]
@@ -22,65 +68,69 @@ export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
         highlightLines: [] as readonly number[],
       };
 
+  const isActive = activeProject !== null;
   const contextKey = activeProject ? activeProject.id : 'idle';
+  const headerPath = activeProject
+    ? `~/experiments/${activeProject.slug}`
+    : '~/manifesto.ts';
+  const footerMeta = activeProject ? activeProject.category : 'utf-8 · ts';
 
   return (
     <div
       aria-hidden="true"
       data-testid="code-backdrop"
       data-code-context={contextKey}
-      className="pointer-events-none absolute inset-y-0 right-6 z-0 hidden select-none flex-col items-end justify-start pt-24 lg:flex xl:right-12 xl:pt-28 2xl:right-16"
+      data-anim-paused={isPageVisible ? undefined : 'true'}
+      className="pointer-events-none absolute inset-y-0 right-6 z-0 hidden select-none flex-col items-end justify-start pt-24 pb-12 lg:flex xl:right-12 xl:pt-28 2xl:right-16"
     >
       <div
-        className="w-[300px] overflow-hidden pr-3 font-mono text-[11.5px] leading-[1.85] xl:w-[340px] xl:text-[12.5px]"
-        style={{
-          maskImage:
-            'linear-gradient(to right, transparent 0%, black 8%, black 98%, black 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to right, transparent 0%, black 8%, black 98%, black 100%)',
-        }}
+        className={`sticky top-24 w-[300px] overflow-hidden border bg-white/[0.015] font-mono transition-colors duration-300 xl:top-28 xl:w-[340px] ${
+          isActive ? 'border-white/[0.14]' : 'border-white/[0.09]'
+        }`}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.ol
+        <div className="flex items-center justify-between border-white/[0.08] border-b px-3 py-2 text-[10px]">
+          <span className="truncate text-white/[0.22]">{headerPath}</span>
+          <span className="shrink-0 pl-2 tracking-[0.14em] text-white/[0.18]">
+            {isActive ? 'ACTIVE' : 'IDLE'}
+          </span>
+        </div>
+
+        <div
+          className="relative h-[288px] overflow-hidden px-3 py-3 text-[11px] leading-[1.75] xl:h-[312px] xl:text-[11.5px]"
+          style={{
+            maskImage:
+              'linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)',
+          }}
+        >
+          <div
             key={contextKey}
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 3 }}
-            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
-            transition={{
-              duration: reducedMotion
-                ? MOTION_DURATION.immediate
-                : MOTION_DURATION.crossfade,
-              ease: MOTION_EASE.primary,
+            className="terminal-stream-track"
+            style={{
+              animationDuration: `${TERMINAL_BACKDROP.loopDurationSec}s`,
             }}
-            className="space-y-0.5"
           >
-            {snippet.lines.map((line, idx) => {
-              const lineNum = idx + 1;
-              const isHighlighted = snippet.highlightLines.includes(lineNum);
-              return (
-                <li
-                  key={`${lineNum}-${line}`}
-                  className="flex items-baseline gap-3.5 whitespace-pre"
-                >
-                  <span className="w-5 shrink-0 text-right text-[#A1A1AA]/[0.16] tabular-nums">
-                    {String(lineNum).padStart(2, '0')}
-                  </span>
-                  <span
-                    className={
-                      isHighlighted
-                        ? 'text-[#A6B8A0]/[0.32]'
-                        : activeProject
-                          ? 'text-[#A6B8A0]/[0.14]'
-                          : 'text-[#A6B8A0]/[0.12]'
-                    }
-                  >
-                    {line || ' '}
-                  </span>
-                </li>
-              );
-            })}
-          </motion.ol>
-        </AnimatePresence>
+            <CodeBlock
+              lines={snippet.lines}
+              highlightLines={snippet.highlightLines}
+              isActive={isActive}
+            />
+            <CodeBlock
+              lines={snippet.lines}
+              highlightLines={snippet.highlightLines}
+              isActive={isActive}
+              className="terminal-stream-copy"
+            />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between border-white/[0.08] border-t px-3 py-1.5 text-[9.5px] text-white/[0.18]">
+          <span className="truncate">{footerMeta}</span>
+          <span className="shrink-0 pl-2 tabular-nums">
+            {snippet.lines.length} ln
+          </span>
+        </div>
       </div>
     </div>
   );

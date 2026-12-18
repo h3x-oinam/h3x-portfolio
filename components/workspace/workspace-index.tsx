@@ -77,7 +77,7 @@ export function WorkspaceIndex({
       <div className="flex items-baseline justify-between gap-3">
         <h2
           id="workspace-heading"
-          className="font-mono text-[13px] font-medium tracking-[0.04em] text-[#F4F4F5] sm:text-[14px]"
+          className="font-mono text-[13.5px] font-medium tracking-[0.04em] text-[#F4F4F5] sm:text-[14px]"
         >
           <span className="text-[#A6B8A0]" aria-hidden="true">
             ${' '}
@@ -103,7 +103,7 @@ export function WorkspaceIndex({
                 <button
                   type="button"
                   onClick={() => handleDirectoryAction(dir)}
-                  className="group flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-4 py-3 text-left font-mono text-[13px] transition-colors duration-150 hover:bg-[#111113] sm:px-2 sm:text-[14px]"
+                  className="group flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left font-mono text-[13.5px] transition-colors duration-150 hover:bg-[#111113] sm:min-h-[48px] sm:px-2 sm:py-3 sm:text-[14px]"
                 >
                   <span className="flex min-w-0 items-center gap-2.5 text-[#D4D4D8] group-hover:text-[#F4F4F5]">
                     <FolderSimple
@@ -182,7 +182,7 @@ export function WorkspaceIndex({
                             onPreviewChange(null);
                           }
                         }}
-                        className={`group flex min-h-[48px] w-full cursor-pointer items-center gap-2.5 border px-2.5 py-2 text-left transition-[background-color,border-color,box-shadow,transform] duration-200 motion-safe:hover:-translate-x-0.5 min-[380px]:gap-3.5 min-[380px]:px-3 sm:gap-4 sm:px-4 sm:py-2.5 ${
+                        className={`group flex min-h-[48px] w-full cursor-pointer items-center gap-3 border px-3 py-3 text-left transition-[background-color,border-color,box-shadow,transform] duration-200 motion-safe:hover:-translate-x-0.5 min-[380px]:gap-3.5 min-[380px]:px-3.5 sm:gap-4 sm:px-4 sm:py-2.5 ${
                           isPreviewActive
                             ? 'border-[#A6B8A0]/55 bg-[#111113] shadow-[inset_2px_0_0_0_#A6B8A0]'
                             : 'border-[#27272A]/90 bg-[#09090B] hover:border-[#A6B8A0]/45 hover:bg-[#111113]'
@@ -196,7 +196,7 @@ export function WorkspaceIndex({
                         <span className="min-w-0 flex-1">
                           <span className="flex items-baseline justify-between gap-2">
                             <span
-                              className={`truncate font-mono text-[12px] font-medium tracking-[0.06em] transition-colors duration-150 sm:text-[13px] ${
+                              className={`truncate font-mono text-[12.5px] font-medium tracking-[0.05em] transition-colors duration-150 min-[380px]:text-[13px] sm:tracking-[0.06em] ${
                                 isPreviewActive
                                   ? 'text-[#A6B8A0]'
                                   : 'text-[#F4F4F5] group-hover:text-[#A6B8A0]'
@@ -230,13 +230,13 @@ export function WorkspaceIndex({
                             </span>
                           </span>
 
-                          <span className="mt-1 block font-sans text-[12.5px] leading-[1.45] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:text-[13px]">
+                          <span className="mt-1.5 block font-sans text-[13.5px] leading-[1.5] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:mt-1 sm:text-[13px] sm:leading-[1.45]">
                             {isPreviewActive
                               ? project.technicalNote
                               : project.description}
                           </span>
 
-                          <span className="mt-1 block truncate font-mono text-[10.5px] tracking-[0.04em] text-[#A1A1AA]">
+                          <span className="mt-1.5 block truncate font-mono text-[11px] tracking-[0.04em] text-[#A1A1AA] sm:mt-1 sm:text-[10.5px]">
                             {project.stack.join(' · ')}
                           </span>
                         </span>
