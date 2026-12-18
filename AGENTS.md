@@ -1,60 +1,28 @@
 # AGENTS.md — H3X Oinam
 
-Durable operating instructions for engineers and AI coding agents working on this repository.
+Operating instructions for engineers and AI coding agents in `h3x-oinam/h3x-oinam`.
 
-## Mandatory Reading Order
+## Canonical Reference Pointers
 
-Before editing code or UI, read these documents in order:
+Load specific docs only when the task touches their domain:
+- Visual rules, palette, typography, motion choreography, or accessibility -> [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)
+- Component boundaries, modal/audio lifecycles, or availability contract -> [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
+- Architectural history and superseded vs active decisions -> [docs/DECISIONS.md](./docs/DECISIONS.md)
+- CSS variables and SVG keyframes -> [app/globals.css](./app/globals.css) and [lib/motion-tokens.ts](./lib/motion-tokens.ts)
+- Scripts and dependencies -> [package.json](./package.json)
 
-1. `AGENTS.md` (this file)
-2. `docs/DESIGN_DIRECTIVE.md` (Terminal Editorial visual tokens, typography, accessibility, prohibited patterns)
-3. `docs/MOTION_DIRECTIVE.md` (Quiet Intelligence motion language, Steam Reveal specs, durations, reduced-motion & lifecycle rules)
-4. `docs/ARCHITECTURE.md` (component boundaries, centralized registries, modal/audio lifecycle, placeholder model)
-5. `docs/DECISIONS.md` (recorded architectural and creative ADRs)
+## Architecture & Engineering Constraints
 
-## Technology Stack
+- **Static-first:** Keep `app/page.tsx` and `app/layout.tsx` Server Components; isolate `'use client'` strictly to interactive components and hooks. Do not add databases, API routes, Sentry, Supabase, or Firebase without explicit owner approval.
+- **Single source of truth for content:** Personal identity, GitHub/contact/social profiles, manifesto, and workspace/concept registries live in [lib/site-config.ts](./lib/site-config.ts) and [lib/portfolio-data.ts](./lib/portfolio-data.ts). Respect `AvailabilityStatus` (`'available' | 'coming-soon' | 'hidden'`) everywhere via [lib/portfolio-utils.ts](./lib/portfolio-utils.ts); never hardcode copy, `href="#"` placeholders, or fabricated telemetry.
+- **Single-modal native `<dialog>`:** Route dialogs exclusively through `PortfolioShell`'s discriminated union and `ModalDialog` (`showModal()`). Keep `CommandPalette` inner state unmounted when closed so searches/selection reset reliably.
+- **Hero stacking & motion hygiene:** Maintain `z-20` on the hero logo row directly inside `<header className="relative isolate">` (no intermediate `relative z-0` wrapper trapping it below `z-10` drone flight). Clean up all timers (`hooks/use-timeout.ts`), `requestAnimationFrame` loops, and Web Audio nodes; preserve full `prefers-reduced-motion` and `document.hidden` guards.
+- **Design restraint:** Use the Terminal Noir palette tokens (`#09090B`, `#111113`, `#F4F4F5`, `#D4D4D8`, `#A1A1AA`, `#A6B8A0`, `#27272A`), square geometry, WCAG 2.2 AA contrast, and direct prose without em dashes.
+- **Security & release boundaries:** Never commit `.env*`, tokens, or generated `test-results/`/`playwright-report/`. Do not force-push `main`, install untrusted skills, or deploy to production without explicit owner authorization.
 
-- **Framework:** Next.js 16 (App Router, static-first, Turbopack)
-- **Runtime & Package Manager:** Bun (`bun install`, `bun test`, `bun run ...`)
-- **UI:** React 19, Tailwind CSS v4 (`@tailwindcss/postcss`), Framer Motion (single motion library)
-- **Icons:** `@phosphor-icons/react` (plus original inline SVG marks)
-- **Typing:** Strict TypeScript (`strict: true`, zero suppressed build errors)
-- **Linting:** ESLint 9 flat config (`eslint.config.mjs` with `eslint-config-next`)
-- **Browser Testing:** Playwright (`tests/e2e/`)
-- **Hosting Target:** Vercel (do not deploy to production without explicit owner approval)
+## Verification & Documentation Discipline
 
-## Engineering Conventions
-
-- **Static-first:** Keep `app/page.tsx` and `app/layout.tsx` Server Components. Isolate `'use client'` boundaries to interactive shells and dialogs.
-- **No unnecessary backends:** Do not add Supabase, Firebase, databases, or API routes without an explicit, justified product requirement.
-- **Centralized configuration:** Manage personal identity, navigation profiles, manifesto copy, and workspace/project registries in `lib/site-config.ts` and `lib/portfolio-data.ts`. Never scatter hardcoded copy, social URLs, or array-index project lookups (`PROJECTS[3]`) across components.
-- **Honest availability states:** Use the typed availability model (`available` | `coming-soon` | `hidden`) for external profiles, external project URLs, interactive demos, and workspace sections. Never fabricate live telemetry, profile handles, release dates, or generic homepage fallback links (`vercel.com`, `href="#"`).
-- **One modal at a time:** All dialogs run through a single discriminated union state and render with native `<dialog>` (`showModal()`), guaranteeing top-layer stacking, focus trapping, `Escape` dismissal, and trigger-focus restoration.
-- **Audio & timers:** Sound is muted by default, persisted in `localStorage`, throttled, voice-capped, and cleans up completed Web Audio nodes. Every `setTimeout` must be tracked in a ref/hook and cancelled on unmount or re-trigger.
-- **Browser support policy:** Rely on native `<dialog>`, CSS `overscroll-behavior: contain` as progressive enhancement, and lightweight feature-detected click-outside fallback where `closedBy` is unsupported.
-
-## Non-Negotiable Design Principles (Terminal Editorial)
-
-- **Palette tokens only:** Canvas `#09090B`, Surface `#111113`, Primary `#F4F4F5`, Secondary `#D4D4D8`, Muted `#A1A1AA`, Syntax Accent `#A6B8A0` (sage green, selective use only), Structural Border `#27272A`.
-- **Readable contrast:** All informational text must meet WCAG 2.2 AA (>= 4.5:1 normal, >= 3:1 large). Never use `#52525B` or `#71717A` for readable labels.
-- **Typography discipline:** `Instrument Serif` (regular weight, restrained 26–40px across viewports) for personal identity; `Inter` for editorial prose; `JetBrains Mono` for navigation, workspace paths, technical metadata, and subtle background code texture.
-- **Geometry:** Square/crisp surfaces, hairline structural borders, 4px/8px spacing grid, generous negative space. No SaaS rounded cards, glassmorphism, neon glow, background grids, or continuous decorative animation loops.
-- **No third-party motifs:** Do not reintroduce handwritten signatures, rotating diamonds, floating bird icons, decorative red underlines, or telemetry footers.
-- **Copy hygiene:** Avoid em dashes in UI prose; write direct, restrained human copy.
-
-## Verification Requirements
-
-Every substantive change must pass all checks before completion:
-
-```sh
-bun run typecheck   # tsc --noEmit
-bun run lint        # eslint .
-bun run test        # unit tests (tests/unit/)
-bun run build       # next build (production)
-bun run test:e2e    # Playwright regression tests (tests/e2e/)
-```
-
-Never silence TypeScript or ESLint errors to get a green build. Do not weaken tests to make them pass.
+Run verification from [package.json](./package.json) after substantive changes (`bun run verify` runs `typecheck`, `lint`, `test`, and `build`; `bun run test:e2e -- --workers=2` runs Chromium Playwright tests against the production server). Never silence TypeScript/ESLint errors or weaken assertions to pass checks. Keep `CHANGELOG.md` and canonical docs in sync when behavior, tooling, or architectural decisions change.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
