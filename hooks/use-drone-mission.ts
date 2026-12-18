@@ -1,25 +1,25 @@
 'use client';
 
 import {
+  type RefObject,
   useCallback,
   useEffect,
   useRef,
   useState,
-  type RefObject,
 } from 'react';
 import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import {
-  DRONE_TIMINGS,
   buildFlightPaths,
   clamp01,
   computeDroneTiltDeg,
   cubicBezierPoint,
   cubicBezierTangent,
+  DRONE_TIMINGS,
+  type DroneMissionPhase,
+  type DroneMissionType,
   easeInOutCubic,
   easeInQuad,
   easeOutCubic,
-  type DroneMissionPhase,
-  type DroneMissionType,
   type FlightGeometry,
 } from '@/lib/drone-config';
 
@@ -211,9 +211,7 @@ export function useDroneMission({
           );
         } else if (elapsed < tEmergeEnd) {
           updatePhase('EMERGING');
-          const p = easeOutCubic(
-            (elapsed - tPrepareEnd) / timings.emergingMs
-          );
+          const p = easeOutCubic((elapsed - tPrepareEnd) / timings.emergingMs);
           const x = paths.dock.x + (paths.exitPoint.x - paths.dock.x) * p;
           const y = paths.dock.y + (paths.exitPoint.y - paths.dock.y) * p;
           const opacity = clamp01((p - 0.12) / 0.88);
@@ -258,7 +256,9 @@ export function useDroneMission({
             1,
             1,
             isDelivery ? paths.hoverPoint.x : null,
-            isDelivery ? paths.hoverPoint.y + microY + paths.payloadOffsetY : null,
+            isDelivery
+              ? paths.hoverPoint.y + microY + paths.payloadOffsetY
+              : null,
             isDelivery ? 1 : 0
           );
         } else if (isDelivery && elapsed < tDeliverEnd) {
@@ -300,7 +300,10 @@ export function useDroneMission({
           const y = paths.exitPoint.y + (paths.dock.y - paths.exitPoint.y) * p;
           const opacity = clamp01(1 - Math.max(0, (p - 0.15) / 0.85));
           const scale = 1 - 0.28 * p;
-          const tilt = computeDroneTiltDeg(paths.dock.x - paths.exitPoint.x, 3.5);
+          const tilt = computeDroneTiltDeg(
+            paths.dock.x - paths.exitPoint.x,
+            3.5
+          );
           applyTransform(x, y, tilt, scale, opacity, null, null, 0);
         } else {
           stopAnimationFrame();
@@ -321,7 +324,13 @@ export function useDroneMission({
 
       rafRef.current = window.requestAnimationFrame(step);
     },
-    [droneNodeRef, payloadDotRef, stopAnimationFrame, syncDotDetached, updatePhase]
+    [
+      droneNodeRef,
+      payloadDotRef,
+      stopAnimationFrame,
+      syncDotDetached,
+      updatePhase,
+    ]
   );
 
   const triggerUserReplay = useCallback(() => {
@@ -398,7 +407,13 @@ export function useDroneMission({
   // A. Initial visit & browser refresh automatic delivery (once per document load)
   useEffect(() => {
     if (initialLaunchedRef.current) return;
-    if (!fontsReady || !geometry || reducedMotion || isDialogOpen || !heroVisible) {
+    if (
+      !fontsReady ||
+      !geometry ||
+      reducedMotion ||
+      isDialogOpen ||
+      !heroVisible
+    ) {
       return;
     }
     if (typeof document !== 'undefined' && document.hidden) return;
@@ -425,11 +440,23 @@ export function useDroneMission({
         initialTimerRef.current = null;
       }
     };
-  }, [fontsReady, geometry, heroVisible, isDialogOpen, reducedMotion, startMission]);
+  }, [
+    fontsReady,
+    geometry,
+    heroVisible,
+    isDialogOpen,
+    reducedMotion,
+    startMission,
+  ]);
 
   // C. One-time ambient maintenance mission after continuous inactivity (35s default)
   useEffect(() => {
-    if (ambientLaunchedRef.current || reducedMotion || !fontsReady || !geometry) {
+    if (
+      ambientLaunchedRef.current ||
+      reducedMotion ||
+      !fontsReady ||
+      !geometry
+    ) {
       return;
     }
 

@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, type PointerEvent } from 'react';
-import { SITE_CONFIG, type ProfileChannel } from '@/lib/site-config';
-import { usePageVisible } from '@/hooks/use-page-visible';
-import { useSound } from '@/components/shared/sound-provider';
+import { type PointerEvent, useState } from 'react';
 import { SteamIcon } from '@/components/motion/steam-icon';
+import { useSound } from '@/components/shared/sound-provider';
+import { usePageVisible } from '@/hooks/use-page-visible';
+import { type ProfileChannel, SITE_CONFIG } from '@/lib/site-config';
 import type { NavIconKind } from './navigation-icon';
 
 export type CopyState = 'idle' | 'copied' | 'failed';
@@ -59,13 +59,12 @@ export function PrimaryNav({
     (c) => c.status !== 'hidden'
   );
 
-  type NavEntry =
-    | {
-        key: string;
-        kind: NavIconKind;
-        index: number;
-        element: React.ReactNode;
-      };
+  type NavEntry = {
+    key: string;
+    kind: NavIconKind;
+    index: number;
+    element: React.ReactNode;
+  };
 
   const secondaryEntries: NavEntry[] = [];
   let nextIndex = 1;

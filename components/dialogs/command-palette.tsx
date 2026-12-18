@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ClockCounterClockwise,
@@ -15,18 +14,16 @@ import {
   TerminalWindow,
   X,
 } from '@phosphor-icons/react';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSound } from '@/components/shared/sound-provider';
+import { PROJECTS, WORKSPACE_DIRECTORIES } from '@/lib/portfolio-data';
 import {
-  PROJECTS,
-  WORKSPACE_DIRECTORIES,
-} from '@/lib/portfolio-data';
-import {
+  type CommandItem,
   filterCommandItems,
   getVisibleDirectories,
   isProjectCardVisible,
-  type CommandItem,
 } from '@/lib/portfolio-utils';
-import { useSound } from '@/components/shared/sound-provider';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { ModalDialog } from './modal-dialog';
 
 interface PaletteActionItem extends CommandItem {
@@ -81,7 +78,7 @@ function CommandPaletteBody({
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const listboxRef = useRef<HTMLUListElement>(null);
+  const listboxRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
   // State resets cleanly on close because CommandPaletteBody unmounts when closed.
@@ -290,7 +287,12 @@ function CommandPaletteBody({
         ),
     ];
 
-    return [...projectItems, ...workspaceItems, ...actionItems, ...channelItems];
+    return [
+      ...projectItems,
+      ...workspaceItems,
+      ...actionItems,
+      ...channelItems,
+    ];
   }, [
     soundEnabled,
     onClose,
@@ -370,7 +372,11 @@ function CommandPaletteBody({
         return <EnvelopeSimple size={14} weight="light" className="shrink-0" />;
       case 'changelog':
         return (
-          <ClockCounterClockwise size={14} weight="light" className="shrink-0" />
+          <ClockCounterClockwise
+            size={14}
+            weight="light"
+            className="shrink-0"
+          />
         );
       case 'inspect':
         return <Code size={14} weight="light" className="shrink-0" />;
@@ -386,6 +392,7 @@ function CommandPaletteBody({
   };
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: delegates keyboard navigation across combobox and listbox options
     <div onKeyDown={handleKeyDown} className="flex flex-col">
       <div className="flex items-center gap-3 border-b border-[#27272A] px-4 py-3">
         <MagnifyingGlass
@@ -430,7 +437,7 @@ function CommandPaletteBody({
             filter to view all commands.
           </p>
         ) : (
-          <ul
+          <div
             ref={listboxRef}
             id="command-palette-listbox"
             role="listbox"
@@ -439,12 +446,11 @@ function CommandPaletteBody({
           >
             {filteredItems.map((item, idx) => {
               const isSelected = idx === activeIndex;
-              const prevGroup =
-                idx > 0 ? filteredItems[idx - 1].group : null;
+              const prevGroup = idx > 0 ? filteredItems[idx - 1].group : null;
               const showGroupHeader = item.group !== prevGroup;
 
               return (
-                <li key={item.id}>
+                <div key={item.id} role="presentation">
                   {showGroupHeader ? (
                     <div className="px-2.5 pb-1 pt-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#A1A1AA] first:pt-1">
                       {item.group}
@@ -492,10 +498,10 @@ function CommandPaletteBody({
                       </span>
                     ) : null}
                   </button>
-                </li>
+                </div>
               );
             })}
-          </ul>
+          </div>
         )}
       </div>
 

@@ -1,11 +1,12 @@
 'use client';
 
-import type { PointerEvent } from 'react';
 import { ArrowRight, FolderSimple } from '@phosphor-icons/react';
+import type { PointerEvent } from 'react';
+import { useSound } from '@/components/shared/sound-provider';
 import {
+  type PortfolioProject,
   PROJECTS,
   WORKSPACE_DIRECTORIES,
-  type PortfolioProject,
   type WorkspaceDirectory,
 } from '@/lib/portfolio-data';
 import {
@@ -14,7 +15,6 @@ import {
   getVisibleDirectories,
   isProjectCardVisible,
 } from '@/lib/portfolio-utils';
-import { useSound } from '@/components/shared/sound-provider';
 import { ExperimentGraphic } from './experiment-graphic';
 
 interface WorkspaceIndexProps {
@@ -162,10 +162,7 @@ export function WorkspaceIndex({
               </div>
 
               {/* Compact inline concept cards inside the 58ch workspace column */}
-              <ul
-                data-testid="experiments-list"
-                className="space-y-2"
-              >
+              <ul data-testid="experiments-list" className="space-y-2">
                 {activeExperiments.map((project) => {
                   const isPreviewActive = activePreviewId === project.id;
 

@@ -1,9 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
-import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import { usePageVisible } from '@/hooks/use-page-visible';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
 
 interface AiBrandSymbolProps {
   className?: string;
@@ -94,9 +94,9 @@ export function AiBrandSymbol({
       />
 
       {/* Outer constellation nodes pulsing sequentially around the lattice */}
-      {OUTER_NODES.map((node, idx) => (
+      {OUTER_NODES.map((node) => (
         <motion.circle
-          key={idx}
+          key={`${node.cx}-${node.cy}`}
           cx={node.cx}
           cy={node.cy}
           r={node.r}

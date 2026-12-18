@@ -1,17 +1,17 @@
-import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
 import {
-  DRONE_TIMINGS,
-  INSTRUMENT_SERIF_I_METRICS,
   buildFlightPaths,
   computeDroneTiltDeg,
   cubicBezierPoint,
   cubicBezierTangent,
+  DRONE_TIMINGS,
   easeInOutCubic,
   easeInQuad,
   easeOutCubic,
   getDeliveryTotalMs,
   getInspectionTotalMs,
+  INSTRUMENT_SERIF_I_METRICS,
 } from '../../lib/drone-config';
 
 describe('Project I — Autonomous Dot Delivery config & flight math', () => {

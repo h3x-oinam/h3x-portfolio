@@ -2,12 +2,12 @@
 
 import {
   createContext,
+  type ReactNode,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useState,
-  type ReactNode,
 } from 'react';
 import { playMicroSound, type SoundKind } from '@/lib/sound-engine';
 
@@ -33,7 +33,6 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       const saved = window.localStorage.getItem(SOUND_STORAGE_KEY);
       if (saved === 'true') {
         // Hydrate persisted user audio preference after SSR mount
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSoundEnabled(true);
       }
     } catch {

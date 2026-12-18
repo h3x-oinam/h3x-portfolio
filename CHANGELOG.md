@@ -5,11 +5,14 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 ## [Unreleased]
 
 ### Changed
+
+- Replaced `eslint`, `eslint-config-next`, and `eslint.config.mjs` with unified `@biomejs/biome` linting/formatting (`biome.json`, `.editorconfig`).
 - Redesigned `README.md` with Nordic Lagom Pixel Noir layout (`h3x-banner.webp`, `h3x-workspace.webp`, `h3x-footer.webp`).
 - Upgraded inline `experiments/` cards with live directory status readouts, category/stack metadata, active technical-note reveal, inset active indicator, and reactive SVG telemetry (`components/workspace/workspace-index.tsx`, `components/workspace/experiment-graphic.tsx`, `app/globals.css`).
 - Trimmed `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/pull_request_template.md`, and `CHANGELOG.md` to bare-minimum essentials.
 
 ### Removed
+
 - Pruned 8 unreferenced legacy WebP captures and `docs/assets/svg/` (23 SVGs) superseded by the Pixel Noir `README.md` assets.
 
 ## [0.5.0] - 2026-12-18

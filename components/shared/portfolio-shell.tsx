@@ -1,22 +1,25 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChangelogModal } from '@/components/dialogs/changelog-modal';
+import { ComingSoonModal } from '@/components/dialogs/coming-soon-modal';
+import { CommandPalette } from '@/components/dialogs/command-palette';
+import { InspectModal } from '@/components/dialogs/inspect-modal';
+import { ManifestFooter } from '@/components/footer/manifest-footer';
+import { CodeBackdrop } from '@/components/identity/code-backdrop';
+import { HeroEntrance } from '@/components/motion/hero-entrance';
+import {
+  type CopyState,
+  PrimaryNav,
+} from '@/components/navigation/primary-nav';
+import { WorkspaceIndex } from '@/components/workspace/workspace-index';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+import { useTimeout } from '@/hooks/use-timeout';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { PROJECTS } from '@/lib/portfolio-data';
 import { getProjectById } from '@/lib/portfolio-utils';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { copyTextToClipboard } from '@/lib/clipboard';
-import { useTimeout } from '@/hooks/use-timeout';
-import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
-import { CodeBackdrop } from '@/components/identity/code-backdrop';
-import { HeroEntrance } from '@/components/motion/hero-entrance';
-import { PrimaryNav, type CopyState } from '@/components/navigation/primary-nav';
-import { WorkspaceIndex } from '@/components/workspace/workspace-index';
-import { ManifestFooter } from '@/components/footer/manifest-footer';
-import { CommandPalette } from '@/components/dialogs/command-palette';
-import { ComingSoonModal } from '@/components/dialogs/coming-soon-modal';
-import { ChangelogModal } from '@/components/dialogs/changelog-modal';
-import { InspectModal } from '@/components/dialogs/inspect-modal';
 import { SoundProvider, useSound } from './sound-provider';
 
 type ActiveDialog =

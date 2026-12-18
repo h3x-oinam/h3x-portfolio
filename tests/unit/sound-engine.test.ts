@@ -1,5 +1,5 @@
-import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { afterEach, describe, test } from 'node:test';
 import {
   playMicroSound,
   resetSoundEngineForTest,
@@ -144,7 +144,10 @@ describe('sound-engine lifecycle', () => {
     assert.ok(resumeCalls > 0);
 
     // Context becomes running: audio must work, proving no voices leaked
-    SuspendedAudioContext.instance!.state = 'running';
+    if (!SuspendedAudioContext.instance) {
+      throw new Error('Expected SuspendedAudioContext instance');
+    }
+    SuspendedAudioContext.instance.state = 'running';
     resetThrottleOnly();
     assert.equal(playMicroSound('tick'), true);
   });

@@ -10,9 +10,7 @@ export type DroneMissionPhase =
   | 'DOCKING';
 
 export type DroneMissionType =
-  | 'initial-delivery'
-  | 'user-delivery'
-  | 'ambient-inspection';
+  'initial-delivery' | 'user-delivery' | 'ambient-inspection';
 
 export interface Point2D {
   x: number;
@@ -116,7 +114,7 @@ export function easeOutCubic(t: number): number {
 
 export function easeInOutCubic(t: number): number {
   const x = clamp01(t);
-  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
 }
 
 export function easeInQuad(t: number): number {
