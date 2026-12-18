@@ -35,10 +35,11 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await expect(githubLink).toHaveAttribute('target', '_blank');
     await expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(portrait).toBeVisible();
-    await expect(portrait).toHaveAttribute(
-      'src',
-      /\/assets\/github-profile\.gif$/
-    );
+    await expect
+      .poll(() =>
+        portrait.evaluate((el) => (el as HTMLImageElement).currentSrc)
+      )
+      .toMatch(/\/assets\/github-profile\.gif$/);
     const bio = page.getByTestId('hero-bio');
     const swarmCard = page.getByTestId('experiment-row-swarm-orchestrator');
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
@@ -452,10 +453,13 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       'data-logo-mode',
       'reduced'
     );
-    await expect(page.getByTestId('github-profile-image')).toHaveAttribute(
-      'src',
-      /\/assets\/github-profile\.jpg$/
-    );
+    await expect
+      .poll(() =>
+        page
+          .getByTestId('github-profile-image')
+          .evaluate((el) => (el as HTMLImageElement).currentSrc)
+      )
+      .toMatch(/\/assets\/github-profile\.jpg$/);
     await expect(
       page.getByTestId('experiment-graphic-swarm-orchestrator')
     ).toHaveAttribute('data-graphic-mode', 'reduced');

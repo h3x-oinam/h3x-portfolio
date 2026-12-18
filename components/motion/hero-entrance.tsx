@@ -66,11 +66,6 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
     }
   }, []);
 
-  const activeAvatarSrc = reducedMotion
-    ? SITE_CONFIG.github.staticAvatarSrc
-    : SITE_CONFIG.github.avatarSrc;
-  const activeAvatarSize = reducedMotion ? 1024 : 384;
-
   const portraitFrameClass =
     'block w-[144px] min-[380px]:w-[156px] sm:w-[176px] lg:w-[188px]';
   const portraitContent = avatarFailed ? (
@@ -87,18 +82,28 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
       </span>
     </span>
   ) : (
-    <Image
-      ref={avatarRef}
-      src={activeAvatarSrc}
-      alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
-      width={activeAvatarSize}
-      height={activeAvatarSize}
-      unoptimized
-      priority
-      onError={() => setAvatarFailed(true)}
-      data-testid="github-profile-image"
-      className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
-    />
+    // Native <picture> ensures reduced-motion browsers select the static JPEG during
+    // SSR/first paint without flashing or downloading the animated GIF first.
+    <picture className="block aspect-square w-full">
+      <source
+        media="(prefers-reduced-motion: reduce)"
+        srcSet={SITE_CONFIG.github.staticAvatarSrc}
+        type="image/jpeg"
+      />
+      <Image
+        ref={avatarRef}
+        src={SITE_CONFIG.github.avatarSrc}
+        alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
+        width={384}
+        height={384}
+        unoptimized
+        loading="eager"
+        fetchPriority="high"
+        onError={() => setAvatarFailed(true)}
+        data-testid="github-profile-image"
+        className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
+      />
+    </picture>
   );
 
   // Split "H3X Oinam" cleanly around the lowercase "i" while preserving exact semantic text
