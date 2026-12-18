@@ -29,12 +29,12 @@
 
 <table width="100%">
   <tr>
-    <td width="35%" align="center" valign="middle">
-      <a href="https://github.com/h3x-oinam">
-        <img src="./public/assets/github-profile.gif" width="216" alt="Monochrome animated pixel-art portrait of H3X Oinam coding in a rainy cafe" />
-      </a>
-    </td>
-    <td width="65%" valign="middle">
+    <td align="center">
+      <p>
+        <a href="https://github.com/h3x-oinam">
+          <img src="./public/assets/github-profile.gif" width="216" height="216" alt="Monochrome animated pixel-art portrait of H3X Oinam coding in a rainy cafe" />
+        </a>
+      </p>
       <h3>H3X Oinam</h3>
       <p><code>BUILDER / AI-NATIVE / EXPLORER</code></p>
       <p><strong>Builder. Experimenter. Thinker.</strong> Independent software architect building AI-native interfaces, calm developer tooling, and interdisciplinary design systems.</p>
@@ -66,38 +66,23 @@ A static-first Next.js 16 portfolio balancing editorial serif identity with subt
   <img src="./docs/assets/experiments.webp" alt="Workspace experiments directory featuring Swarm Orchestrator, MCP x Skill Runtime, and MD Directive Engine" width="100%" />
 </a>
 
-<table width="100%">
-  <tr>
-    <td width="68" align="center" valign="middle">
-      <img src="./docs/assets/svg/plaque-swarm.svg" width="44" height="44" alt="" />
-    </td>
-    <td valign="middle">
-      <sub>01 / CONCEPT</sub><br />
-      <strong>SWARM ORCHESTRATOR</strong><br />
-      Coordinated agent intelligence across isolated worktrees and shared boards.
-    </td>
-  </tr>
-  <tr>
-    <td width="68" align="center" valign="middle">
-      <img src="./docs/assets/svg/plaque-mcp.svg" width="44" height="44" alt="" />
-    </td>
-    <td valign="middle">
-      <sub>02 / CONCEPT</sub><br />
-      <strong>MCP &times; SKILL RUNTIME</strong><br />
-      Progressive capability discovery bound cleanly to structured tool schemas.
-    </td>
-  </tr>
-  <tr>
-    <td width="68" align="center" valign="middle">
-      <img src="./docs/assets/svg/plaque-directives.svg" width="44" height="44" alt="" />
-    </td>
-    <td valign="middle">
-      <sub>03 / CONCEPT</sub><br />
-      <strong>MD DIRECTIVE ENGINE</strong><br />
-      Layered instruction compilation across <code>AGENTS.md</code>, skills, and hooks.
-    </td>
-  </tr>
-</table>
+<p>
+  <img src="./docs/assets/svg/plaque-swarm.svg" width="44" height="44" align="left" alt="" />
+  <strong>&nbsp;SWARM ORCHESTRATOR</strong> &nbsp;<code>01 / CONCEPT</code><br />
+  &nbsp;Coordinated agent intelligence across isolated worktrees and shared boards.<br clear="left" />
+</p>
+
+<p>
+  <img src="./docs/assets/svg/plaque-mcp.svg" width="44" height="44" align="left" alt="" />
+  <strong>&nbsp;MCP &times; SKILL RUNTIME</strong> &nbsp;<code>02 / CONCEPT</code><br />
+  &nbsp;Progressive capability discovery bound cleanly to structured tool schemas.<br clear="left" />
+</p>
+
+<p>
+  <img src="./docs/assets/svg/plaque-directives.svg" width="44" height="44" align="left" alt="" />
+  <strong>&nbsp;MD DIRECTIVE ENGINE</strong> &nbsp;<code>03 / CONCEPT</code><br />
+  &nbsp;Layered instruction compilation across <code>AGENTS.md</code>, skills, and hooks.<br clear="left" />
+</p>
 
 <p><sub>Concept studies embedded inside <code>$ ls ./workspace/experiments</code>, not claims of deployed multi-agent production backends. Selected work and field notes remain honestly gated until published.</sub></p>
 
