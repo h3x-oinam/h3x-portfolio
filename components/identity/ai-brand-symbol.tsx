@@ -1,33 +1,13 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+import { usePageVisible } from '@/hooks/use-page-visible';
 
 interface AiBrandSymbolProps {
   className?: string;
-}
-
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
-function subscribeReducedMotion(onStoreChange: () => void): () => void {
-  if (typeof window === 'undefined' || !window.matchMedia) {
-    return () => {};
-  }
-  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
-  mql.addEventListener('change', onStoreChange);
-  return () => mql.removeEventListener('change', onStoreChange);
-}
-
-function getReducedMotionSnapshot(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) {
-    return false;
-  }
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
-function getServerReducedMotionSnapshot(): boolean {
-  return false;
+  testId?: string;
 }
 
 const OUTER_NODES = [
@@ -39,22 +19,12 @@ const OUTER_NODES = [
   { cx: 5.5, cy: 10, r: 1.65, delay: 2.05 },
 ] as const;
 
-export function AiBrandSymbol({ className = 'h-7 w-7' }: AiBrandSymbolProps) {
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getServerReducedMotionSnapshot
-  );
-  const [pageVisible, setPageVisible] = useState(true);
-
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    const syncVisibility = () => setPageVisible(!document.hidden);
-    syncVisibility();
-    document.addEventListener('visibilitychange', syncVisibility);
-    return () =>
-      document.removeEventListener('visibilitychange', syncVisibility);
-  }, []);
+export function AiBrandSymbol({
+  className = 'h-7 w-7',
+  testId = 'ai-brand-symbol',
+}: AiBrandSymbolProps) {
+  const reducedMotion = useReducedMotionSafe();
+  const pageVisible = usePageVisible();
 
   const shouldLoop = !reducedMotion && pageVisible;
   const cycle = MOTION_DURATION.neuralCycle;
@@ -66,7 +36,7 @@ export function AiBrandSymbol({ className = 'h-7 w-7' }: AiBrandSymbolProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
-      data-testid="ai-brand-symbol"
+      data-testid={testId}
       data-logo-mode={
         reducedMotion ? 'reduced' : shouldLoop ? 'loop' : 'paused'
       }

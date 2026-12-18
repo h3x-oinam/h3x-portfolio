@@ -1,5 +1,21 @@
 export type AvailabilityStatus = 'available' | 'coming-soon' | 'hidden';
 
+/**
+ * Parses the optional deployment origin. A missing, malformed, or non-web
+ * value yields `undefined` so a bad env var cannot crash the build.
+ */
+export function parseOptionalSiteUrl(raw?: string): URL | undefined {
+  if (!raw) return undefined;
+  try {
+    const url = new URL(raw);
+    return url.protocol === 'https:' || url.protocol === 'http:'
+      ? url
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export interface ProfileChannel {
   id: 'telegram' | 'x';
   label: string;
@@ -67,7 +83,7 @@ export const SITE_CONFIG = {
     title: 'H3X Oinam | Builder, AI-Native, Explorer',
     description:
       'Personal digital workspace of H3X Oinam: building at the intersection of artificial intelligence, technology, design, and human curiosity.',
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+    siteUrl: parseOptionalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   },
   changelog: [
     {

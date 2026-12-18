@@ -84,11 +84,8 @@ function CommandPaletteBody({
   const listboxRef = useRef<HTMLUListElement>(null);
   const optionRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
-  const handleDismiss = () => {
-    setQuery('');
-    setSelectedIndex(0);
-    onClose();
-  };
+  // State resets cleanly on close because CommandPaletteBody unmounts when closed.
+  const handleDismiss = onClose;
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
@@ -126,8 +123,6 @@ function CommandPaletteBody({
               ],
               icon: cardAvailable ? 'demo' : 'pending',
               onRun: () => {
-                setQuery('');
-                setSelectedIndex(0);
                 if (cardAvailable) {
                   onSelectProject(project.id);
                 } else {
@@ -153,8 +148,6 @@ function CommandPaletteBody({
         keywords: [dir.label, dir.summary, dir.path],
         icon: 'folder',
         onRun: () => {
-          setQuery('');
-          setSelectedIndex(0);
           onOpenPlaceholder({
             title: dir.path,
             label: '// INITIALIZATION PENDING',
@@ -178,8 +171,6 @@ function CommandPaletteBody({
               keywords: ['email', 'contact', 'mail', 'copy'],
               icon: 'email',
               onRun: () => {
-                setQuery('');
-                setSelectedIndex(0);
                 if (SITE_CONFIG.email.status === 'available') {
                   onClose();
                   onCopyEmail();
@@ -204,8 +195,6 @@ function CommandPaletteBody({
         keywords: ['inspect', 'architecture', 'tokens', 'motion', 'stack'],
         icon: 'inspect',
         onRun: () => {
-          setQuery('');
-          setSelectedIndex(0);
           onOpenInspect();
         },
       },
@@ -213,12 +202,10 @@ function CommandPaletteBody({
         id: 'action-changelog',
         label: 'VIEW CHANGELOG',
         group: 'ACTIONS',
-        hint: `v${SITE_CONFIG.changelog[0]?.version ?? '0.2.0'}`,
+        hint: `v${SITE_CONFIG.changelog[0]?.version ?? '0.4.0'}`,
         keywords: ['changelog', 'history', 'releases', 'updates'],
         icon: 'changelog',
         onRun: () => {
-          setQuery('');
-          setSelectedIndex(0);
           onOpenChangelog();
         },
       },
@@ -231,8 +218,6 @@ function CommandPaletteBody({
         icon: 'sound',
         onRun: () => {
           toggleSound();
-          setQuery('');
-          setSelectedIndex(0);
           onClose();
         },
       },
@@ -253,8 +238,6 @@ function CommandPaletteBody({
               keywords: ['social', 'profile', 'github', 'code', 'h3x-oinam'],
               icon: 'channel',
               onRun: () => {
-                setQuery('');
-                setSelectedIndex(0);
                 if (
                   SITE_CONFIG.github.status === 'available' &&
                   SITE_CONFIG.github.href
@@ -292,8 +275,6 @@ function CommandPaletteBody({
             keywords: ['social', 'profile', ch.id, ch.label],
             icon: 'channel',
             onRun: () => {
-              setQuery('');
-              setSelectedIndex(0);
               if (ch.status === 'available' && ch.href) {
                 onClose();
                 window.open(ch.href, '_blank', 'noopener,noreferrer');

@@ -61,11 +61,11 @@ Hovering or focusing a concept card updates the quiet source-code excerpt in the
 - **Command palette (`Cmd/Ctrl+K`):** Accessible combobox navigation inside a single-modal native `<dialog>` shell (`showModal()`) with active scroll tracking, Escape dismissal, focus return, and state reset on every close path.
 - **Optional sound system & reduced motion:** Tactile Web Audio synthesis remains muted by default (`localStorage`), throttles bursts, caps concurrent voices, and disables ambient loops cleanly when `prefers-reduced-motion: reduce` is active.
 
-Architectural and motion details live in [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) and [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+Architectural constraints and engineering invariants live in [`.agents/skills/h3x-engineering/SKILL.md`](./.agents/skills/h3x-engineering/SKILL.md).
 
 ## Engineering foundation
 
-Built static-first with **Next.js 16.5** (App Router, Turbopack), **React 19**, **Tailwind CSS v4**, **Framer Motion**, strict **TypeScript**, **Bun**, **ESLint 9**, and **Playwright** browser tests. Canonical package scripts and dependencies live in [package.json](./package.json), and semantic tokens live in [app/globals.css](./app/globals.css) and [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
+Built static-first with **Next.js 16.5** (App Router, Turbopack), **React 19**, **Tailwind CSS v4**, **Framer Motion**, strict **TypeScript**, **Bun**, **ESLint 9**, and **Playwright** browser tests. Canonical package scripts and dependencies live in [package.json](./package.json), and semantic tokens live in [app/globals.css](./app/globals.css) and [lib/motion-tokens.ts](./lib/motion-tokens.ts).
 
 ## Quick start
 
@@ -95,10 +95,8 @@ Personal identity, navigation availability (`available` | `coming-soon` | `hidde
 
 ## Documentation
 
-- [`AGENTS.md`](./AGENTS.md): Operational instructions, engineering constraints, and verification rules
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md): Rendering boundaries, availability model, modal/audio lifecycle
-- [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md): Visual tokens, typography, layout rules, Quiet Intelligence motion
-- [`docs/DECISIONS.md`](./docs/DECISIONS.md): Architectural and creative decision record (`ADR-001` to `ADR-018`)
+- [`AGENTS.md`](./AGENTS.md): Repository entry instructions and non-negotiable guardrails
+- [`.agents/skills/h3x-engineering/SKILL.md`](./.agents/skills/h3x-engineering/SKILL.md): Canonical engineering workflow, architectural invariants, and verification standards
 - [`CHANGELOG.md`](./CHANGELOG.md): Release history
 
 ## License

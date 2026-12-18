@@ -29,9 +29,6 @@ function getAudioContext(): AudioContext | null {
     if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
       sharedAudioCtx = new AudioCtx();
     }
-    if (sharedAudioCtx.state === 'suspended') {
-      sharedAudioCtx.resume().catch(() => {});
-    }
     return sharedAudioCtx;
   } catch {
     return null;
@@ -52,8 +49,16 @@ export function playMicroSound(kind: SoundKind): boolean {
   const ctx = getAudioContext();
   if (!ctx) return false;
 
+  // A suspended context (autoplay policy) never fires onended, so scheduling
+  // here would hold a voice slot forever. Ask to resume and skip this sound.
+  if (ctx.state !== 'running') {
+    ctx.resume().catch(() => {});
+    return false;
+  }
+
   lastPlayedAt[kind] = nowMs;
 
+  let cleanup: (() => void) | null = null;
   try {
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
@@ -63,7 +68,7 @@ export function playMicroSound(kind: SoundKind): boolean {
 
     activeVoices += 1;
     let cleanedUp = false;
-    const cleanup = () => {
+    cleanup = () => {
       if (cleanedUp) return;
       cleanedUp = true;
       activeVoices = Math.max(0, activeVoices - 1);
@@ -120,12 +125,13 @@ export function playMicroSound(kind: SoundKind): boolean {
     }
     return true;
   } catch {
-    activeVoices = Math.max(0, activeVoices - 1);
+    cleanup?.();
     return false;
   }
 }
 
 export function resetSoundEngineForTest(): void {
+  sharedAudioCtx = null;
   activeVoices = 0;
   for (const key of Object.keys(lastPlayedAt) as SoundKind[]) {
     delete lastPlayedAt[key];

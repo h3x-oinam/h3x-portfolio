@@ -10,7 +10,21 @@ import {
   isProjectCardVisible,
   type CommandItem,
 } from '../../lib/portfolio-utils';
-import { SITE_CONFIG } from '../../lib/site-config';
+import { SITE_CONFIG, parseOptionalSiteUrl } from '../../lib/site-config';
+
+describe('parseOptionalSiteUrl', () => {
+  test('accepts absolute http and https site URLs', () => {
+    assert.equal(parseOptionalSiteUrl('https://h3xoinam.dev')?.origin, 'https://h3xoinam.dev');
+    assert.equal(parseOptionalSiteUrl('http://localhost:3000')?.origin, 'http://localhost:3000');
+  });
+
+  test('returns undefined for missing, malformed, or non-web values without throwing', () => {
+    assert.equal(parseOptionalSiteUrl(undefined), undefined);
+    assert.equal(parseOptionalSiteUrl(''), undefined);
+    assert.equal(parseOptionalSiteUrl('h3xoinam.dev'), undefined);
+    assert.equal(parseOptionalSiteUrl('javascript:alert(1)'), undefined);
+  });
+});
 
 describe('portfolio-utils & data integrity', () => {
   test('filterCommandItems matches multi-token queries across label, group, hint, and keywords', () => {

@@ -717,7 +717,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     page,
   }) => {
     await page.addInitScript(() => {
-      (window as unknown as { __CORE_OINAM_IDLE_MS__?: number }).__CORE_OINAM_IDLE_MS__ = 3200;
+      (window as unknown as { __H3X_OINAM_IDLE_MS__?: number }).__H3X_OINAM_IDLE_MS__ = 3200;
     });
 
     await page.setViewportSize({ width: 1366, height: 768 });
@@ -808,5 +808,98 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
         path.join(VIDEO_DIR, 'autonomous-dot-delivery.webm')
       );
     }
+  });
+
+  test('renders custom Terminal Noir 404 route and returns cleanly to index', async ({
+    page,
+  }) => {
+    const response = await page.goto('/does-not-exist');
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole('heading', { name: /404: route not found/i })
+    ).toBeVisible();
+    await page.getByRole('link', { name: /return to index/i }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(
+      page.getByRole('heading', { name: 'H3X Oinam' })
+    ).toBeVisible();
+  });
+
+  test('renders accessible portrait fallback when GitHub artwork fails to load', async ({
+    page,
+  }) => {
+    await page.route('**/assets/github-profile.jpg', (route) => route.abort());
+    await page.goto('/');
+    const fallback = page.getByTestId('github-profile-fallback');
+    await expect(fallback).toBeVisible();
+    await expect(fallback).toContainText('@h3x-oinam');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test('keeps audio toggle functional in-memory when localStorage throws SecurityError', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        configurable: true,
+        get() {
+          return {
+            getItem() {
+              throw new DOMException('Storage disabled', 'SecurityError');
+            },
+            setItem() {
+              throw new DOMException('Storage disabled', 'SecurityError');
+            },
+          };
+        },
+      });
+    });
+
+    await page.goto('/');
+    const soundBtn = page.getByRole('button', {
+      name: /enable interface sound effects/i,
+    });
+    await expect(soundBtn).toHaveAttribute('aria-pressed', 'false');
+    await soundBtn.click();
+    await expect(
+      page.getByRole('button', { name: /mute interface sound effects/i })
+    ).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('traps Tab focus and handles Escape cleanly when native dialog showModal is unavailable', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+        configurable: true,
+        value: undefined,
+      });
+      Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+        configurable: true,
+        value: undefined,
+      });
+    });
+
+    await page.goto('/');
+    const trigger = page.getByRole('button', { name: 'Changelog' });
+    await trigger.click();
+
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+
+    // Tabbing multiple times stays strictly inside the fallback dialog
+    for (let i = 0; i < 4; i += 1) {
+      await page.keyboard.press('Tab');
+      const inside = await dialog.evaluate((el) => el.contains(document.activeElement));
+      expect(inside).toBe(true);
+    }
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
   });
 });
