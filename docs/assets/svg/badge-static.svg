@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="26" viewBox="0 0 112 26" role="img" aria-label="Static-First">
+  <style>.bg { fill: #f4f4f5; }
+  .bd { stroke: #d4d4d8; }
+  .dot { fill: #3f523a; }
+  .lbl { fill: #18181b; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.4px; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #111113; }
+    .bd { stroke: #27272a; }
+    .dot { fill: #a6b8a0; }
+    .lbl { fill: #f4f4f5; }
+  }</style>
+  <rect class="bg bd" x="0.5" y="0.5" width="111" height="25" stroke-width="1"/>
+  <rect class="dot" x="10" y="10.5" width="5" height="5"/>
+  <text class="lbl" x="22" y="16.8">Static-First</text>
+</svg>

@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a layout, accessibility, build, or runtime issue in H3X Oinam
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear summary of the unexpected behavior and expected outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Route or interaction (e.g. Cmd/Ctrl+K, mobile 390px)
+        2. Action taken
+        3. Observed result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Browser, viewport width, OS, Bun version"
