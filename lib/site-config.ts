@@ -36,6 +36,7 @@ export interface ChangelogEntry {
 export const SITE_CONFIG = {
   workspacePath: 'h3xoinam',
   name: 'H3X Oinam',
+  heroName: 'Oliver Oinam',
   descriptor: 'BUILDER / AI-NATIVE / EXPLORER',
   bio: 'Building at the intersection of artificial intelligence, technology, design and human curiosity.',
   email: {
@@ -78,6 +79,11 @@ export const SITE_CONFIG = {
     ] as const,
   },
   copyright: '© 2026 H3X Oinam',
+  license: {
+    label: 'MIT License',
+    href: 'https://github.com/h3x-oinam/h3x-oinam/blob/main/LICENSE',
+    creditHref: 'https://github.com/h3x-oinam',
+  },
   eofMarker: 'EOF_',
   buildDate: process.env.NEXT_PUBLIC_BUILD_DATE || null,
   metadata: {

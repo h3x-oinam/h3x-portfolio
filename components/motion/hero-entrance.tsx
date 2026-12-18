@@ -106,8 +106,8 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
     </picture>
   );
 
-  // Split "H3X Oinam" cleanly around the lowercase "i" while preserving exact semantic text
-  const name = SITE_CONFIG.name;
+  // Split hero display name cleanly around the lowercase "i" while preserving exact semantic text
+  const name = SITE_CONFIG.heroName;
   const iIndex = name.indexOf('i');
   const beforeI = iIndex >= 0 ? name.slice(0, iIndex) : name;
   const afterI = iIndex >= 0 ? name.slice(iIndex + 1) : '';
@@ -176,7 +176,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
 
         <div className="relative z-0 space-y-2.5">
           <motion.h1
-            aria-label={SITE_CONFIG.name}
+            aria-label={SITE_CONFIG.heroName}
             className="font-serif font-normal leading-[1.08] tracking-[-0.005em] text-[#F4F4F5]"
             style={{ fontSize: 'var(--text-identity)' }}
             initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}

@@ -26,7 +26,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
-    const heading = page.getByRole('heading', { level: 1, name: 'H3X Oinam' });
+    const heading = page.getByRole('heading', { level: 1, name: 'Oliver Oinam' });
     await expect(heading).toBeVisible();
     await expect(page.getByTestId('identity-droid')).toHaveCount(0);
     const githubLink = page.getByTestId('github-profile-link');
@@ -123,6 +123,15 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     const footer = page.getByTestId('manifest-footer');
     await footer.scrollIntoViewIfNeeded();
     await expect(footer).toHaveAttribute('data-footer-activated', 'true');
+    await expect(
+      footer.getByRole('link', { name: '© 2026 H3X Oinam' })
+    ).toHaveAttribute('href', 'https://github.com/h3x-oinam');
+    await expect(
+      footer.getByRole('link', { name: 'MIT License' })
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/h3x-oinam/h3x-oinam/blob/main/LICENSE'
+    );
 
     expect(consoleErrors).toEqual([]);
   });
@@ -645,7 +654,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await page.goto('/');
 
     const hero = page.getByTestId('hero-assembly');
-    const heading = page.getByRole('heading', { level: 1, name: 'H3X Oinam' });
+    const heading = page.getByRole('heading', { level: 1, name: 'Oliver Oinam' });
 
     // 1. Concealed before activation (after 400ms hero settle, before 750ms drone launch)
     await page.evaluate(() => document.fonts.ready);
@@ -833,7 +842,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await page.getByRole('link', { name: /return to index/i }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(
-      page.getByRole('heading', { name: 'H3X Oinam' })
+      page.getByRole('heading', { name: 'Oliver Oinam' })
     ).toBeVisible();
   });
 
