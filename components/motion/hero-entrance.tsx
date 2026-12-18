@@ -72,7 +72,10 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
       data-testid="github-profile-fallback"
       className="flex aspect-square w-full flex-col items-center justify-center gap-3 border border-[#27272A] bg-[#111113]"
     >
-      <AiBrandSymbol className="h-10 w-10 text-[#A6B8A0]" />
+      <AiBrandSymbol
+        className="h-10 w-10 text-[#A6B8A0]"
+        testId="github-profile-fallback-mark"
+      />
       <span className="font-mono text-[11px] tracking-[0.06em] text-[#A1A1AA]">
         {SITE_CONFIG.github.handle}
       </span>

@@ -12,11 +12,12 @@ export default function GlobalError({
     <html lang="en">
       <body
         style={{
+          boxSizing: 'border-box',
           margin: 0,
           minHeight: '100dvh',
           display: 'flex',
           alignItems: 'center',
-          padding: '64px 24px',
+          padding: '48px 20px',
           backgroundColor: '#09090B',
           color: '#F4F4F5',
           fontFamily: 'ui-sans-serif, system-ui, sans-serif',
@@ -27,12 +28,13 @@ export default function GlobalError({
           role="alert"
           aria-labelledby="global-error-heading"
           style={{
+            boxSizing: 'border-box',
             width: '100%',
             maxWidth: '52ch',
             margin: '0 auto',
             border: '1px solid #27272A',
             backgroundColor: '#111113',
-            padding: '32px',
+            padding: '28px',
           }}
         >
           <p

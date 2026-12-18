@@ -58,7 +58,7 @@ export function playMicroSound(kind: SoundKind): boolean {
 
   lastPlayedAt[kind] = nowMs;
 
-  let voiceAcquired = false;
+  let cleanup: (() => void) | null = null;
   try {
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
@@ -67,9 +67,8 @@ export function playMicroSound(kind: SoundKind): boolean {
     gain.connect(ctx.destination);
 
     activeVoices += 1;
-    voiceAcquired = true;
     let cleanedUp = false;
-    const cleanup = () => {
+    cleanup = () => {
       if (cleanedUp) return;
       cleanedUp = true;
       activeVoices = Math.max(0, activeVoices - 1);
@@ -126,9 +125,7 @@ export function playMicroSound(kind: SoundKind): boolean {
     }
     return true;
   } catch {
-    if (voiceAcquired) {
-      activeVoices = Math.max(0, activeVoices - 1);
-    }
+    cleanup?.();
     return false;
   }
 }

@@ -7,6 +7,7 @@ import { usePageVisible } from '@/hooks/use-page-visible';
 
 interface AiBrandSymbolProps {
   className?: string;
+  testId?: string;
 }
 
 const OUTER_NODES = [
@@ -18,7 +19,10 @@ const OUTER_NODES = [
   { cx: 5.5, cy: 10, r: 1.65, delay: 2.05 },
 ] as const;
 
-export function AiBrandSymbol({ className = 'h-7 w-7' }: AiBrandSymbolProps) {
+export function AiBrandSymbol({
+  className = 'h-7 w-7',
+  testId = 'ai-brand-symbol',
+}: AiBrandSymbolProps) {
   const reducedMotion = useReducedMotionSafe();
   const pageVisible = usePageVisible();
 
@@ -32,7 +36,7 @@ export function AiBrandSymbol({ className = 'h-7 w-7' }: AiBrandSymbolProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
-      data-testid="ai-brand-symbol"
+      data-testid={testId}
       data-logo-mode={
         reducedMotion ? 'reduced' : shouldLoop ? 'loop' : 'paused'
       }

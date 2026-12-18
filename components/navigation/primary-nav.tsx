@@ -7,7 +7,7 @@ import { useSound } from '@/components/shared/sound-provider';
 import { SteamIcon } from '@/components/motion/steam-icon';
 import type { NavIconKind } from './navigation-icon';
 
-type CopyState = 'idle' | 'copied' | 'failed';
+export type CopyState = 'idle' | 'copied' | 'failed';
 
 interface PrimaryNavProps {
   emailCopyStatus: CopyState;

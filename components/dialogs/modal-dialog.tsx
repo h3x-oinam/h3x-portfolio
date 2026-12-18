@@ -31,7 +31,20 @@ export function ModalDialog({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (!dialog.open) {
+    const closeSafely = (notifyOnFallback: boolean) => {
+      const isOpen = dialog.open || dialog.hasAttribute('open');
+      if (!isOpen) return;
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+        if (notifyOnFallback) {
+          onCloseRef.current();
+        }
+      }
+    };
+
+    if (!dialog.open && !dialog.hasAttribute('open')) {
       if (typeof dialog.showModal === 'function') {
         dialog.showModal();
       } else {
@@ -67,8 +80,8 @@ export function ModalDialog({
         pressedOutside = isOutside(e);
       };
       const onPointerUp = (e: PointerEvent) => {
-        if (pressedOutside && isOutside(e) && dialog.open) {
-          dialog.close();
+        if (pressedOutside && isOutside(e)) {
+          closeSafely(true);
         }
         pressedOutside = false;
       };
@@ -84,9 +97,7 @@ export function ModalDialog({
     return () => {
       dialog.removeEventListener('close', handleClose);
       removeLightDismiss?.();
-      if (dialog.open) {
-        dialog.close();
-      }
+      closeSafely(false);
     };
   }, [open]);
 

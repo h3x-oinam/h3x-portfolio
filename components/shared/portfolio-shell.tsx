@@ -10,7 +10,7 @@ import { useTimeout } from '@/hooks/use-timeout';
 import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import { CodeBackdrop } from '@/components/identity/code-backdrop';
 import { HeroEntrance } from '@/components/motion/hero-entrance';
-import { PrimaryNav } from '@/components/navigation/primary-nav';
+import { PrimaryNav, type CopyState } from '@/components/navigation/primary-nav';
 import { WorkspaceIndex } from '@/components/workspace/workspace-index';
 import { ManifestFooter } from '@/components/footer/manifest-footer';
 import { CommandPalette } from '@/components/dialogs/command-palette';
@@ -36,9 +36,7 @@ function PortfolioShellInner() {
   const reducedMotion = useReducedMotionSafe();
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
   const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
-  const [emailCopyStatus, setEmailCopyStatus] = useState<
-    'idle' | 'copied' | 'failed'
-  >('idle');
+  const [emailCopyStatus, setEmailCopyStatus] = useState<CopyState>('idle');
   const toastTimer = useTimeout();
   const focusRafRef = useRef<number | null>(null);
 
