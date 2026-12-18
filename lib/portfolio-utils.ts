@@ -21,12 +21,7 @@ export function filterCommandItems<T extends CommandItem>(
 
   const tokens = normalized.split(/\s+/).filter(Boolean);
   return items.filter((item) => {
-    const haystack = [
-      item.label,
-      item.group,
-      item.hint ?? '',
-      ...item.keywords,
-    ]
+    const haystack = [item.label, item.group, item.hint ?? '', ...item.keywords]
       .join(' ')
       .toLowerCase();
     return tokens.every((token) => haystack.includes(token));

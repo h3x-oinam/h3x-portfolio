@@ -1,20 +1,20 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AiBrandSymbol } from '@/components/identity/ai-brand-symbol';
+import { AutonomousDrone } from '@/components/identity/autonomous-drone';
+import { useDroneMission } from '@/hooks/use-drone-mission';
+import { useFlightGeometry } from '@/hooks/use-flight-geometry';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+import { INSTRUMENT_SERIF_I_METRICS } from '@/lib/drone-config';
 import {
   HERO_CHOREOGRAPHY,
   MOTION_DURATION,
   MOTION_EASE,
 } from '@/lib/motion-tokens';
-import { INSTRUMENT_SERIF_I_METRICS } from '@/lib/drone-config';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { AiBrandSymbol } from '@/components/identity/ai-brand-symbol';
-import { AutonomousDrone } from '@/components/identity/autonomous-drone';
-import { useFlightGeometry } from '@/hooks/use-flight-geometry';
-import { useDroneMission } from '@/hooks/use-drone-mission';
-import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 
 interface HeroEntranceProps {
   isDialogOpen?: boolean;
@@ -273,7 +273,8 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
                 }
           }
         >
-          {SITE_CONFIG.github.status === 'available' && SITE_CONFIG.github.href ? (
+          {SITE_CONFIG.github.status === 'available' &&
+          SITE_CONFIG.github.href ? (
             <a
               href={SITE_CONFIG.github.href}
               target="_blank"

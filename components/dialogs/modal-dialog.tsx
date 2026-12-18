@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 
 interface ModalDialogProps {
   open: boolean;
@@ -98,7 +98,10 @@ export function ModalDialog({
         if (e.shiftKey && (current === first || !dialog.contains(current))) {
           e.preventDefault();
           last.focus();
-        } else if (!e.shiftKey && (current === last || !dialog.contains(current))) {
+        } else if (
+          !e.shiftKey &&
+          (current === last || !dialog.contains(current))
+        ) {
           e.preventDefault();
           first.focus();
         }

@@ -105,7 +105,8 @@ export const SITE_CONFIG = {
     {
       version: '0.4.0',
       date: '2026-12-17',
-      summary: 'GitHub identity integration, accessibility hardening, and open-source release.',
+      summary:
+        'GitHub identity integration, accessibility hardening, and open-source release.',
       highlights: [
         'Added two-column monochrome GitHub portrait, 5-item Octocat Steam Reveal nav, and MIT license.',
         'Scoped Command Palette keyboard Enter behavior, added combobox ARIA & scroll-into-view, fixed hero logo stacking order, and enforced availability gating.',
@@ -114,7 +115,8 @@ export const SITE_CONFIG = {
     {
       version: '0.3.0',
       date: '2026-12-17',
-      summary: 'H3X Oinam identity, autonomous motion, and inline concept cards.',
+      summary:
+        'H3X Oinam identity, autonomous motion, and inline concept cards.',
       highlights: [
         'Established the H3X Oinam identity with an original 8-node lattice symbol and autonomous micro-drone dot delivery.',
         'Introduced ambient Steam Reveal navigation cues and context-aware background code crossfades with full reduced-motion parity.',
@@ -124,7 +126,8 @@ export const SITE_CONFIG = {
     {
       version: '0.2.0',
       date: '2026-12-17',
-      summary: 'Terminal Editorial design system and static-first architecture.',
+      summary:
+        'Terminal Editorial design system and static-first architecture.',
       highlights: [
         'Defined semantic palette tokens, restrained Instrument Serif, Inter, and JetBrains Mono typography, and square hairline geometry.',
         'Built the $ ls ./workspace layout, Personal Manifest footer, Cmd/Ctrl+K command index, native <dialog> utilities, and optional Web Audio feedback.',

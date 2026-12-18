@@ -122,7 +122,6 @@ export function InspectModal({ open, onClose }: InspectModalProps) {
           <span>Static-first · WCAG 2.2 AA</span>
           <button
             type="button"
-            autoFocus
             onClick={onClose}
             className="cursor-pointer uppercase text-[#A6B8A0] transition-colors hover:text-[#F4F4F5]"
           >

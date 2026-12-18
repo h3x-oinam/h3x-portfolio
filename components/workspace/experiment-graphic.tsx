@@ -1,9 +1,9 @@
 'use client';
 
 import { useId } from 'react';
-import type { ExperimentId } from '@/lib/portfolio-data';
-import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import { usePageVisible } from '@/hooks/use-page-visible';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+import type { ExperimentId } from '@/lib/portfolio-data';
 
 interface ExperimentGraphicProps {
   kind: ExperimentId;
@@ -30,6 +30,7 @@ export function ExperimentGraphic({
     >
       {kind === 'swarm-orchestrator' ? (
         <svg
+          aria-hidden="true"
           viewBox="0 0 88 70"
           focusable="false"
           className="h-full w-full overflow-visible"
@@ -97,11 +98,7 @@ export function ExperimentGraphic({
           </g>
 
           {/* Coordinator radial link lattice */}
-          <g
-            stroke="#A6B8A0"
-            strokeWidth="0.75"
-            className="exp-active-accent"
-          >
+          <g stroke="#A6B8A0" strokeWidth="0.75" className="exp-active-accent">
             <line x1="44" y1="35" x2="44" y2="12" />
             <line x1="44" y1="35" x2="67" y2="35" />
             <line x1="44" y1="35" x2="44" y2="58" />
@@ -122,6 +119,7 @@ export function ExperimentGraphic({
         </svg>
       ) : kind === 'mcp-skill-runtime' ? (
         <svg
+          aria-hidden="true"
           viewBox="0 0 88 70"
           focusable="false"
           className="h-full w-full overflow-visible"
@@ -143,12 +141,29 @@ export function ExperimentGraphic({
           {/* Static scope grid */}
           <g stroke="#A6B8A0" strokeOpacity="0.24" strokeWidth="1" fill="none">
             <circle cx="44" cy="35" r="25" vectorEffect="non-scaling-stroke" />
-            <circle cx="44" cy="35" r="16.5" vectorEffect="non-scaling-stroke" />
+            <circle
+              cx="44"
+              cy="35"
+              r="16.5"
+              vectorEffect="non-scaling-stroke"
+            />
             <circle cx="44" cy="35" r="8.2" vectorEffect="non-scaling-stroke" />
             <line x1="19" y1="35" x2="69" y2="35" strokeOpacity="0.16" />
             <line x1="44" y1="10" x2="44" y2="60" strokeOpacity="0.16" />
-            <line x1="26.3" y1="17.3" x2="61.7" y2="52.7" strokeOpacity="0.12" />
-            <line x1="61.7" y1="17.3" x2="26.3" y2="52.7" strokeOpacity="0.12" />
+            <line
+              x1="26.3"
+              y1="17.3"
+              x2="61.7"
+              y2="52.7"
+              strokeOpacity="0.12"
+            />
+            <line
+              x1="61.7"
+              y1="17.3"
+              x2="26.3"
+              y2="52.7"
+              strokeOpacity="0.12"
+            />
           </g>
 
           {/* Active scope lock ring */}
@@ -220,6 +235,7 @@ export function ExperimentGraphic({
         </svg>
       ) : (
         <svg
+          aria-hidden="true"
           viewBox="0 0 88 70"
           focusable="false"
           className="h-full w-full overflow-visible"
@@ -292,10 +308,34 @@ export function ExperimentGraphic({
           {/* Central 5-dot '+' Directive Emitter with 9.6s mechanical quarter-turns */}
           <g className="exp-origin-center exp-emitter-core">
             <circle cx="44" cy="35" r="1.75" fill="#F4F4F5" />
-            <circle cx="44" cy="29.5" r="1.5" fill="#A6B8A0" fillOpacity="0.62" />
-            <circle cx="49.5" cy="35" r="1.5" fill="#A6B8A0" fillOpacity="0.62" />
-            <circle cx="44" cy="40.5" r="1.5" fill="#A6B8A0" fillOpacity="0.62" />
-            <circle cx="38.5" cy="35" r="1.5" fill="#A6B8A0" fillOpacity="0.62" />
+            <circle
+              cx="44"
+              cy="29.5"
+              r="1.5"
+              fill="#A6B8A0"
+              fillOpacity="0.62"
+            />
+            <circle
+              cx="49.5"
+              cy="35"
+              r="1.5"
+              fill="#A6B8A0"
+              fillOpacity="0.62"
+            />
+            <circle
+              cx="44"
+              cy="40.5"
+              r="1.5"
+              fill="#A6B8A0"
+              fillOpacity="0.62"
+            />
+            <circle
+              cx="38.5"
+              cy="35"
+              r="1.5"
+              fill="#A6B8A0"
+              fillOpacity="0.62"
+            />
           </g>
         </svg>
       )}

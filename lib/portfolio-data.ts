@@ -1,14 +1,10 @@
 import type { AvailabilityStatus } from './site-config';
 
 export type WorkspaceDirectoryId =
-  | 'selected-work'
-  | 'experiments'
-  | 'field-notes';
+  'selected-work' | 'experiments' | 'field-notes';
 
 export type ExperimentId =
-  | 'swarm-orchestrator'
-  | 'mcp-skill-runtime'
-  | 'md-directive-engine';
+  'swarm-orchestrator' | 'mcp-skill-runtime' | 'md-directive-engine';
 
 export interface WorkspaceDirectory {
   id: WorkspaceDirectoryId;

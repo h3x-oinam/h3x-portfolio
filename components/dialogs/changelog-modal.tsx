@@ -57,7 +57,10 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
               <ul className="mt-2.5 space-y-1.5 font-sans text-[13.5px] leading-[1.6] text-[#D4D4D8]">
                 {release.highlights.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span aria-hidden="true" className="font-mono text-[#A6B8A0]">
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-[#A6B8A0]"
+                    >
                       -
                     </span>
                     <span>{item}</span>
@@ -70,11 +73,12 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
 
         <div className="flex items-center justify-between border-t border-[#27272A] px-6 py-3 font-mono text-[11px] text-[#A1A1AA]">
           <span>
-            {SITE_CONFIG.buildDate ? `Built: ${SITE_CONFIG.buildDate}` : 'Local workspace'}
+            {SITE_CONFIG.buildDate
+              ? `Built: ${SITE_CONFIG.buildDate}`
+              : 'Local workspace'}
           </span>
           <button
             type="button"
-            autoFocus
             onClick={onClose}
             className="cursor-pointer text-[#A6B8A0] transition-colors hover:text-[#F4F4F5]"
           >

@@ -1,9 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import {
-  INSTRUMENT_SERIF_I_METRICS,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import {
   type FlightGeometry,
+  INSTRUMENT_SERIF_I_METRICS,
 } from '@/lib/drone-config';
 
 interface UseFlightGeometryOptions {
@@ -52,11 +58,7 @@ export function useFlightGeometry({
     const logoRect = logo.getBoundingClientRect();
     const glyphRect = glyph.getBoundingClientRect();
 
-    if (
-      heroRect.width === 0 ||
-      logoRect.width === 0 ||
-      glyphRect.width === 0
-    ) {
+    if (heroRect.width === 0 || logoRect.width === 0 || glyphRect.width === 0) {
       return;
     }
 

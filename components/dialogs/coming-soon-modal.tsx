@@ -1,7 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
 import { X } from '@phosphor-icons/react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
 import { ModalDialog } from './modal-dialog';
 
@@ -73,7 +73,6 @@ export function ComingSoonModal({
         <div className="mt-6 border-t border-[#27272A] pt-4">
           <button
             type="button"
-            autoFocus
             onClick={onClose}
             className="inline-flex min-h-[40px] cursor-pointer items-center font-mono text-[12px] uppercase tracking-[0.06em] text-[#A6B8A0] transition-colors hover:text-[#F4F4F5]"
           >

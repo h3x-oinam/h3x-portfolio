@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react';
-import { SITE_CONFIG } from '@/lib/site-config';
-import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { useSound } from '@/components/shared/sound-provider';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 interface ManifestFooterProps {
   onOpenPalette: () => void;
@@ -27,7 +27,6 @@ export function ManifestFooter({
 
     if (reducedMotion || typeof IntersectionObserver === 'undefined') {
       // Mark settled immediately without decorative animation under reduced motion
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActivated(true);
       return;
     }

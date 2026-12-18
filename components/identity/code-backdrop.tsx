@@ -1,12 +1,12 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { SITE_CONFIG } from '@/lib/site-config';
-import {
-  PROJECT_CODE_SNIPPETS,
-  type PortfolioProject,
-} from '@/lib/portfolio-data';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion-tokens';
+import {
+  type PortfolioProject,
+  PROJECT_CODE_SNIPPETS,
+} from '@/lib/portfolio-data';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 interface CodeBackdropProps {
   activeProject: PortfolioProject | null;
@@ -59,7 +59,7 @@ export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
               const isHighlighted = snippet.highlightLines.includes(lineNum);
               return (
                 <li
-                  key={idx}
+                  key={`${lineNum}-${line}`}
                   className="flex items-baseline gap-3.5 whitespace-pre"
                 >
                   <span className="w-5 shrink-0 text-right text-[#A1A1AA]/[0.16] tabular-nums">

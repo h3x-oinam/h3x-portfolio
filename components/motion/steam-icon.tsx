@@ -2,15 +2,15 @@
 
 import { motion } from 'framer-motion';
 import {
+  type NavIconKind,
+  NavigationIcon,
+} from '@/components/navigation/navigation-icon';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
+import {
   MOTION_DURATION,
   MOTION_EASE,
   STEAM_REVEAL,
 } from '@/lib/motion-tokens';
-import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
-import {
-  NavigationIcon,
-  type NavIconKind,
-} from '@/components/navigation/navigation-icon';
 
 interface SteamIconProps {
   kind: NavIconKind;

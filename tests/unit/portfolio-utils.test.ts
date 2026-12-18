@@ -1,21 +1,27 @@
-import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
 import { PROJECTS, WORKSPACE_DIRECTORIES } from '../../lib/portfolio-data';
 import {
+  type CommandItem,
   filterCommandItems,
   getAvailableDemoCount,
   getProjectById,
   getProjectsByDirectory,
   getVisibleDirectories,
   isProjectCardVisible,
-  type CommandItem,
 } from '../../lib/portfolio-utils';
-import { SITE_CONFIG, parseOptionalSiteUrl } from '../../lib/site-config';
+import { parseOptionalSiteUrl, SITE_CONFIG } from '../../lib/site-config';
 
 describe('parseOptionalSiteUrl', () => {
   test('accepts absolute http and https site URLs', () => {
-    assert.equal(parseOptionalSiteUrl('https://h3xoinam.dev')?.origin, 'https://h3xoinam.dev');
-    assert.equal(parseOptionalSiteUrl('http://localhost:3000')?.origin, 'http://localhost:3000');
+    assert.equal(
+      parseOptionalSiteUrl('https://h3xoinam.dev')?.origin,
+      'https://h3xoinam.dev'
+    );
+    assert.equal(
+      parseOptionalSiteUrl('http://localhost:3000')?.origin,
+      'http://localhost:3000'
+    );
   });
 
   test('returns undefined for missing, malformed, or non-web values without throwing', () => {
@@ -102,9 +108,21 @@ describe('portfolio-utils & data integrity', () => {
 
   test('availability helpers filter hidden directories, unready cards, and hidden demo counts', () => {
     const sampleDirs = [
-      { ...WORKSPACE_DIRECTORIES[0], id: 'selected-work' as const, status: 'hidden' as const },
-      { ...WORKSPACE_DIRECTORIES[1], id: 'experiments' as const, status: 'available' as const },
-      { ...WORKSPACE_DIRECTORIES[2], id: 'field-notes' as const, status: 'coming-soon' as const },
+      {
+        ...WORKSPACE_DIRECTORIES[0],
+        id: 'selected-work' as const,
+        status: 'hidden' as const,
+      },
+      {
+        ...WORKSPACE_DIRECTORIES[1],
+        id: 'experiments' as const,
+        status: 'available' as const,
+      },
+      {
+        ...WORKSPACE_DIRECTORIES[2],
+        id: 'field-notes' as const,
+        status: 'coming-soon' as const,
+      },
     ];
     assert.deepEqual(
       getVisibleDirectories(sampleDirs).map((d) => d.id),
@@ -112,9 +130,21 @@ describe('portfolio-utils & data integrity', () => {
     );
 
     const sampleProjects = [
-      { ...PROJECTS[0], publicationStatus: 'available' as const, demoStatus: 'available' as const },
-      { ...PROJECTS[1], publicationStatus: 'hidden' as const, demoStatus: 'available' as const },
-      { ...PROJECTS[2], publicationStatus: 'available' as const, demoStatus: 'coming-soon' as const },
+      {
+        ...PROJECTS[0],
+        publicationStatus: 'available' as const,
+        demoStatus: 'available' as const,
+      },
+      {
+        ...PROJECTS[1],
+        publicationStatus: 'hidden' as const,
+        demoStatus: 'available' as const,
+      },
+      {
+        ...PROJECTS[2],
+        publicationStatus: 'available' as const,
+        demoStatus: 'coming-soon' as const,
+      },
     ];
     assert.equal(isProjectCardVisible(sampleProjects[0]), true);
     assert.equal(isProjectCardVisible(sampleProjects[1]), false);

@@ -1,12 +1,12 @@
-import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
 import {
   HERO_CHOREOGRAPHY,
   MOTION_DURATION,
   MOTION_EASE,
   STEAM_REVEAL,
 } from '../../lib/motion-tokens';
-import { PROJECTS, PROJECT_CODE_SNIPPETS } from '../../lib/portfolio-data';
+import { PROJECT_CODE_SNIPPETS, PROJECTS } from '../../lib/portfolio-data';
 
 describe('motion tokens & context-aware code snippets', () => {
   test('motion durations and travel bounds comply with Quiet Intelligence budgets', () => {

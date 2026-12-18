@@ -1,17 +1,35 @@
-import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = path.join(process.cwd(), 'test-results', 'screenshots');
 const VIDEO_DIR = path.join(process.cwd(), 'test-results', 'recordings');
 
 const TARGET_VIEWPORTS = [
-  { name: 'small-mobile-320x568', width: 320, height: 568, minH1: 24, maxH1: 30 },
+  {
+    name: 'small-mobile-320x568',
+    width: 320,
+    height: 568,
+    minH1: 24,
+    maxH1: 30,
+  },
   { name: 'mobile-390x844', width: 390, height: 844, minH1: 26, maxH1: 32 },
   { name: 'tablet-768x1024', width: 768, height: 1024, minH1: 28, maxH1: 34 },
   { name: 'laptop-1366x768', width: 1366, height: 768, minH1: 30, maxH1: 35 },
-  { name: 'desktop-1920x1080', width: 1920, height: 1080, minH1: 33, maxH1: 38 },
-  { name: 'ultrawide-3440x1440', width: 3440, height: 1440, minH1: 36, maxH1: 41 },
+  {
+    name: 'desktop-1920x1080',
+    width: 1920,
+    height: 1080,
+    minH1: 33,
+    maxH1: 38,
+  },
+  {
+    name: 'ultrawide-3440x1440',
+    width: 3440,
+    height: 1440,
+    minH1: 36,
+    maxH1: 41,
+  },
 ] as const;
 
 test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite', () => {
@@ -26,12 +44,18 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
-    const heading = page.getByRole('heading', { level: 1, name: 'Oliver Oinam' });
+    const heading = page.getByRole('heading', {
+      level: 1,
+      name: 'Oliver Oinam',
+    });
     await expect(heading).toBeVisible();
     await expect(page.getByTestId('identity-droid')).toHaveCount(0);
     const githubLink = page.getByTestId('github-profile-link');
     const portrait = page.getByTestId('github-profile-image');
-    await expect(githubLink).toHaveAttribute('href', 'https://github.com/h3x-oinam');
+    await expect(githubLink).toHaveAttribute(
+      'href',
+      'https://github.com/h3x-oinam'
+    );
     await expect(githubLink).toHaveAttribute('target', '_blank');
     await expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(portrait).toBeVisible();
@@ -60,13 +84,21 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     // Two-column desktop hero: square portrait ~180-200px, far right, flush with workspace cards below
     expect(portraitBox!.width).toBeGreaterThanOrEqual(176);
     expect(portraitBox!.width).toBeLessThanOrEqual(204);
-    expect(Math.abs(portraitBox!.width - portraitBox!.height)).toBeLessThanOrEqual(2);
-    expect(portraitBox!.x).toBeGreaterThan(h1Box!.x + h1Box!.width + 20);
-    expect(portraitBox!.x).toBeGreaterThanOrEqual(bioBox!.x + bioBox!.width - 2);
     expect(
-      Math.abs(portraitBox!.x + portraitBox!.width - (cardBox!.x + cardBox!.width))
+      Math.abs(portraitBox!.width - portraitBox!.height)
+    ).toBeLessThanOrEqual(2);
+    expect(portraitBox!.x).toBeGreaterThan(h1Box!.x + h1Box!.width + 20);
+    expect(portraitBox!.x).toBeGreaterThanOrEqual(
+      bioBox!.x + bioBox!.width - 2
+    );
+    expect(
+      Math.abs(
+        portraitBox!.x + portraitBox!.width - (cardBox!.x + cardBox!.width)
+      )
     ).toBeLessThanOrEqual(6);
-    expect(portraitBox!.y + portraitBox!.height).toBeLessThanOrEqual(navBox!.y + 4);
+    expect(portraitBox!.y + portraitBox!.height).toBeLessThanOrEqual(
+      navBox!.y + 4
+    );
 
     // Ensure no circular crop, border, shadow, or extra glow on the GitHub profile image
     const portraitStyle = await portrait.evaluate((el) => {
@@ -81,11 +113,18 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     expect(portraitStyle.boxShadow).toBe('none');
     expect(portraitStyle.borderTopWidth).toBe('0px');
 
-    await expect(page.getByTestId('ai-brand-symbol')).toHaveAttribute('data-logo-mode', 'loop');
+    await expect(page.getByTestId('ai-brand-symbol')).toHaveAttribute(
+      'data-logo-mode',
+      'loop'
+    );
     await expect(page.getByText('h3xoinam', { exact: true })).toBeVisible();
-    await expect(page.getByText('BUILDER / AI-NATIVE / EXPLORER')).toBeVisible();
     await expect(
-      page.getByText('Building at the intersection of artificial intelligence, technology, design and human curiosity.')
+      page.getByText('BUILDER / AI-NATIVE / EXPLORER')
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        'Building at the intersection of artificial intelligence, technology, design and human curiosity.'
+      )
     ).toBeVisible();
 
     const navLabels = await nav.locator('a, button').allInnerTexts();
@@ -98,13 +137,18 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     ]);
 
     const navGithubLink = nav.getByRole('link', { name: /github/i });
-    await expect(navGithubLink).toHaveAttribute('href', 'https://github.com/h3x-oinam');
+    await expect(navGithubLink).toHaveAttribute(
+      'href',
+      'https://github.com/h3x-oinam'
+    );
     await expect(navGithubLink).toHaveAttribute('target', '_blank');
     await expect(navGithubLink).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(navGithubLink.locator('svg')).toHaveCount(0);
 
     await expect(nav.getByRole('button', { name: /index/i })).toBeVisible();
-    await expect(nav.getByRole('button', { name: /copy email address/i })).toBeVisible();
+    await expect(
+      nav.getByRole('button', { name: /copy email address/i })
+    ).toBeVisible();
     await expect(nav.getByRole('button', { name: /telegram/i })).toBeVisible();
     await expect(nav.getByRole('button', { name: /^x /i })).toBeVisible();
 
@@ -146,8 +190,14 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     const items = [
       { kind: 'index', locator: nav.getByRole('button', { name: /index/i }) },
       { kind: 'github', locator: nav.getByRole('link', { name: /github/i }) },
-      { kind: 'email', locator: nav.getByRole('button', { name: /copy email address/i }) },
-      { kind: 'telegram', locator: nav.getByRole('button', { name: /telegram/i }) },
+      {
+        kind: 'email',
+        locator: nav.getByRole('button', { name: /copy email address/i }),
+      },
+      {
+        kind: 'telegram',
+        locator: nav.getByRole('button', { name: /telegram/i }),
+      },
       { kind: 'x', locator: nav.getByRole('button', { name: /^x /i }) },
     ] as const;
 
@@ -160,7 +210,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     }
 
     // Record idle bounding boxes of all four nav labels
-    const idleBoxes = await Promise.all(items.map((item) => item.locator.boundingBox()));
+    const idleBoxes = await Promise.all(
+      items.map((item) => item.locator.boundingBox())
+    );
 
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i];
@@ -218,16 +270,25 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     // Hover Swarm Orchestrator -> updates source-code backdrop
     const swarmCard = page.getByTestId('experiment-row-swarm-orchestrator');
     await swarmCard.hover();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'swarm-orchestrator');
+    await expect(backdrop).toHaveAttribute(
+      'data-code-context',
+      'swarm-orchestrator'
+    );
 
     // Focus MCP × Skill Runtime -> switches cleanly via keyboard
     const mcpCard = page.getByTestId('experiment-row-mcp-skill-runtime');
     await mcpCard.focus();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'mcp-skill-runtime');
+    await expect(backdrop).toHaveAttribute(
+      'data-code-context',
+      'mcp-skill-runtime'
+    );
 
     // Hover MD Directive Engine -> switches cleanly
     await page.getByTestId('experiment-row-md-directive-engine').hover();
-    await expect(backdrop).toHaveAttribute('data-code-context', 'md-directive-engine');
+    await expect(backdrop).toHaveAttribute(
+      'data-code-context',
+      'md-directive-engine'
+    );
   });
 
   test('opens coming-soon placeholder for Telegram, X, selected-work/, and field-notes/', async ({
@@ -240,13 +301,17 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     const dialog = page.locator('dialog[open]');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText('// INITIALIZATION PENDING')).toBeVisible();
-    await expect(dialog.getByRole('heading', { name: 'Telegram' })).toBeVisible();
+    await expect(
+      dialog.getByRole('heading', { name: 'Telegram' })
+    ).toBeVisible();
     await dialog.getByRole('button', { name: /return to index/i }).click();
     await expect(dialog).toHaveCount(0);
 
     await page.getByRole('button', { name: /selected-work\//i }).click();
     await expect(
-      page.locator('dialog[open]').getByRole('heading', { name: 'selected-work/' })
+      page
+        .locator('dialog[open]')
+        .getByRole('heading', { name: 'selected-work/' })
     ).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
@@ -266,7 +331,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     await page.goto('/');
     await page.getByRole('button', { name: /copy email address/i }).click();
-    await expect(page.getByRole('status')).toContainText('Email copied to clipboard');
+    await expect(page.getByRole('status')).toContainText(
+      'Email copied to clipboard'
+    );
 
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', {
@@ -299,7 +366,10 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     const search = dialog.getByRole('combobox', { name: /filter workspace/i });
     await expect(search).toBeFocused();
-    await expect(search).toHaveAttribute('aria-controls', 'command-palette-listbox');
+    await expect(search).toHaveAttribute(
+      'aria-controls',
+      'command-palette-listbox'
+    );
     await expect(search).toHaveAttribute(
       'aria-activedescendant',
       'palette-option-project-swarm-orchestrator'
@@ -307,14 +377,15 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     // Tabbing onto Close and pressing Enter must close cleanly without executing first option
     await page.keyboard.press('Tab');
-    const closeBtn = dialog.getByRole('button', { name: /close command palette/i });
+    const closeBtn = dialog.getByRole('button', {
+      name: /close command palette/i,
+    });
     await expect(closeBtn).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
-    await expect(page.getByTestId('experiment-row-swarm-orchestrator')).toHaveAttribute(
-      'data-preview-active',
-      'false'
-    );
+    await expect(
+      page.getByTestId('experiment-row-swarm-orchestrator')
+    ).toHaveAttribute('data-preview-active', 'false');
 
     // Ctrl+K reset test: type a query, close via Ctrl+K, reopen cleanly with empty query
     await page.keyboard.press('Control+k');
@@ -339,7 +410,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     const lastOption = dialog.getByRole('option').last();
     await expect(lastOption).toHaveAttribute('aria-selected', 'true');
     const scrollCheck = await dialog.evaluate((el) => {
-      const scroller = el.querySelector('.overflow-y-auto') as HTMLElement | null;
+      const scroller = el.querySelector(
+        '.overflow-y-auto'
+      ) as HTMLElement | null;
       const options = el.querySelectorAll('[role="option"]');
       const last = options[options.length - 1] as HTMLElement | undefined;
       if (!scroller || !last) return false;
@@ -350,7 +423,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     expect(scrollCheck).toBe(true);
 
     // Pressing Enter while focused on a specific option button executes THAT option, not index 0
-    const changelogOption = dialog.getByRole('option', { name: /view changelog/i });
+    const changelogOption = dialog.getByRole('option', {
+      name: /view changelog/i,
+    });
     await changelogOption.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('dialog[open]')).toHaveCount(1);
@@ -368,7 +443,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await reopenedSearch.fill('inspect workspace');
     await page.keyboard.press('Enter');
     await expect(
-      page.locator('dialog[open]').getByRole('heading', { name: /architecture & design system/i })
+      page
+        .locator('dialog[open]')
+        .getByRole('heading', { name: /architecture & design system/i })
     ).toBeVisible();
 
     await page.keyboard.press('Escape');
@@ -390,10 +467,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     for (const id of cardIds) {
       const card = page.getByTestId(`experiment-row-${id}`);
       await expect(card).toBeVisible();
-      await expect(page.getByTestId(`experiment-graphic-${id}`)).toHaveAttribute(
-        'data-graphic-mode',
-        'loop'
-      );
+      await expect(
+        page.getByTestId(`experiment-graphic-${id}`)
+      ).toHaveAttribute('data-graphic-mode', 'loop');
 
       // Verify compact inline sizing (never opens a large dialog box)
       const box = await card.boundingBox();
@@ -403,11 +479,12 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       await card.click();
       await expect(page.locator('dialog[open]')).toHaveCount(0);
       await expect(card).toHaveAttribute('data-preview-active', 'true');
-      await expect(page.getByTestId(`experiment-graphic-${id}`)).toHaveAttribute(
-        'data-graphic-active',
-        'true'
+      await expect(
+        page.getByTestId(`experiment-graphic-${id}`)
+      ).toHaveAttribute('data-graphic-active', 'true');
+      await expect(page.getByTestId('experiments-active-label')).toContainText(
+        id
       );
-      await expect(page.getByTestId('experiments-active-label')).toContainText(id);
     }
 
     // Selecting an experiment from Command Palette focuses inline card without opening a modal
@@ -419,7 +496,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       .fill('mcp');
     await page.keyboard.press('Enter');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
-    await expect(page.getByTestId('experiment-row-mcp-skill-runtime')).toBeFocused();
+    await expect(
+      page.getByTestId('experiment-row-mcp-skill-runtime')
+    ).toBeFocused();
   });
 
   test('audio preference persists in localStorage and Changelog dialog opens cleanly', async ({
@@ -443,7 +522,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     await page.getByRole('button', { name: 'Changelog' }).click();
     const dialog = page.locator('dialog[open]');
-    await expect(dialog.getByRole('heading', { name: 'Changelog' })).toBeVisible();
+    await expect(
+      dialog.getByRole('heading', { name: 'Changelog' })
+    ).toBeVisible();
     await expect(dialog.getByText('v0.2.0')).toBeVisible();
     await page.keyboard.press('Escape');
   });
@@ -496,7 +577,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     // True 200% browser-zoom equivalent (683x384 CSS viewport = 1366x768 at 200% zoom)
     await page.setViewportSize({ width: 683, height: 384 });
     const hasOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth
     );
     expect(hasOverflow).toBe(false);
 
@@ -554,9 +637,10 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
         };
       });
 
-      expect(metrics.scrollWidth, `No horizontal overflow at ${vp.name}`).toBeLessThanOrEqual(
-        metrics.clientWidth
-      );
+      expect(
+        metrics.scrollWidth,
+        `No horizontal overflow at ${vp.name}`
+      ).toBeLessThanOrEqual(metrics.clientWidth);
       expect(
         metrics.h1Size,
         `Restrained H1 size at ${vp.name} (${metrics.h1Size}px)`
@@ -660,7 +744,10 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await page.goto('/');
 
     const hero = page.getByTestId('hero-assembly');
-    const heading = page.getByRole('heading', { level: 1, name: 'Oliver Oinam' });
+    const heading = page.getByRole('heading', {
+      level: 1,
+      name: 'Oliver Oinam',
+    });
 
     // 1. Concealed before activation (after 400ms hero settle, before 750ms drone launch)
     await page.evaluate(() => document.fonts.ready);
@@ -701,7 +788,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     // Neural logo row (z-20) must sit in hero stacking context above drone-flight-layer (z-10)
     const stackingValid = await page.evaluate(() => {
       const heroEl = document.querySelector('[data-testid="hero-assembly"]');
-      const flightEl = document.querySelector('[data-testid="drone-flight-layer"]');
+      const flightEl = document.querySelector(
+        '[data-testid="drone-flight-layer"]'
+      );
       const logoBtnEl = document.querySelector(
         'button[aria-label="Replay autonomous assembly animation"]'
       );
@@ -719,7 +808,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       }
       const logoZ = Number(window.getComputedStyle(logoRow).zIndex);
       const flightZ = Number(window.getComputedStyle(flightEl).zIndex);
-      return Number.isFinite(logoZ) && Number.isFinite(flightZ) && logoZ > flightZ;
+      return (
+        Number.isFinite(logoZ) && Number.isFinite(flightZ) && logoZ > flightZ
+      );
     });
     expect(stackingValid).toBe(true);
 
@@ -744,7 +835,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     page,
   }) => {
     await page.addInitScript(() => {
-      (window as unknown as { __H3X_OINAM_IDLE_MS__?: number }).__H3X_OINAM_IDLE_MS__ = 3200;
+      (
+        window as unknown as { __H3X_OINAM_IDLE_MS__?: number }
+      ).__H3X_OINAM_IDLE_MS__ = 3200;
     });
 
     await page.setViewportSize({ width: 1366, height: 768 });
@@ -812,9 +905,13 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       name: /replay autonomous assembly animation/i,
     });
     await logoBtn.click();
-    await expect(hero).toHaveAttribute('data-drone-phase', /OUTBOUND|HOVERING/, {
-      timeout: 2000,
-    });
+    await expect(hero).toHaveAttribute(
+      'data-drone-phase',
+      /OUTBOUND|HOVERING/,
+      {
+        timeout: 2000,
+      }
+    );
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, 'project-i-drone-midflight-1366x768.png'),
       fullPage: false,
@@ -923,7 +1020,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     // Tabbing multiple times stays strictly inside the fallback dialog
     for (let i = 0; i < 4; i += 1) {
       await page.keyboard.press('Tab');
-      const inside = await dialog.evaluate((el) => el.contains(document.activeElement));
+      const inside = await dialog.evaluate((el) =>
+        el.contains(document.activeElement)
+      );
       expect(inside).toBe(true);
     }
 
