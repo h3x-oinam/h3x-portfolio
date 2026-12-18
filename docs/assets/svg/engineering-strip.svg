@@ -1,105 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="248" viewBox="0 0 640 248" role="img" aria-labelledby="title desc">
-  <title id="title">H3X Oinam Seven-Stage Engineering Pipeline</title>
-  <desc id="desc">Two-row workflow diagram. Row 1: 01 Intent, 02 Orchestrate, 03 Build, 04 Verify. Row 2: 05 Review, 06 Authorize (Owner gate), 07 Ship.</desc>
-  <style>
-    .bg { fill: #F4F4F5; stroke: #D4D4D8; }
-    .rule { stroke: #D4D4D8; }
-    .kicker { fill: #3F523A; }
-    .idx { fill: #3F3F46; }
-    .title { fill: #18181B; }
-    .icon { fill: none; stroke: #3F523A; stroke-width: 2.2; stroke-linecap: square; stroke-linejoin: miter; }
-    .dot { fill: #3F523A; stroke: none; }
-    .arrow { fill: none; stroke: #A1A1AA; stroke-width: 1.8; stroke-linecap: square; stroke-linejoin: miter; }
-    .gate { fill: #E4E4E7; fill-opacity: 0.65; stroke: #3F523A; stroke-width: 1.5; }
-    .gate-pill { fill: #3F523A; }
-    .gate-txt { fill: #F4F4F5; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #09090B; stroke: #343A34; }
-      .rule { stroke: #343A34; }
-      .kicker { fill: #A6B8A0; }
-      .idx { fill: #A1A1AA; }
-      .title { fill: #F4F4F5; }
-      .icon { stroke: #A6B8A0; }
-      .dot { fill: #A6B8A0; }
-      .arrow { stroke: #52525B; }
-      .gate { fill: #141618; fill-opacity: 1; stroke: #A6B8A0; }
-      .gate-pill { fill: #A6B8A0; }
-      .gate-txt { fill: #09090B; }
-    }
-  </style>
-
-  <rect class="bg" x="0.5" y="0.5" width="639" height="247" stroke-width="1" />
-  <text class="kicker" x="20" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.6">ENGINEERING RELEASE PIPELINE</text>
-  <text class="idx" x="620" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" text-anchor="end">OWNER-GATED</text>
-  <path class="rule" d="M20 33 H620" stroke-width="1" />
-
-  <!-- Row 1 arrows: centers 86, 242, 398, 554 -->
-  <path class="arrow" d="M118 76 H208 m-5 -4 5 4 -5 4" />
-  <path class="arrow" d="M274 76 H364 m-5 -4 5 4 -5 4" />
-  <path class="arrow" d="M430 76 H520 m-5 -4 5 4 -5 4" />
-
-  <!-- 01 Intent -->
-  <text class="idx" x="86" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">01</text>
-  <g transform="translate(86 76)">
-    <circle class="icon" cx="0" cy="0" r="13" />
-    <circle class="icon" cx="0" cy="0" r="6" />
-    <circle class="dot" cx="0" cy="0" r="2" />
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="168" viewBox="0 0 640 168" role="img" aria-labelledby="title desc">
+  <title id="title">Engineering workflow</title>
+  <desc id="desc">Seven numbered stages in sequence: Intent, Orchestrate, Build, Verify, Review, Authorize with mandatory owner approval, and Ship. The second row reads from right to left, following the connector from Verify to Review.</desc>
+  <rect width="640" height="168" fill="#09090B" />
+  <g stroke="#7C877B" fill="none" stroke-width="1.15" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M132 34H182m-5-4 5 4-5 4" />
+    <path d="M294 34H344m-5-4 5 4-5 4" />
+    <path d="M456 34H506m-5-4 5 4-5 4" />
+    <path d="M583 34H608V105H583m5-4-5 4 5 4" />
+    <path d="M468 105H416m5-4-5 4 5 4" />
+    <path d="M225 105H173m5-4-5 4 5 4" />
   </g>
-  <text class="title" x="86" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Intent</text>
-
-  <!-- 02 Orchestrate -->
-  <text class="idx" x="242" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">02</text>
-  <g transform="translate(242 76)">
-    <path class="icon" d="M0 -13 L13 0 L0 13 L-13 0 Z M0 -13 V13 M-13 0 H13" />
-    <circle class="dot" cx="0" cy="0" r="2.6" />
+  <g transform="translate(76 34)">
+    <text y="-18" fill="#A1A1AA" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="0.6" text-anchor="middle">01</text>
+    <g stroke="#A6B8A0" fill="none" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">
+      <circle r="10" />
+      <circle r="5.2" />
+      <circle r="1.2" />
+    </g>
+    <text y="29" fill="#E4E4E7" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500" text-anchor="middle">Intent</text>
   </g>
-  <text class="title" x="242" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Orchestrate</text>
-
-  <!-- 03 Build -->
-  <text class="idx" x="398" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">03</text>
-  <g transform="translate(398 76)">
-    <path class="icon" d="M-6 -9.5 L-15 0 L-6 9.5 M6 -9.5 L15 0 L6 9.5 M3 -12 L-3 12" />
+  <g transform="translate(238 34)">
+    <text y="-18" fill="#A1A1AA" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="0.6" text-anchor="middle">02</text>
+    <g stroke="#A6B8A0" fill="none" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M0-11 11 0 0 11-11 0Z M0-11V11M-11 0H11" />
+    </g>
+    <text y="29" fill="#E4E4E7" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500" text-anchor="middle">Orchestrate</text>
   </g>
-  <text class="title" x="398" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Build</text>
-
-  <!-- 04 Verify -->
-  <text class="idx" x="554" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">04</text>
-  <g transform="translate(554 76)">
-    <rect class="icon" x="-12" y="-12" width="24" height="24" />
-    <path class="icon" d="M-5.5 0 L-1.2 4.2 L6.8 -5" />
+  <g transform="translate(400 34)">
+    <text y="-18" fill="#A1A1AA" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="0.6" text-anchor="middle">03</text>
+    <g stroke="#A6B8A0" fill="none" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M-5-7-12 0-5 7M5-7 12 0 5 7M3-10-3 10" />
+    </g>
+    <text y="29" fill="#E4E4E7" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500" text-anchor="middle">Build</text>
   </g>
-  <text class="title" x="554" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Verify</text>
-
-  <!-- Row 1 to Row 2 divider/step link -->
-  <path class="rule" d="M20 132 H620" stroke-width="1" />
-
-  <!-- Row 2 arrows: centers 146, 320, 494 -->
-  <path class="arrow" d="M180 176 H282 m-5 -4 5 4 -5 4" />
-  <path class="arrow" d="M358 176 H460 m-5 -4 5 4 -5 4" />
-
-  <!-- 05 Review -->
-  <text class="idx" x="146" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">05</text>
-  <g transform="translate(146 176)">
-    <circle class="icon" cx="-2" cy="-2" r="10" />
-    <path class="icon" d="M5 5 L13 13 M-6.5 -2 H2.5 M-2 -6.5 V2.5" />
+  <g transform="translate(562 34)">
+    <text y="-18" fill="#A1A1AA" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="0.6" text-anchor="middle">04</text>
+    <g stroke="#A6B8A0" fill="none" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="-10" y="-10" width="20" height="20" />
+      <path d="m-5 0 4 4 7-8" />
+    </g>
+    <text y="29" fill="#E4E4E7" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500" text-anchor="middle">Verify</text>
   </g>
-  <text class="title" x="146" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Review</text>
-
-  <!-- 06 Authorize (Owner Gate) -->
-  <rect class="gate" x="286" y="143" width="68" height="54" />
-  <g transform="translate(320 170)">
-    <rect class="icon" x="-9.5" y="-1" width="19" height="13" />
-    <path class="icon" d="M-5 -1 V-6 A5 5 0 0 1 5 -6 V-1" />
-    <circle class="dot" cx="0" cy="5.5" r="1.9" />
+  <g transform="translate(562 105)">
+    <text y="-18" fill="#A1A1AA" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="0.6" text-anchor="middle">05</text>
+    <g stroke="#A6B8A0" fill="none" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">
+      <circle cx="-2" cy="-2" r="8" />
+      <path d="m4 4 7 7M-6-2H2M-2-6V2" />
+    </g>
+    <text y="29" fill="#E4E4E7" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500" text-anchor="middle">Review</text>
   </g>
-  <text class="title" x="320" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Authorize</text>
-  <rect class="gate-pill" x="278" y="224" width="84" height="17" />
-  <text class="gate-txt" x="320" y="236.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" text-anchor="middle">OWNER GATE</text>
-
-  <!-- 07 Ship -->
-  <text class="idx" x="494" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">07</text>
-  <g transform="translate(494 176)">
-    <path class="icon" d="M0 -13 L10.5 -2.5 H5 V10 H-5 V-2.5 H-10.5 Z M-10.5 14.5 H10.5" />
+  <g transform="translate(319 105)">
+    <text y="-18" fill="#A1A1AA" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="0.6" text-anchor="middle">06</text>
+    <g stroke="#A6B8A0" fill="none" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M-5-2V-6a5 5 0 0 1 10 0v4" />
+      <rect x="-8" y="-2" width="16" height="13" />
+      <path d="M0 3v3" />
+    </g>
+    <text y="29" fill="#A6B8A0" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500" text-anchor="middle">Authorize</text>
+    <text y="46" fill="#A6B8A0" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" text-anchor="middle">Owner approval</text>
   </g>
-  <text class="title" x="494" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" text-anchor="middle">Ship</text>
+  <g transform="translate(76 105)">
+    <text y="-18" fill="#A1A1AA" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="0.6" text-anchor="middle">07</text>
+    <g stroke="#A6B8A0" fill="none" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M0-11 10-1H4V9H-4V-1H-10Z M-8 12H8" />
+    </g>
+    <text y="29" fill="#E4E4E7" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" font-weight="500" text-anchor="middle">Ship</text>
+  </g>
 </svg>
