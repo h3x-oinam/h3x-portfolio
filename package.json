@@ -1,6 +1,6 @@
 {
   "name": "h3x-oinam",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "license": "MIT",
   "description": "An AI-native developer portfolio built with Next.js, blending Terminal Editorial minimalism, Quiet Intelligence motion, and static-first engineering.",

@@ -79,7 +79,11 @@ describe('portfolio-utils & data integrity', () => {
     }
   });
 
-  test('github identity and social channels remain honest without fabricated handles', () => {
+  test('github identity, verified contact, and social channels remain honest without fabricated handles', () => {
+    assert.equal(SITE_CONFIG.name, 'H3X Oinam');
+    assert.equal(SITE_CONFIG.heroName, 'Oliver Oinam');
+    assert.equal(SITE_CONFIG.email.address, 'oinam.labs@gmail.com');
+    assert.equal(SITE_CONFIG.email.ownerVerified, true);
     assert.equal(SITE_CONFIG.github.label, 'GITHUB');
     assert.equal(SITE_CONFIG.github.href, 'https://github.com/h3x-oinam');
     assert.equal(SITE_CONFIG.github.handle, '@h3x-oinam');
