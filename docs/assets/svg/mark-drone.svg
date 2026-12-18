@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="22" viewBox="0 0 26 16" fill="none" aria-hidden="true">
+  <style>
+    .p { stroke: #3F523A; }
+    .m { stroke: #52525B; }
+    .c { fill: #18181B; }
+    @media (prefers-color-scheme: dark) {
+      .p { stroke: #A6B8A0; }
+      .m { stroke: #A1A1AA; }
+      .c { fill: #F4F4F5; }
+    }
+  </style>
+  <path class="m" d="M3.2 8 H8.2 M17.8 8 H22.8" stroke-width="1.4" stroke-linecap="square"/>
+  <path class="p" d="M1.2 4.8 H6.2 M19.8 4.8 H24.8" stroke-width="1.6" stroke-linecap="square"/>
+  <path class="p" d="M8.2 7.8 L13 4.2 L17.8 7.8 L16 11.4 H10 L8.2 7.8 Z" stroke-width="1.55" stroke-linejoin="miter"/>
+  <circle class="c" cx="13" cy="8" r="1.45"/>
+</svg>

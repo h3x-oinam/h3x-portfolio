@@ -3,12 +3,12 @@
     <img src="./docs/assets/banner-editorial.webp" alt="H3X Oinam: Builder, AI-Native, Explorer" width="100%" />
   </a>
 
-  <p>Personal portfolio and experimental AI-native engineering workspace of H3X Oinam.</p>
+  <p>Independent builder exploring artificial intelligence, software architecture and calm editorial systems.</p>
 
   <p>
-    <a href="#whoami"><img src="./docs/assets/svg/badge-portfolio.svg" alt="Portfolio Source" height="28" /></a>&nbsp;
-    <a href="#engineering"><img src="./docs/assets/svg/badge-static.svg" alt="Static-First" height="28" /></a>&nbsp;
-    <a href="#license"><img src="./docs/assets/svg/badge-mit.svg" alt="MIT License" height="28" /></a>
+    <a href="#whoami"><img src="./docs/assets/svg/badge-portfolio.svg" alt="Portfolio Source" height="32" /></a>&nbsp;
+    <a href="#engineering"><img src="./docs/assets/svg/badge-static.svg" alt="Static-First" height="32" /></a>&nbsp;
+    <a href="#license"><img src="./docs/assets/svg/badge-mit.svg" alt="MIT License" height="32" /></a>
   </p>
 
   <p>
@@ -19,30 +19,23 @@
     <a href="#engineering">Engineering</a> &middot;
     <a href="#quick-start">Resources</a>
   </p>
-
-  <img src="./docs/assets/svg/divider.svg" alt="" width="100%" />
 </div>
 
 <a id="whoami"></a>
 
 ## <img src="./docs/assets/svg/icon-terminal.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;01 / Identity
 
-<table width="100%">
-  <tr>
-    <td align="center">
-      <p>
-        <a href="https://github.com/h3x-oinam">
-          <img src="./public/assets/github-profile.gif" width="216" height="216" alt="Monochrome animated pixel-art portrait of H3X Oinam coding in a rainy cafe" />
-        </a>
-      </p>
-      <h3>H3X Oinam</h3>
-      <p><code>BUILDER / AI-NATIVE / EXPLORER</code></p>
-      <p><strong>Builder. Experimenter. Thinker.</strong> Independent software architect building AI-native interfaces, calm developer tooling, and interdisciplinary design systems.</p>
-      <p><code>h3x-oinam/h3x-oinam</code> serves both as my GitHub profile home and the static-first source repository powering the H3X Oinam personal portfolio.</p>
-      <p><a href="https://github.com/h3x-oinam">@h3x-oinam</a> &middot; <a href="./public/assets/github-profile.jpg">Static portrait (JPEG)</a></p>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <p>
+    <a href="https://github.com/h3x-oinam">
+      <img src="./public/assets/github-profile.gif" width="212" height="212" alt="Monochrome animated pixel-art portrait of H3X Oinam coding in a rainy cafe" />
+    </a>
+  </p>
+  <h3>H3X Oinam</h3>
+  <p><code>BUILDER / AI-NATIVE / EXPLORER</code></p>
+  <p><strong>Builder. Experimenter. Thinker.</strong> Independent software architect building AI-native interfaces, calm developer tooling and interdisciplinary design systems.</p>
+  <p><a href="https://github.com/h3x-oinam">GitHub (@h3x-oinam)</a> &middot; <a href="./public/assets/github-profile.jpg">Static portrait (JPEG)</a></p>
+</div>
 
 <a id="workspace"></a>
 
@@ -50,72 +43,67 @@
 
 **Terminal Noir. Quiet Intelligence. Intentional minimalism.**
 
-A static-first Next.js 16 portfolio balancing editorial serif identity with subtle reactive code textures across desktop and mobile viewports.
+A static-first Next.js 16 portfolio pairing editorial serif typography with reactive source-code textures across desktop and mobile viewports.
 
 <a href="./docs/assets/laptop-and-mobile.webp">
   <img src="./docs/assets/laptop-and-mobile.webp" alt="H3X Oinam desktop and mobile responsive portfolio showcase" width="100%" />
 </a>
 
-<p align="center"><sub>ONE VISUAL IDENTITY &nbsp;/&nbsp; DESKTOP TO MOBILE</sub></p>
-
 <a id="experiments"></a>
 
 ## <img src="./docs/assets/svg/icon-lattice.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;03 / Experiments
 
-<a href="./docs/assets/experiments.webp">
-  <img src="./docs/assets/experiments.webp" alt="Workspace experiments directory featuring Swarm Orchestrator, MCP x Skill Runtime, and MD Directive Engine" width="100%" />
-</a>
-
 <p>
-  <img src="./docs/assets/svg/plaque-swarm.svg" width="44" height="44" align="left" alt="" />
-  <strong>&nbsp;SWARM ORCHESTRATOR</strong> &nbsp;<code>01 / CONCEPT</code><br />
-  &nbsp;Coordinated agent intelligence across isolated worktrees and shared boards.<br clear="left" />
+  <img src="./docs/assets/svg/mark-swarm.svg" width="40" height="40" align="left" alt="" />
+  <strong>&nbsp;Swarm Orchestrator</strong><br />
+  &nbsp;Coordinated autonomous agents working across isolated worktrees and shared boards.<br clear="left" />
 </p>
 
 <p>
-  <img src="./docs/assets/svg/plaque-mcp.svg" width="44" height="44" align="left" alt="" />
-  <strong>&nbsp;MCP &times; SKILL RUNTIME</strong> &nbsp;<code>02 / CONCEPT</code><br />
-  &nbsp;Progressive capability discovery bound cleanly to structured tool schemas.<br clear="left" />
+  <img src="./docs/assets/svg/mark-mcp.svg" width="40" height="40" align="left" alt="" />
+  <strong>&nbsp;MCP &times; Skill Runtime</strong><br />
+  &nbsp;Progressive skill discovery bound cleanly to structured JSON-RPC tool schemas.<br clear="left" />
 </p>
 
 <p>
-  <img src="./docs/assets/svg/plaque-directives.svg" width="44" height="44" align="left" alt="" />
-  <strong>&nbsp;MD DIRECTIVE ENGINE</strong> &nbsp;<code>03 / CONCEPT</code><br />
-  &nbsp;Layered instruction compilation across <code>AGENTS.md</code>, skills, and hooks.<br clear="left" />
+  <img src="./docs/assets/svg/mark-directives.svg" width="40" height="40" align="left" alt="" />
+  <strong>&nbsp;MD Directive Engine</strong><br />
+  &nbsp;Layered instruction compilation across <code>AGENTS.md</code>, skills and checks.<br clear="left" />
 </p>
 
-<p><sub>Concept studies embedded inside <code>$ ls ./workspace/experiments</code>, not claims of deployed multi-agent production backends. Selected work and field notes remain honestly gated until published.</sub></p>
+These are interactive concept explorations embedded inside `$ ls ./workspace/experiments`, not claims of deployed multi-agent production backends. Selected work and field notes remain gated until published.
 
 <a id="interactions"></a>
 
 ## <img src="./docs/assets/svg/icon-drone.svg" width="26" height="16" align="absmiddle" alt="" /> &nbsp;04 / Quiet Intelligence
 
-<table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <p><img src="./docs/assets/svg/plaque-drone.svg" width="36" height="36" alt="" /></p>
-      <p><strong>AUTONOMOUS DOT DELIVERY</strong><br />Identity in motion: concealed micro-drone completes the wordmark on load or replay.</p>
-    </td>
-    <td width="50%" valign="top">
-      <p><img src="./docs/assets/svg/plaque-steam.svg" width="36" height="36" alt="" /></p>
-      <p><strong>STEAM REVEAL</strong><br />Ambient navigation: looping iconography with settled hover states and zero layout shift.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p><img src="./docs/assets/svg/plaque-terminal.svg" width="36" height="36" alt="" /></p>
-      <p><strong>COMMAND INDEX</strong><br />Keyboard-first control via <code>Cmd/Ctrl+K</code> with trapped focus and opt-in audio.</p>
-    </td>
-    <td width="50%" valign="top">
-      <p><img src="./docs/assets/svg/plaque-lattice.svg" width="36" height="36" alt="" /></p>
-      <p><strong>REACTIVE WORKSPACE</strong><br />Context-aware backdrop code and reduced-motion <code>&lt;picture&gt;</code> switching in-app.</p>
-    </td>
-  </tr>
-</table>
+<p>
+  <img src="./docs/assets/svg/mark-drone.svg" width="34" height="22" align="left" alt="" />
+  <strong>&nbsp;Autonomous Dot Delivery</strong><br />
+  &nbsp;Signature identity brought to life as a concealed micro-drone delivers the lowercase <code>i</code> dot.<br clear="left" />
+</p>
 
 <p>
-  <a href="./.agents/skills/h3x-engineering/SKILL.md"><img src="./docs/assets/svg/badge-a11y.svg" alt="WCAG 2.2 AA design target" height="28" align="absmiddle" /></a> &nbsp;
-  Built for keyboard parity, reduced-motion media fallback, and verified AA contrast inside the Next.js portfolio.
+  <img src="./docs/assets/svg/mark-steam.svg" width="32" height="32" align="left" alt="" />
+  <strong>&nbsp;Steam Reveal</strong><br />
+  &nbsp;Ambient navigation iconography with settled hover states and zero layout shift.<br clear="left" />
+</p>
+
+<p>
+  <img src="./docs/assets/svg/mark-terminal.svg" width="32" height="32" align="left" alt="" />
+  <strong>&nbsp;Command Index</strong><br />
+  &nbsp;Keyboard-first exploration via <code>Cmd/Ctrl+K</code> with trapped focus and opt-in audio.<br clear="left" />
+</p>
+
+<p>
+  <img src="./docs/assets/svg/mark-lattice.svg" width="32" height="32" align="left" alt="" />
+  <strong>&nbsp;Reactive Workspace</strong><br />
+  &nbsp;Context-aware backdrop code paired with reduced-motion <code>&lt;picture&gt;</code> switching in-app.<br clear="left" />
+</p>
+
+<p>
+  <a href="./.agents/skills/h3x-engineering/SKILL.md"><img src="./docs/assets/svg/badge-a11y.svg" alt="WCAG 2.2 AA design target" height="32" align="absmiddle" /></a>&nbsp;&nbsp;
+  Built for keyboard parity, reduced-motion media fallback and high-contrast legibility inside the Next.js portfolio.
 </p>
 
 <a id="engineering"></a>
@@ -125,36 +113,34 @@ A static-first Next.js 16 portfolio balancing editorial serif identity with subt
 **Human-directed. Skill-guided. Evidence-driven.**
 
 <a href="./.agents/skills/h3x-engineering/SKILL.md">
-  <img src="./docs/assets/svg/engineering-strip.svg" alt="Seven-stage workflow: 01 Intent, 02 Orchestrate, 03 Build, 04 Verify, 05 Review, 06 Authorize (Owner gate), 07 Ship" width="100%" />
+  <img src="./docs/assets/svg/engineering-strip.svg" alt="Seven-stage workflow: 01 Intent, 02 Orchestrate, 03 Build, 04 Verify, 05 Review, 06 Authorize (Owner gate), and 07 Ship" width="100%" />
 </a>
 
-Engineering workflows run at development time using consolidated skills, automated unit and Chromium E2E gates, and Greptile PR review, while production deploys remain strictly static-first and gated by explicit owner authorization.
+**Pipeline:** `01 Intent` -> `02 Orchestrate` -> `03 Build` -> `04 Verify` -> `05 Review` -> **`06 Authorize (Owner gate)`** -> `07 Ship`
+
+Engineering automation runs during development through consolidated skills, unit and Chromium E2E checks, and Greptile PR review, while production deployments remain static-first and gated by explicit owner authorization.
 
 [Engineering skill](./.agents/skills/h3x-engineering/SKILL.md) &middot; [Agent contract](./AGENTS.md)
 
 <details>
 <summary>Methodology, CI &amp; review references</summary>
 
-- [Matt Pocock Skills](https://github.com/mattpocock/skills): specification, module design, and test-first decomposition.
-- [Cursor Pstack](https://github.com/cursor/plugins/tree/main/pstack/skills): subtraction, diagnosis, and [eval discipline](https://github.com/cursor/plugins/blob/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack/skills/poteto-mode/playbooks/eval.md).
+- [Matt Pocock Skills](https://github.com/mattpocock/skills): specification, module design and test-first decomposition.
+- [Cursor Pstack](https://github.com/cursor/plugins/tree/main/pstack/skills): subtraction, diagnosis and [eval discipline](https://github.com/cursor/plugins/blob/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack/skills/poteto-mode/playbooks/eval.md).
 - Automation configs: [GitHub Actions CI](./.github/workflows/ci.yml) &middot; [Playwright E2E config](./playwright.config.ts).
 
 </details>
-
-<div align="center">
-  <img src="./docs/assets/svg/divider.svg" alt="" width="100%" />
-</div>
 
 <a id="quick-start"></a>
 
 ## <img src="./docs/assets/svg/icon-terminal.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;06 / Developer Resources
 
 <p align="center">
-  <a href="https://nextjs.org"><img src="./docs/assets/svg/badge-nextjs.svg" alt="Next.js 16.5" height="28" /></a>&nbsp;
-  <a href="https://react.dev"><img src="./docs/assets/svg/badge-react.svg" alt="React 19" height="28" /></a>&nbsp;
-  <a href="https://www.typescriptlang.org"><img src="./docs/assets/svg/badge-typescript.svg" alt="TypeScript" height="28" /></a>&nbsp;
-  <a href="https://tailwindcss.com"><img src="./docs/assets/svg/badge-tailwind.svg" alt="Tailwind CSS v4" height="28" /></a>&nbsp;
-  <a href="https://bun.sh"><img src="./docs/assets/svg/badge-bun.svg" alt="Bun 1.3" height="28" /></a>
+  <a href="https://nextjs.org"><img src="./docs/assets/svg/badge-nextjs.svg" alt="Next.js" height="32" /></a>&nbsp;
+  <a href="https://react.dev"><img src="./docs/assets/svg/badge-react.svg" alt="React" height="32" /></a>&nbsp;
+  <a href="https://www.typescriptlang.org"><img src="./docs/assets/svg/badge-typescript.svg" alt="TypeScript" height="32" /></a>&nbsp;
+  <a href="https://tailwindcss.com"><img src="./docs/assets/svg/badge-tailwind.svg" alt="Tailwind CSS" height="32" /></a>&nbsp;
+  <a href="https://bun.sh"><img src="./docs/assets/svg/badge-bun.svg" alt="Bun" height="32" /></a>
 </p>
 
 ### Quick start
@@ -179,14 +165,14 @@ bunx playwright install chromium
 bun run test:e2e -- --workers=2
 ```
 
-Runs `tsc --noEmit`, ESLint, Bun unit tests, production `next build`, and Chromium Playwright specs. On Linux CI or headless hosts, run `bunx playwright install --with-deps chromium` first.
+Runs `tsc --noEmit`, ESLint, Bun unit tests, production `next build` and Chromium Playwright specs. On Linux CI or headless hosts, run `bunx playwright install --with-deps chromium` first.
 
 </details>
 
 <a id="customize"></a>
 
 <details>
-<summary>Customization, architecture &amp; source gallery</summary>
+<summary>Architecture, customization &amp; visual gallery</summary>
 
 | Responsibility | Source |
 | :--- | :--- |
@@ -197,7 +183,7 @@ Runs `tsc --noEmit`, ESLint, Bun unit tests, production `next build`, and Chromi
 | Motion durations &amp; snippets | [`lib/motion-tokens.ts`](./lib/motion-tokens.ts) |
 | Hero portrait (animated &amp; static) | [`github-profile.gif`](./public/assets/github-profile.gif) &middot; [`github-profile.jpg`](./public/assets/github-profile.jpg) |
 | Engineering rules &amp; workflow | [`AGENTS.md`](./AGENTS.md) &middot; [`SKILL.md`](./.agents/skills/h3x-engineering/SKILL.md) |
-| Original portfolio artwork | [Grid banner](./docs/assets/banner.webp) &middot; [Hero crop](./docs/assets/hero-interface.webp) &middot; [Experiments crop](./docs/assets/experiments-interface.webp) &middot; [Original footer](./docs/assets/footer.webp) &middot; [Footer crop](./docs/assets/footer-interface.webp) |
+| Original portfolio artwork | [Experiments visual](./docs/assets/experiments.webp) &middot; [Grid banner](./docs/assets/banner.webp) &middot; [Hero crop](./docs/assets/hero-interface.webp) &middot; [Experiments crop](./docs/assets/experiments-interface.webp) &middot; [Original footer](./docs/assets/footer.webp) &middot; [Footer crop](./docs/assets/footer-interface.webp) |
 
 </details>
 
@@ -221,8 +207,6 @@ Built on the H3X Oinam portfolio workspace by @h3x-oinam (https://github.com/h3x
 ```
 
 </details>
-
-<br />
 
 <div align="center">
   <a href="#top">
