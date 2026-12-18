@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { usePageVisible } from '@/hooks/use-page-visible';
 import { TERMINAL_BACKDROP } from '@/lib/motion-tokens';
 import {
@@ -7,6 +8,8 @@ import {
   PROJECT_CODE_SNIPPETS,
 } from '@/lib/portfolio-data';
 import { SITE_CONFIG } from '@/lib/site-config';
+
+const MIN_LINES_PER_HALF = 15;
 
 interface CodeBackdropProps {
   activeProject: PortfolioProject | null;
@@ -58,6 +61,37 @@ function CodeBlock({
   );
 }
 
+function CodeHalf({
+  lines,
+  highlightLines,
+  isActive,
+  repeats,
+  isClone = false,
+}: {
+  lines: readonly string[];
+  highlightLines: readonly number[];
+  isActive: boolean;
+  repeats: number;
+  isClone?: boolean;
+}) {
+  const blocks: ReactNode[] = [];
+  for (let i = 0; i < repeats; i++) {
+    blocks.push(
+      <CodeBlock
+        key={`${isClone ? 'clone' : 'base'}-repeat-${i + 1}`}
+        lines={lines}
+        highlightLines={highlightLines}
+        isActive={isActive}
+        className={!isClone && i > 0 ? 'terminal-stream-copy' : ''}
+      />
+    );
+  }
+
+  return (
+    <div className={isClone ? 'terminal-stream-copy' : undefined}>{blocks}</div>
+  );
+}
+
 export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
   const isPageVisible = usePageVisible();
 
@@ -74,6 +108,11 @@ export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
     ? `~/experiments/${activeProject.slug}`
     : '~/manifesto.ts';
   const footerMeta = activeProject ? activeProject.category : 'utf-8 · ts';
+  // Ensure each scrolling half exceeds the fixed viewport height so wrap resets stay seamless.
+  const repeatsPerHalf = Math.max(
+    1,
+    Math.ceil(MIN_LINES_PER_HALF / snippet.lines.length)
+  );
 
   return (
     <div
@@ -111,16 +150,18 @@ export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
               animationDuration: `${TERMINAL_BACKDROP.loopDurationSec}s`,
             }}
           >
-            <CodeBlock
+            <CodeHalf
               lines={snippet.lines}
               highlightLines={snippet.highlightLines}
               isActive={isActive}
+              repeats={repeatsPerHalf}
             />
-            <CodeBlock
+            <CodeHalf
               lines={snippet.lines}
               highlightLines={snippet.highlightLines}
               isActive={isActive}
-              className="terminal-stream-copy"
+              repeats={repeatsPerHalf}
+              isClone
             />
           </div>
         </div>
