@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="164" viewBox="0 0 920 164" role="img" aria-labelledby="title desc">
+  <title id="title">H3X Oinam Personal Manifest</title>
+  <desc id="desc">Human by nature. Curious by default. Building with AI. 2026 H3X Oinam under the MIT License.</desc>
+  <style>
+    .bg { fill: #F4F4F5; stroke: #D4D4D8; }
+    .grid { stroke: #E4E4E7; }
+    .rule { stroke: #D4D4D8; }
+    .kicker { fill: #3F523A; }
+    .manifest { fill: #18181B; }
+    .meta { fill: #3F3F46; }
+    .tick { fill: #3F523A; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #09090B; stroke: #343A34; }
+      .grid { stroke: #141618; }
+      .rule { stroke: #343A34; }
+      .kicker { fill: #A6B8A0; }
+      .manifest { fill: #F4F4F5; }
+      .meta { fill: #A1A1AA; }
+      .tick { fill: #A6B8A0; }
+    }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="163" stroke-width="1" />
+  <path class="grid" d="M230 1 V163 M460 1 V163 M690 1 V163 M1 54 H919 M1 108 H919" stroke-width="1" />
+
+  <!-- Architectural corner registration marks -->
+  <path class="rule" d="M10 10 H18 M10 10 V18 M910 10 H902 M910 10 V18 M10 154 H18 M10 154 V146 M910 154 H902 M910 154 V146" stroke-width="1.2" fill="none" />
+
+  <text class="kicker" x="36" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="2.2">// PERSONAL MANIFEST</text>
+  <text class="manifest" x="36" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="400" letter-spacing="0.2">Human by nature. Curious by default. Building with AI.</text>
+
+  <path class="rule" d="M36 108 H884" stroke-width="1" />
+
+  <text class="meta" x="36" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="0.6">© 2026 H3X Oinam  ·  MIT License  ·  github.com/h3x-oinam</text>
+  <rect class="tick" x="832" y="128" width="5" height="5" />
+  <text class="kicker" x="884" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.4" text-anchor="end">EOF_</text>
+</svg>

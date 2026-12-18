@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+  <style>
+    .bg { fill: #F4F4F5; stroke: #D4D4D8; }
+    .p { stroke: #3F523A; }
+    .f { fill: #3F523A; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141618; stroke: #343A34; }
+      .p { stroke: #A6B8A0; }
+      .f { fill: #A6B8A0; }
+    }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="35" height="35" stroke-width="1" />
+  <g transform="translate(8 8) scale(1)">
+    <circle class="f" cx="4.5" cy="5.5" r="1.2"/>
+    <circle class="f" cx="4.5" cy="10" r="1.2"/>
+    <circle class="f" cx="4.5" cy="14.5" r="1.2"/>
+    <path class="p" d="M8.5 5.5 H16.5 M8.5 10 H14.5 M8.5 14.5 H16.5" stroke-width="1.5" stroke-linecap="square"/>
+  </g>
+</svg>
