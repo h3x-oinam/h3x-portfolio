@@ -79,6 +79,34 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
         portrait.evaluate((el) => (el as HTMLVideoElement).readyState)
       )
       .toBeGreaterThanOrEqual(2);
+    await expect
+      .poll(() =>
+        portrait.evaluate(
+          (el) =>
+            !(el as HTMLVideoElement).paused &&
+            (el as HTMLVideoElement).currentTime > 0
+        )
+      )
+      .toBe(true);
+
+    // Hidden tab pauses hero video and visible tab resumes it
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', {
+        configurable: true,
+        get: () => true,
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await expect
+      .poll(() => portrait.evaluate((el) => (el as HTMLVideoElement).paused))
+      .toBe(true);
+    await page.evaluate(() => {
+      delete (document as { hidden?: boolean }).hidden;
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await expect
+      .poll(() => portrait.evaluate((el) => !(el as HTMLVideoElement).paused))
+      .toBe(true);
     const bio = page.getByTestId('hero-bio');
     const swarmCard = page.getByTestId('experiment-row-swarm-orchestrator');
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
