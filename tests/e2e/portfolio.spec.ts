@@ -149,8 +149,18 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await expect(
       nav.getByRole('button', { name: /copy email address/i })
     ).toBeVisible();
-    await expect(nav.getByRole('button', { name: /telegram/i })).toBeVisible();
-    await expect(nav.getByRole('button', { name: /^x /i })).toBeVisible();
+    const navTelegramLink = nav.getByRole('link', { name: /telegram/i });
+    await expect(navTelegramLink).toHaveAttribute(
+      'href',
+      'https://t.me/h3xoinam'
+    );
+    await expect(navTelegramLink).toHaveAttribute('target', '_blank');
+    await expect(navTelegramLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const navXLink = nav.getByRole('link', { name: /^x$/i });
+    await expect(navXLink).toHaveAttribute('href', 'https://x.com/h3x_oinam');
+    await expect(navXLink).toHaveAttribute('target', '_blank');
+    await expect(navXLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     // Ensure removed legacy items do not exist
     await expect(page.getByText('AMA', { exact: true })).toHaveCount(0);
@@ -199,9 +209,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       },
       {
         kind: 'telegram',
-        locator: nav.getByRole('button', { name: /telegram/i }),
+        locator: nav.getByRole('link', { name: /telegram/i }),
       },
-      { kind: 'x', locator: nav.getByRole('button', { name: /^x /i }) },
+      { kind: 'x', locator: nav.getByRole('link', { name: /^x$/i }) },
     ] as const;
 
     // In default idle state, all 5 icons are mounted in continuous ambient loop mode
@@ -294,21 +304,10 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     );
   });
 
-  test('opens coming-soon placeholder for Telegram, X, field-notes/, and unlinked selected-work items', async ({
+  test('opens coming-soon placeholder for field-notes/ and unlinked selected-work items', async ({
     page,
   }) => {
     await page.goto('/');
-
-    const telegramBtn = page.getByRole('button', { name: /telegram/i });
-    await telegramBtn.click();
-    const dialog = page.locator('dialog[open]');
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByText('// INITIALIZATION PENDING')).toBeVisible();
-    await expect(
-      dialog.getByRole('heading', { name: 'Telegram' })
-    ).toBeVisible();
-    await dialog.getByRole('button', { name: /return to index/i }).click();
-    await expect(dialog).toHaveCount(0);
 
     // Selected work renders inline from GitHub Overview alignment
     const selectedList = page.getByTestId('selected-work-list');
@@ -644,8 +643,8 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       .click();
     await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
 
-    // First tap on Telegram opens placeholder immediately (never gated behind hover reveal)
-    await page.getByRole('button', { name: /telegram/i }).click();
+    // First tap on unlinked item opens placeholder immediately (never gated behind hover reveal)
+    await page.getByTestId('selected-work-row-lyk').click();
     await expect(page.locator('dialog[open]')).toBeVisible();
     await page.keyboard.press('Escape');
 
@@ -737,7 +736,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(950);
     await page.getByTestId('experiment-row-swarm-orchestrator').focus();
-    await page.getByRole('button', { name: /telegram/i }).hover();
+    await page.getByRole('link', { name: /telegram/i }).hover();
     await page.waitForTimeout(420);
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, 'active-interaction-laptop-1366x768.png'),
@@ -772,9 +771,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await page.waitForTimeout(450);
     await nav.getByRole('button', { name: /copy email address/i }).hover();
     await page.waitForTimeout(450);
-    await nav.getByRole('button', { name: /telegram/i }).hover();
+    await nav.getByRole('link', { name: /telegram/i }).hover();
     await page.waitForTimeout(450);
-    await nav.getByRole('button', { name: /^x /i }).hover();
+    await nav.getByRole('link', { name: /^x$/i }).hover();
     await page.waitForTimeout(450);
 
     // 4 & 5: Contextual project previews + code backdrop transitions
