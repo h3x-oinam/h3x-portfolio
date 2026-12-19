@@ -69,13 +69,13 @@ describe('portfolio-utils & data integrity', () => {
     assert.equal(getProjectById(PROJECTS, 'does-not-exist'), undefined);
   });
 
-  test('workspace registry contains 3 original available demos with no fabricated vercel.com URLs', () => {
+  test('workspace registry contains 4 original available demos with no fabricated vercel.com URLs', () => {
     assert.deepEqual(
       WORKSPACE_DIRECTORIES.map((d) => d.id),
       ['selected-work', 'experiments', 'field-notes']
     );
-    assert.equal(getAvailableDemoCount(PROJECTS, 'experiments'), 3);
-    assert.equal(getProjectsByDirectory(PROJECTS, 'experiments').length, 3);
+    assert.equal(getAvailableDemoCount(PROJECTS, 'experiments'), 4);
+    assert.equal(getProjectsByDirectory(PROJECTS, 'experiments').length, 4);
 
     for (const project of PROJECTS) {
       assert.notEqual(project.liveUrl, 'https://vercel.com');

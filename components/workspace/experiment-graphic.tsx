@@ -233,6 +233,174 @@ export function ExperimentGraphic({
             style={{ animationDelay: '5.15s' }}
           />
         </svg>
+      ) : kind === 'obsidian-graph-memory' ? (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 88 70"
+          focusable="false"
+          className="h-full w-full overflow-visible"
+        >
+          {/* Wikilink edges radiating from central Obsidian crystal hub */}
+          <g
+            fill="none"
+            stroke="#A6B8A0"
+            strokeWidth="0.9"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          >
+            <line
+              x1="44"
+              y1="35"
+              x2="23"
+              y2="18"
+              className="exp-graph-edge"
+              style={{ animationDelay: '0s' }}
+            />
+            <line
+              x1="44"
+              y1="35"
+              x2="65"
+              y2="17"
+              className="exp-graph-edge"
+              style={{ animationDelay: '-1.1s' }}
+            />
+            <line
+              x1="44"
+              y1="35"
+              x2="70"
+              y2="37"
+              className="exp-graph-edge"
+              style={{ animationDelay: '-2.2s' }}
+            />
+            <line
+              x1="44"
+              y1="35"
+              x2="61"
+              y2="54"
+              className="exp-graph-edge"
+              style={{ animationDelay: '-3.3s' }}
+            />
+            <line
+              x1="44"
+              y1="35"
+              x2="24"
+              y2="52"
+              className="exp-graph-edge"
+              style={{ animationDelay: '-4.4s' }}
+            />
+            <line
+              x1="44"
+              y1="35"
+              x2="18"
+              y2="34"
+              className="exp-graph-edge"
+              style={{ animationDelay: '-5.5s' }}
+            />
+            <line
+              x1="23"
+              y1="18"
+              x2="65"
+              y2="17"
+              strokeDasharray="2 3"
+              strokeOpacity="0.28"
+            />
+            <line
+              x1="70"
+              y1="37"
+              x2="61"
+              y2="54"
+              strokeDasharray="2 3"
+              strokeOpacity="0.28"
+            />
+            <line
+              x1="24"
+              y1="52"
+              x2="18"
+              y2="34"
+              strokeDasharray="2 3"
+              strokeOpacity="0.28"
+            />
+          </g>
+
+          {/* Outer knowledge-graph note nodes */}
+          <circle
+            cx="23"
+            cy="18"
+            r="2.1"
+            fill="#A6B8A0"
+            className="exp-self-center exp-graph-node"
+            style={{ animationDelay: '0s' }}
+          />
+          <circle
+            cx="65"
+            cy="17"
+            r="2.1"
+            fill="#A6B8A0"
+            className="exp-self-center exp-graph-node"
+            style={{ animationDelay: '-1.1s' }}
+          />
+          <circle
+            cx="70"
+            cy="37"
+            r="1.9"
+            fill="#A6B8A0"
+            className="exp-self-center exp-graph-node"
+            style={{ animationDelay: '-2.2s' }}
+          />
+          <circle
+            cx="61"
+            cy="54"
+            r="2.1"
+            fill="#A6B8A0"
+            className="exp-self-center exp-graph-node"
+            style={{ animationDelay: '-3.3s' }}
+          />
+          <circle
+            cx="24"
+            cy="52"
+            r="1.9"
+            fill="#A6B8A0"
+            className="exp-self-center exp-graph-node"
+            style={{ animationDelay: '-4.4s' }}
+          />
+          <circle
+            cx="18"
+            cy="34"
+            r="1.8"
+            fill="#A6B8A0"
+            className="exp-self-center exp-graph-node"
+            style={{ animationDelay: '-5.5s' }}
+          />
+
+          {/* Central faceted Obsidian-inspired shard hub */}
+          <g className="exp-origin-center exp-graph-core">
+            <polygon
+              points="44,21 53,29 50,45 41,49 35,38 37,27"
+              fill="#09090B"
+              stroke="#A6B8A0"
+              strokeWidth="1.15"
+              strokeOpacity="0.88"
+              vectorEffect="non-scaling-stroke"
+            />
+            <polyline
+              points="44,21 43,35 50,45"
+              fill="none"
+              stroke="#A6B8A0"
+              strokeWidth="0.9"
+              strokeOpacity="0.58"
+              vectorEffect="non-scaling-stroke"
+            />
+            <polyline
+              points="37,27 43,35 53,29"
+              fill="none"
+              stroke="#A6B8A0"
+              strokeWidth="0.85"
+              strokeOpacity="0.45"
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle cx="43" cy="35" r="1.65" fill="#F4F4F5" />
+          </g>
+        </svg>
       ) : (
         <svg
           aria-hidden="true"

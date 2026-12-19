@@ -38,7 +38,7 @@ export const SITE_CONFIG = {
   name: 'H3X Oinam',
   heroName: 'Oliver Oinam',
   descriptor: 'BUILDER / AI-NATIVE / EXPLORER',
-  bio: 'Building at the intersection of artificial intelligence, technology, design and human curiosity.',
+  bio: 'I build web, mobile and intelligent systems at the intersection of software engineering, design and human curiosity.',
   email: {
     label: 'EMAIL',
     address: 'oinam.labs@gmail.com',
@@ -71,6 +71,7 @@ export const SITE_CONFIG = {
   ] as readonly ProfileChannel[],
   manifesto: {
     label: '// PERSONAL MANIFEST',
+    philosophy: 'Human-directed. AI-accelerated. Evidence-driven.',
     lines: [
       'Human by nature.',
       'Curious by default.',
@@ -88,7 +89,7 @@ export const SITE_CONFIG = {
   metadata: {
     title: 'Oliver Oinam (H3X Oinam) | Builder, AI-Native, Explorer',
     description:
-      'Personal digital workspace of Oliver Oinam (H3X Oinam): building at the intersection of artificial intelligence, technology, design, and human curiosity.',
+      'Personal digital workspace of Oliver Oinam (H3X Oinam): web, mobile and intelligent systems at the intersection of software engineering, design and human curiosity.',
     siteUrl: parseOptionalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   },
   changelog: [

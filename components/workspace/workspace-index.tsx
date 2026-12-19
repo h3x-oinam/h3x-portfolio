@@ -1,11 +1,13 @@
 'use client';
 
-import { ArrowRight, FolderSimple } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, FolderSimple } from '@phosphor-icons/react';
 import type { PointerEvent } from 'react';
 import { useSound } from '@/components/shared/sound-provider';
 import {
   type PortfolioProject,
   PROJECTS,
+  SELECTED_WORK,
+  type SelectedWorkItem,
   WORKSPACE_DIRECTORIES,
   type WorkspaceDirectory,
 } from '@/lib/portfolio-data';
@@ -25,12 +27,14 @@ interface WorkspaceIndexProps {
     label: string;
     detail: string;
   }) => void;
+  canApplyHover?: (event: PointerEvent<HTMLElement>) => boolean;
 }
 
 export function WorkspaceIndex({
   activePreviewId,
   onPreviewChange,
   onOpenPlaceholder,
+  canApplyHover,
 }: WorkspaceIndexProps) {
   const { triggerSound } = useSound();
 
@@ -53,6 +57,15 @@ export function WorkspaceIndex({
     });
   };
 
+  const handleSelectedWorkAction = (item: SelectedWorkItem) => {
+    triggerSound('tick');
+    onOpenPlaceholder({
+      title: item.title,
+      label: '// INITIALIZATION PENDING',
+      detail: `${item.summary} Public link or case study is not published yet.`,
+    });
+  };
+
   const handleCardSelect = (project: PortfolioProject) => {
     triggerSound('tick');
     onPreviewChange(project.id);
@@ -61,12 +74,14 @@ export function WorkspaceIndex({
   const handleCardPointerEnter =
     (projectId: string) => (event: PointerEvent<HTMLButtonElement>) => {
       if (event.pointerType === 'touch') return;
+      if (canApplyHover && !canApplyHover(event)) return;
       onPreviewChange(projectId);
     };
 
   const handleCardPointerLeave =
     (projectId: string) => (event: PointerEvent<HTMLButtonElement>) => {
       if (event.pointerType === 'touch') return;
+      if (canApplyHover && !canApplyHover(event)) return;
       if (activePreviewId === projectId) {
         onPreviewChange(null);
       }
@@ -91,11 +106,107 @@ export function WorkspaceIndex({
 
       <div className="border-t border-[#27272A]">
         {visibleDirectories.map((dir) => {
+          const isSelectedWork = dir.id === 'selected-work';
           const isExperiments = dir.id === 'experiments';
+          const visibleWorkItems = SELECTED_WORK.filter(
+            (item) => item.status !== 'hidden'
+          );
           const availableCount =
             dir.status === 'available'
               ? getAvailableDemoCount(PROJECTS, dir.id)
               : 0;
+
+          if (isSelectedWork && dir.status === 'available') {
+            return (
+              <div
+                key={dir.id}
+                id="workspace-dir-selected-work"
+                className="border-b border-[#27272A] py-3"
+              >
+                <div className="flex items-center justify-between gap-4 pb-2.5 font-mono text-[13px] sm:px-2 sm:text-[14px]">
+                  <span className="flex min-w-0 items-center gap-2.5 text-[#F4F4F5]">
+                    <FolderSimple
+                      size={15}
+                      weight="light"
+                      aria-hidden="true"
+                      className="shrink-0 text-[#A6B8A0]"
+                    />
+                    <span>{dir.path}</span>
+                  </span>
+                  <span className="shrink-0 text-[11px] tracking-[0.04em] text-[#A6B8A0] tabular-nums">
+                    {String(visibleWorkItems.length).padStart(2, '0')} items
+                  </span>
+                </div>
+
+                <ul
+                  data-testid="selected-work-list"
+                  className="divide-y divide-[#27272A]/70 border border-[#27272A]/80"
+                >
+                  {visibleWorkItems.map((item) => {
+                    const rowClass =
+                      'group flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 bg-[#09090B] px-3 py-2.5 text-left transition-colors duration-150 hover:bg-[#111113] sm:px-4';
+                    const inner = (
+                      <>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-mono text-[12.5px] font-medium tracking-[0.04em] text-[#F4F4F5] transition-colors duration-150 group-hover:text-[#A6B8A0] sm:text-[13px]">
+                            {item.title}
+                          </span>
+                          <span className="mt-0.5 block font-sans text-[12.5px] leading-[1.45] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:text-[13px]">
+                            {item.summary}
+                          </span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2 font-mono text-[10.5px] tracking-[0.04em] text-[#A1A1AA]">
+                          <span
+                            className={
+                              item.status === 'available'
+                                ? 'text-[#A6B8A0]'
+                                : 'text-[#A1A1AA]'
+                            }
+                          >
+                            {item.badge}
+                          </span>
+                          {item.status === 'available' && item.href ? (
+                            <ArrowUpRight
+                              size={13}
+                              weight="light"
+                              aria-hidden="true"
+                              className="text-[#A6B8A0]"
+                            />
+                          ) : null}
+                        </span>
+                      </>
+                    );
+
+                    return (
+                      <li key={item.id}>
+                        {item.status === 'available' && item.href ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-testid={`selected-work-row-${item.id}`}
+                            onClick={() => triggerSound('tick')}
+                            className={rowClass}
+                          >
+                            {inner}
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            data-testid={`selected-work-row-${item.id}`}
+                            onClick={() => handleSelectedWorkAction(item)}
+                            className={rowClass}
+                          >
+                            {inner}
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          }
 
           if (!isExperiments || dir.status !== 'available') {
             return (
@@ -182,7 +293,7 @@ export function WorkspaceIndex({
                             onPreviewChange(null);
                           }
                         }}
-                        className={`group flex min-h-[48px] w-full cursor-pointer items-center gap-3 border px-3 py-3 text-left transition-[background-color,border-color,box-shadow,transform] duration-200 motion-safe:hover:-translate-x-0.5 min-[380px]:gap-3.5 min-[380px]:px-3.5 sm:gap-4 sm:px-4 sm:py-2.5 ${
+                        className={`group flex min-h-[48px] w-full cursor-pointer items-center gap-3 border px-3 py-3 text-left transition-[background-color,border-color,box-shadow] duration-200 min-[380px]:gap-3.5 min-[380px]:px-3.5 sm:gap-4 sm:px-4 sm:py-2.5 ${
                           isPreviewActive
                             ? 'border-[#A6B8A0]/55 bg-[#111113] shadow-[inset_2px_0_0_0_#A6B8A0]'
                             : 'border-[#27272A]/90 bg-[#09090B] hover:border-[#A6B8A0]/45 hover:bg-[#111113]'
@@ -230,7 +341,7 @@ export function WorkspaceIndex({
                             </span>
                           </span>
 
-                          <span className="mt-1.5 block font-sans text-[13.5px] leading-[1.5] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:mt-1 sm:text-[13px] sm:leading-[1.45]">
+                          <span className="mt-1.5 block min-h-[4.5em] font-sans text-[13.5px] leading-[1.5] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:mt-1 sm:min-h-[2.9em] sm:text-[13px] sm:leading-[1.45]">
                             {isPreviewActive
                               ? project.technicalNote
                               : project.description}

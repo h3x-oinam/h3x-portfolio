@@ -4,6 +4,20 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ## [Unreleased]
 
+### Added
+
+- Added **OBSIDIAN GRAPH MEMORY** (`obsidian-graph-memory`) as the fourth experiment inside `./workspace/experiments/` with a custom faceted knowledge-graph SVG animation, reduced-motion static fallback, and synced right-rail snippet (`lib/portfolio-data.ts`, `components/workspace/experiment-graphic.tsx`, `app/globals.css`).
+- Added inline `selected-work/` entries (`H3X Portfolio`, `LYK`, `Core OS / Learning`) with honest `AvailabilityStatus` gating inside `components/workspace/workspace-index.tsx` and aligned hero bio, manifest philosophy, and inspect-modal stack copy with the `h3x-oinam` GitHub Overview (`lib/site-config.ts`, `components/footer/manifest-footer.tsx`, `components/dialogs/inspect-modal.tsx`).
+
+### Changed
+
+- Simplified the `[ INDEX ]` command palette (`components/dialogs/command-palette.tsx`) to a quieter monochrome list with compact mobile hints, directory scroll navigation for available directories, and keyboard/pointer selection guards.
+
+### Fixed
+
+- Fixed experiment card hover oscillation and height collapse by removing horizontal hover translation and reserving consistent description height in `components/workspace/workspace-index.tsx`.
+- Fixed scroll-induced pointer-hover hijacking between `[ INDEX ]` selection and inline experiment preview state (`components/shared/portfolio-shell.tsx`, `components/workspace/workspace-index.tsx`).
+
 ## [0.6.0] - 2026-12-18
 
 ### Changed

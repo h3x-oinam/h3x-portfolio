@@ -24,7 +24,8 @@ const STACK_ITEMS = [
   'React 19 + Strict TypeScript',
   'Tailwind CSS v4 (Semantic Design Tokens)',
   'Framer Motion + Pure SVG/CSS Micro-Animations',
-  'Native <dialog> Top-Layer Architecture + Web Audio API',
+  'Biome + Playwright + Bun',
+  'Local memory: Obsidian + LadybugDB + FastMCP (stdio)',
 ] as const;
 
 export function InspectModal({ open, onClose }: InspectModalProps) {
