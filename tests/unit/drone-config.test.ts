@@ -20,16 +20,17 @@ describe('Project I — Autonomous Dot Delivery config & flight math', () => {
     const inspectionTotal = getInspectionTotalMs();
 
     assert.ok(
-      deliveryTotal >= 1800 && deliveryTotal <= 2000,
-      `Expected delivery total 1800-2000ms, got ${deliveryTotal}`
+      deliveryTotal >= 3800 && deliveryTotal <= 4300,
+      `Expected delivery total 3800-4300ms, got ${deliveryTotal}`
     );
     assert.ok(
-      inspectionTotal >= 1200 && inspectionTotal <= 1600,
-      `Expected inspection total 1200-1600ms, got ${inspectionTotal}`
+      inspectionTotal >= 2700 && inspectionTotal <= 3300,
+      `Expected inspection total 2700-3300ms, got ${inspectionTotal}`
     );
     assert.ok(
-      DRONE_TIMINGS.initialDelayMs >= 600 &&
-        DRONE_TIMINGS.initialDelayMs <= 1000
+      DRONE_TIMINGS.initialDelayMs >= 1800 &&
+        DRONE_TIMINGS.initialDelayMs <= 2400,
+      `Expected initial delay 1800-2400ms, got ${DRONE_TIMINGS.initialDelayMs}`
     );
     assert.ok(
       DRONE_TIMINGS.ambientIdleThresholdMs >= 30_000 &&
@@ -70,6 +71,36 @@ describe('Project I — Autonomous Dot Delivery config & flight math', () => {
 
     const tangent = cubicBezierTangent(paths.outbound, 0.5);
     assert.ok(tangent.x > 0);
+  });
+
+  test('compact mobile flight paths arc through opposite dark side gutters without crossing the portrait center', () => {
+    const paths = buildFlightPaths({
+      dock: { x: 130, y: 18 },
+      targetDot: { x: 118, y: 268 },
+      dotDiameter: 4.5,
+      fontSize: 42,
+      isCompactViewport: true,
+      heroWidth: 350,
+    });
+
+    const outMid = cubicBezierPoint(paths.outbound, 0.5);
+    const inMid = cubicBezierPoint(paths.inbound, 0.5);
+    assert.ok(
+      outMid.x < 89,
+      `Expected mobile outbound apex left of portrait (x < 89), got ${outMid.x}`
+    );
+    assert.ok(
+      outMid.x > 0,
+      `Expected mobile outbound apex inside hero bounds, got ${outMid.x}`
+    );
+    assert.ok(
+      inMid.x > 261,
+      `Expected mobile return apex right of portrait (x > 261), got ${inMid.x}`
+    );
+    assert.ok(
+      inMid.x < 350,
+      `Expected mobile return apex inside hero bounds, got ${inMid.x}`
+    );
   });
 
   test('drone tilt stays bounded within restrained aerodynamic range and easings hit bounds', () => {
