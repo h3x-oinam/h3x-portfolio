@@ -40,6 +40,7 @@ Invoke globally installed skills rather than duplicating their text locally (gro
 - **Failure Diagnosis:** `diagnosing-bugs` (build a fast red-capable repro first, isolate root cause, fix at the origin).
 - **Agent Docs Maintenance:** `writing-for-agents` (context pointers, no config caching, progressive disclosure).
 - **Pre-PR Review & Scope Checks:** `ponytail-review` / `grilling` (only when requirements remain materially ambiguous).
+- **Scoped Visual & Copy Polish:** `design-taste-frontend` (browser check via `look.mjs`, visual rhythm, spacing, typography line breaks, SVG/motion polish only) + `taste-copywriting` (tightening microcopy and labels) + `antislop` (`antislop-ui`, `antislop-human`, `antislop-layoutmobile`). Preserve `h3x-portfolio` Terminal Noir identity (single-column workspace, `0px` square geometry, `1px` hairlines, `Instrument Serif` masthead, uppercase mono labels, `AiBrandSymbol`, and existing layout structure); skip `taste-skill` greenfield layout generation (`style.mjs`), kit scaffolding, and 8-section quotas. Keep `.taste-skill/` out of Git.
 
 ## 4. Canonical Workflow
 
