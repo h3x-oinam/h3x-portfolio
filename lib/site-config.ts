@@ -50,7 +50,9 @@ export const SITE_CONFIG = {
     href: 'https://github.com/h3x-oinam',
     handle: '@h3x-oinam',
     avatarSrc: '/assets/github-profile.gif',
-    staticAvatarSrc: '/assets/github-profile.jpg',
+    avatarWebmSrc: '/assets/github-profile.webm',
+    avatarMp4Src: '/assets/github-profile.mp4',
+    staticAvatarSrc: '/assets/github-profile.png',
     status: 'available' as AvailabilityStatus,
   },
   channels: [
