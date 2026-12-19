@@ -253,6 +253,59 @@ dialog.terminal-dialog::backdrop {
   animation: exp-ripple-push 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+@keyframes exp-graph-node-pulse {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.82);
+  }
+  28% {
+    opacity: 0.96;
+    transform: scale(1.24);
+  }
+  58% {
+    opacity: 0.48;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes exp-graph-edge-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  28% {
+    opacity: 0.78;
+  }
+  58% {
+    opacity: 0.32;
+  }
+}
+
+@keyframes exp-graph-core-breathe {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+.exp-graph-node {
+  animation: exp-graph-node-pulse 6.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.exp-graph-edge {
+  animation: exp-graph-edge-pulse 6.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.exp-graph-core {
+  animation: exp-graph-core-breathe 5.2s ease-in-out infinite;
+}
+
 .exp-active-accent {
   opacity: 0.16;
   transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -289,6 +342,9 @@ dialog.terminal-dialog::backdrop {
   .exp-radar-blip,
   .exp-emitter-core,
   .exp-ripple-ring,
+  .exp-graph-node,
+  .exp-graph-edge,
+  .exp-graph-core,
   .terminal-stream-track {
     /* biome-ignore lint/complexity/noImportantStyles: overrides looping animations under prefers-reduced-motion */
     animation: none !important;
@@ -318,5 +374,19 @@ dialog.terminal-dialog::backdrop {
 
   .exp-ripple-secondary {
     opacity: 0;
+  }
+
+  .exp-graph-node {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  .exp-graph-edge {
+    opacity: 0.45;
+  }
+
+  .exp-graph-core {
+    opacity: 0.96;
+    transform: scale(1);
   }
 }

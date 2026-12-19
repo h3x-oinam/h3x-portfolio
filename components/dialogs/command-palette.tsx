@@ -1,21 +1,9 @@
 'use client';
 
-import {
-  ArrowRight,
-  ClockCounterClockwise,
-  Code,
-  EnvelopeSimple,
-  FolderSimple,
-  KeyReturn,
-  MagnifyingGlass,
-  Play,
-  SpeakerHigh,
-  SpeakerSlash,
-  TerminalWindow,
-  X,
-} from '@phosphor-icons/react';
+import { X } from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSound } from '@/components/shared/sound-provider';
+import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import { PROJECTS, WORKSPACE_DIRECTORIES } from '@/lib/portfolio-data';
 import {
   type CommandItem,
@@ -28,15 +16,7 @@ import { ModalDialog } from './modal-dialog';
 
 interface PaletteActionItem extends CommandItem {
   onRun: () => void;
-  icon:
-    | 'demo'
-    | 'pending'
-    | 'folder'
-    | 'email'
-    | 'sound'
-    | 'changelog'
-    | 'inspect'
-    | 'channel';
+  compactHint?: string;
 }
 
 interface CommandPaletteProps {
@@ -59,7 +39,7 @@ export function CommandPalette(props: CommandPaletteProps) {
       open={props.open}
       onClose={props.onClose}
       ariaLabel="Workspace index and command palette"
-      className="max-w-[54ch]"
+      className="max-w-[50ch]"
     >
       {props.open ? <CommandPaletteBody {...props} /> : null}
     </ModalDialog>
@@ -75,18 +55,24 @@ function CommandPaletteBody({
   onCopyEmail,
 }: CommandPaletteProps) {
   const { soundEnabled, toggleSound, triggerSound } = useSound();
+  const reducedMotion = useReducedMotionSafe();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listboxRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const selectionSourceRef = useRef<'keyboard' | 'pointer'>('keyboard');
+  const lastPointerPosRef = useRef<{ x: number; y: number } | null>(null);
 
   // State resets cleanly on close because CommandPaletteBody unmounts when closed.
-  const handleDismiss = onClose;
-
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
-      inputRef.current?.focus();
+      const finePointer =
+        typeof window.matchMedia !== 'function' ||
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (finePointer) {
+        inputRef.current?.focus();
+      }
     });
     return () => window.cancelAnimationFrame(raf);
   }, []);
@@ -112,13 +98,13 @@ function CommandPaletteBody({
               hint: cardAvailable
                 ? `${project.category} · ${project.year}`
                 : 'COMING SOON',
+              compactHint: cardAvailable ? project.year : 'soon',
               keywords: [
                 project.category,
                 project.year,
                 project.slug,
                 ...project.stack,
               ],
-              icon: cardAvailable ? 'demo' : 'pending',
               onRun: () => {
                 if (cardAvailable) {
                   onSelectProject(project.id);
@@ -142,14 +128,26 @@ function CommandPaletteBody({
         label: dir.path,
         group: 'WORKSPACE',
         hint: dir.status === 'available' ? 'AVAILABLE' : 'COMING SOON',
+        compactHint: dir.status === 'available' ? 'open' : 'soon',
         keywords: [dir.label, dir.summary, dir.path],
-        icon: 'folder',
         onRun: () => {
-          onOpenPlaceholder({
-            title: dir.path,
-            label: '// INITIALIZATION PENDING',
-            detail: dir.placeholderDetail,
-          });
+          if (dir.status === 'available') {
+            onClose();
+            window.requestAnimationFrame(() => {
+              document
+                .getElementById(`workspace-dir-${dir.id}`)
+                ?.scrollIntoView({
+                  behavior: reducedMotion ? 'auto' : 'smooth',
+                  block: 'start',
+                });
+            });
+          } else {
+            onOpenPlaceholder({
+              title: dir.path,
+              label: '// INITIALIZATION PENDING',
+              detail: dir.placeholderDetail,
+            });
+          }
         },
       }));
 
@@ -165,8 +163,9 @@ function CommandPaletteBody({
                 SITE_CONFIG.email.status === 'available'
                   ? SITE_CONFIG.email.address
                   : 'COMING SOON',
+              compactHint:
+                SITE_CONFIG.email.status === 'available' ? 'copy' : 'soon',
               keywords: ['email', 'contact', 'mail', 'copy'],
-              icon: 'email',
               onRun: () => {
                 if (SITE_CONFIG.email.status === 'available') {
                   onClose();
@@ -189,8 +188,8 @@ function CommandPaletteBody({
         label: 'INSPECT WORKSPACE',
         group: 'ACTIONS',
         hint: 'STACK & TOKENS',
+        compactHint: 'tokens',
         keywords: ['inspect', 'architecture', 'tokens', 'motion', 'stack'],
-        icon: 'inspect',
         onRun: () => {
           onOpenInspect();
         },
@@ -199,9 +198,9 @@ function CommandPaletteBody({
         id: 'action-changelog',
         label: 'VIEW CHANGELOG',
         group: 'ACTIONS',
-        hint: `v${SITE_CONFIG.changelog[0]?.version ?? '0.4.0'}`,
+        hint: `v${SITE_CONFIG.changelog[0]?.version ?? '0.6.0'}`,
+        compactHint: `v${SITE_CONFIG.changelog[0]?.version ?? '0.6.0'}`,
         keywords: ['changelog', 'history', 'releases', 'updates'],
-        icon: 'changelog',
         onRun: () => {
           onOpenChangelog();
         },
@@ -211,8 +210,8 @@ function CommandPaletteBody({
         label: soundEnabled ? 'MUTE SOUND EFFECTS' : 'ENABLE SOUND EFFECTS',
         group: 'ACTIONS',
         hint: soundEnabled ? 'ON' : 'MUTED',
+        compactHint: soundEnabled ? 'on' : 'off',
         keywords: ['sound', 'audio', 'mute', 'sfx'],
-        icon: 'sound',
         onRun: () => {
           toggleSound();
           onClose();
@@ -232,8 +231,11 @@ function CommandPaletteBody({
                 SITE_CONFIG.github.status === 'available'
                   ? SITE_CONFIG.github.handle
                   : 'COMING SOON',
+              compactHint:
+                SITE_CONFIG.github.status === 'available'
+                  ? SITE_CONFIG.github.handle
+                  : 'soon',
               keywords: ['social', 'profile', 'github', 'code', 'h3x-oinam'],
-              icon: 'channel',
               onRun: () => {
                 if (
                   SITE_CONFIG.github.status === 'available' &&
@@ -269,8 +271,9 @@ function CommandPaletteBody({
               ch.status === 'available' && ch.handle
                 ? ch.handle
                 : 'COMING SOON',
+            compactHint:
+              ch.status === 'available' && ch.handle ? ch.handle : 'soon',
             keywords: ['social', 'profile', ch.id, ch.label],
-            icon: 'channel',
             onRun: () => {
               if (ch.status === 'available' && ch.href) {
                 onClose();
@@ -302,6 +305,7 @@ function CommandPaletteBody({
     onOpenInspect,
     onCopyEmail,
     toggleSound,
+    reducedMotion,
   ]);
 
   const filteredItems = useMemo(
@@ -316,8 +320,9 @@ function CommandPaletteBody({
   const activeItem = filteredItems[activeIndex] ?? null;
   const activeItemId = activeItem?.id ?? null;
 
+  // Scroll only on keyboard navigation so hovering a partially visible row never jumps the list.
   useEffect(() => {
-    if (!activeItemId) return;
+    if (!activeItemId || selectionSourceRef.current !== 'keyboard') return;
     optionRefs.current.get(activeItemId)?.scrollIntoView({
       block: 'nearest',
     });
@@ -331,6 +336,7 @@ function CommandPaletteBody({
     if (event.key === 'ArrowDown' && (inInput || inListbox)) {
       event.preventDefault();
       if (!filteredItems.length) return;
+      selectionSourceRef.current = 'keyboard';
       const nextIdx = (activeIndex + 1) % filteredItems.length;
       setSelectedIndex(nextIdx);
       triggerSound('tick');
@@ -343,6 +349,7 @@ function CommandPaletteBody({
     if (event.key === 'ArrowUp' && (inInput || inListbox)) {
       event.preventDefault();
       if (!filteredItems.length) return;
+      selectionSourceRef.current = 'keyboard';
       const nextIdx =
         (activeIndex - 1 + filteredItems.length) % filteredItems.length;
       setSelectedIndex(nextIdx);
@@ -360,47 +367,16 @@ function CommandPaletteBody({
     }
   };
 
-  const renderIcon = (icon: PaletteActionItem['icon']) => {
-    switch (icon) {
-      case 'demo':
-        return <Play size={12} weight="fill" className="shrink-0" />;
-      case 'pending':
-        return <TerminalWindow size={14} weight="light" className="shrink-0" />;
-      case 'folder':
-        return <FolderSimple size={14} weight="light" className="shrink-0" />;
-      case 'email':
-        return <EnvelopeSimple size={14} weight="light" className="shrink-0" />;
-      case 'changelog':
-        return (
-          <ClockCounterClockwise
-            size={14}
-            weight="light"
-            className="shrink-0"
-          />
-        );
-      case 'inspect':
-        return <Code size={14} weight="light" className="shrink-0" />;
-      case 'sound':
-        return soundEnabled ? (
-          <SpeakerHigh size={14} weight="light" className="shrink-0" />
-        ) : (
-          <SpeakerSlash size={14} weight="light" className="shrink-0" />
-        );
-      case 'channel':
-        return <ArrowRight size={14} weight="light" className="shrink-0" />;
-    }
-  };
-
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: delegates keyboard navigation across combobox and listbox options
     <div onKeyDown={handleKeyDown} className="flex flex-col">
-      <div className="flex items-center gap-3 border-b border-[#27272A] px-4 py-3">
-        <MagnifyingGlass
-          size={15}
-          weight="light"
-          className="shrink-0 text-[#A6B8A0]"
+      <div className="flex items-center gap-2.5 border-[#27272A] border-b px-4 py-3">
+        <span
           aria-hidden="true"
-        />
+          className="shrink-0 font-mono text-[13px] text-[#A6B8A0]"
+        >
+          $
+        </span>
         <input
           ref={inputRef}
           type="text"
@@ -413,28 +389,28 @@ function CommandPaletteBody({
           }
           value={query}
           onChange={(e) => {
+            selectionSourceRef.current = 'keyboard';
             setQuery(e.target.value);
             setSelectedIndex(0);
           }}
-          placeholder="Filter workspace, experiments, actions..."
+          placeholder="Filter index..."
           aria-label="Filter workspace, experiments, and actions"
-          className="w-full bg-transparent font-mono text-[13px] text-[#F4F4F5] placeholder-[#A1A1AA] focus:outline-none"
+          className="w-full min-w-0 bg-transparent font-mono text-[13px] text-[#F4F4F5] placeholder-[#A1A1AA] focus:outline-none"
         />
         <button
           type="button"
-          onClick={handleDismiss}
+          onClick={onClose}
           aria-label="Close command palette"
-          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-transparent text-[#A1A1AA] transition-colors hover:border-[#27272A] hover:text-[#F4F4F5]"
+          className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-transparent text-[#A1A1AA] transition-colors hover:border-[#27272A] hover:text-[#F4F4F5] sm:h-8 sm:w-8"
         >
           <X size={14} weight="light" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="max-h-[54vh] overflow-y-auto p-2">
+      <div className="max-h-[74dvh] overflow-y-auto px-2 py-1.5 sm:max-h-[76dvh]">
         {filteredItems.length === 0 ? (
-          <p className="px-3 py-8 text-center font-mono text-[12px] tracking-[0.06em] text-[#A1A1AA]">
-            No matching index items for &ldquo;{query.trim()}&rdquo;. Clear the
-            filter to view all commands.
+          <p className="px-3 py-8 text-center font-mono text-[12px] tracking-[0.04em] text-[#A1A1AA]">
+            No matches for &ldquo;{query.trim()}&rdquo;.
           </p>
         ) : (
           <div
@@ -442,7 +418,7 @@ function CommandPaletteBody({
             id="command-palette-listbox"
             role="listbox"
             aria-label="Command palette results"
-            className="space-y-0.5"
+            className="space-y-px"
           >
             {filteredItems.map((item, idx) => {
               const isSelected = idx === activeIndex;
@@ -452,7 +428,13 @@ function CommandPaletteBody({
               return (
                 <div key={item.id} role="presentation">
                   {showGroupHeader ? (
-                    <div className="px-2.5 pb-1 pt-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#A1A1AA] first:pt-1">
+                    <div
+                      className={`px-2.5 pb-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA] ${
+                        idx > 0
+                          ? 'mt-1.5 border-[#27272A]/60 border-t pt-2'
+                          : 'pt-0.5'
+                      }`}
+                    >
                       {item.group}
                     </div>
                   ) : null}
@@ -468,34 +450,63 @@ function CommandPaletteBody({
                     type="button"
                     role="option"
                     aria-selected={isSelected}
-                    onFocus={() => setSelectedIndex(idx)}
-                    onMouseEnter={() => setSelectedIndex(idx)}
+                    onFocus={() => {
+                      selectionSourceRef.current = 'keyboard';
+                      setSelectedIndex(idx);
+                    }}
+                    onMouseEnter={(e) => {
+                      const prev = lastPointerPosRef.current;
+                      if (!prev) {
+                        lastPointerPosRef.current = {
+                          x: e.clientX,
+                          y: e.clientY,
+                        };
+                        return;
+                      }
+                      if (
+                        Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 2
+                      ) {
+                        return;
+                      }
+                      lastPointerPosRef.current = {
+                        x: e.clientX,
+                        y: e.clientY,
+                      };
+                      selectionSourceRef.current = 'pointer';
+                      setSelectedIndex(idx);
+                    }}
                     onClick={() => {
                       triggerSound('pop');
                       item.onRun();
                     }}
-                    className={`flex min-h-[42px] w-full cursor-pointer items-center justify-between gap-3 px-2.5 py-2 text-left transition-colors ${
+                    className={`flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-3 px-2.5 py-1 text-left transition-colors sm:min-h-[32px] ${
                       isSelected
-                        ? 'bg-[#09090B] text-[#F4F4F5] outline outline-1 outline-[#A6B8A0]/50'
-                        : 'text-[#D4D4D8] hover:bg-[#09090B]/70 hover:text-[#F4F4F5]'
+                        ? 'bg-[#09090B] text-[#F4F4F5] shadow-[inset_2px_0_0_0_#A6B8A0]'
+                        : 'text-[#D4D4D8] hover:bg-[#09090B]/60 hover:text-[#F4F4F5]'
                     }`}
                   >
-                    <span className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex min-w-0 items-center gap-2">
                       <span
-                        className={
-                          isSelected ? 'text-[#A6B8A0]' : 'text-[#A1A1AA]'
-                        }
+                        aria-hidden="true"
+                        className={`w-3 shrink-0 font-mono text-[11px] ${
+                          isSelected ? 'text-[#A6B8A0]' : 'text-[#A1A1AA]/50'
+                        }`}
                       >
-                        {renderIcon(item.icon)}
+                        {isSelected ? '>' : '·'}
                       </span>
-                      <span className="truncate font-mono text-[12px] tracking-[0.06em]">
+                      <span className="truncate font-mono text-[12px] tracking-[0.04em]">
                         {item.label}
                       </span>
                     </span>
                     {item.hint ? (
-                      <span className="shrink-0 font-mono text-[11px] tracking-[0.04em] text-[#A1A1AA]">
-                        {item.hint}
-                      </span>
+                      <>
+                        <span className="shrink-0 font-mono text-[10.5px] tracking-[0.04em] text-[#A1A1AA] sm:hidden">
+                          {item.compactHint ?? item.hint}
+                        </span>
+                        <span className="hidden shrink-0 font-mono text-[11px] tracking-[0.04em] text-[#A1A1AA] sm:inline">
+                          {item.hint}
+                        </span>
+                      </>
                     ) : null}
                   </button>
                 </div>
@@ -505,15 +516,9 @@ function CommandPaletteBody({
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-[#27272A] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA]">
-        <span className="flex items-center gap-3">
-          <span>↑↓ NAVIGATE</span>
-          <span className="inline-flex items-center gap-1">
-            <KeyReturn size={12} weight="light" aria-hidden="true" />
-            SELECT
-          </span>
-        </span>
-        <span>ESC CLOSE</span>
+      <div className="hidden items-center justify-between border-[#27272A] border-t px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#A1A1AA] sm:flex">
+        <span>↑↓ navigate · ↵ select</span>
+        <span>esc close</span>
       </div>
     </div>
   );

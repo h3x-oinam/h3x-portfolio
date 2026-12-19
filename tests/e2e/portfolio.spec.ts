@@ -123,7 +123,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     ).toBeVisible();
     await expect(
       page.getByText(
-        'Building at the intersection of artificial intelligence, technology, design and human curiosity.'
+        'I build web, mobile and intelligent systems at the intersection of software engineering, design and human curiosity.'
       )
     ).toBeVisible();
 
@@ -161,6 +161,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     // Ensure Personal Manifest footer is rendered and activates once
     await expect(page.getByText('// PERSONAL MANIFEST')).toBeVisible();
+    await expect(
+      page.getByText('Human-directed. AI-accelerated. Evidence-driven.')
+    ).toBeVisible();
     await expect(page.getByText('Human by nature.')).toBeVisible();
     await expect(page.getByText('Curious by default.')).toBeVisible();
     await expect(page.getByText('Building with AI.')).toBeVisible();
@@ -291,7 +294,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     );
   });
 
-  test('opens coming-soon placeholder for Telegram, X, selected-work/, and field-notes/', async ({
+  test('opens coming-soon placeholder for Telegram, X, field-notes/, and unlinked selected-work items', async ({
     page,
   }) => {
     await page.goto('/');
@@ -307,11 +310,24 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await dialog.getByRole('button', { name: /return to index/i }).click();
     await expect(dialog).toHaveCount(0);
 
-    await page.getByRole('button', { name: /selected-work\//i }).click();
+    // Selected work renders inline from GitHub Overview alignment
+    const selectedList = page.getByTestId('selected-work-list');
+    await expect(selectedList).toBeVisible();
+    await expect(
+      page.getByTestId('selected-work-row-h3x-portfolio')
+    ).toHaveAttribute('href', 'https://github.com/h3x-oinam/h3x-portfolio');
+    await page.getByTestId('selected-work-row-lyk').click();
+    await expect(
+      page.locator('dialog[open]').getByRole('heading', { name: 'LYK' })
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+
+    await page.getByRole('button', { name: /field-notes\//i }).click();
     await expect(
       page
         .locator('dialog[open]')
-        .getByRole('heading', { name: 'selected-work/' })
+        .getByRole('heading', { name: 'field-notes/' })
     ).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
@@ -462,6 +478,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       'swarm-orchestrator',
       'mcp-skill-runtime',
       'md-directive-engine',
+      'obsidian-graph-memory',
     ] as const;
 
     for (const id of cardIds) {
@@ -487,6 +504,25 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       );
     }
 
+    // Right-edge hover must not shift geometry or oscillate active state
+    for (const id of cardIds) {
+      const card = page.getByTestId(`experiment-row-${id}`);
+      await card.scrollIntoViewIfNeeded();
+      const before = await card.boundingBox();
+      expect(before).not.toBeNull();
+      await page.mouse.move(
+        before!.x + before!.width - 1,
+        before!.y + before!.height / 2
+      );
+      await page.waitForTimeout(250);
+      const after = await card.boundingBox();
+      expect(Math.abs(after!.x - before!.x)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(after!.height - before!.height)).toBeLessThanOrEqual(0.5);
+      await expect(card).toHaveAttribute('data-preview-active', 'true');
+      await page.mouse.move(10, 10);
+      await page.waitForTimeout(100);
+    }
+
     // Selecting an experiment from Command Palette focuses inline card without opening a modal
     await page.keyboard.press('Control+k');
     await expect(page.locator('dialog[open]')).toBeVisible();
@@ -499,6 +535,45 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await expect(
       page.getByTestId('experiment-row-mcp-skill-runtime')
     ).toBeFocused();
+
+    // Switching experiments via [ INDEX ] click must not let scroll-induced hover hijack active state
+    await page
+      .getByRole('button', { name: /open project and command index/i })
+      .click();
+    await page
+      .locator('dialog[open]')
+      .getByRole('option', { name: /swarm orchestrator/i })
+      .click();
+    await page.waitForTimeout(350);
+    await expect(
+      page.getByTestId('experiment-row-swarm-orchestrator')
+    ).toHaveAttribute('data-preview-active', 'true');
+    await expect(
+      page.getByTestId('experiment-row-mcp-skill-runtime')
+    ).toHaveAttribute('data-preview-active', 'false');
+    await expect(page.getByTestId('code-backdrop')).toHaveAttribute(
+      'data-code-context',
+      'swarm-orchestrator'
+    );
+
+    await page
+      .getByRole('button', { name: /open project and command index/i })
+      .click();
+    await page
+      .locator('dialog[open]')
+      .getByRole('option', { name: /mcp/i })
+      .click();
+    await page.waitForTimeout(350);
+    await expect(
+      page.getByTestId('experiment-row-mcp-skill-runtime')
+    ).toHaveAttribute('data-preview-active', 'true');
+    await expect(
+      page.getByTestId('experiment-row-swarm-orchestrator')
+    ).toHaveAttribute('data-preview-active', 'false');
+    await expect(page.getByTestId('code-backdrop')).toHaveAttribute(
+      'data-code-context',
+      'mcp-skill-runtime'
+    );
   });
 
   test('audio preference persists in localStorage and Changelog dialog opens cleanly', async ({

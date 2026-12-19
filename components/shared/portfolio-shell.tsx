@@ -42,14 +42,37 @@ function PortfolioShellInner() {
   const [emailCopyStatus, setEmailCopyStatus] = useState<CopyState>('idle');
   const toastTimer = useTimeout();
   const focusRafRef = useRef<number | null>(null);
+  const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const lockedPointerRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
+    const trackPointer = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      lastPointerRef.current = { x: event.clientX, y: event.clientY };
+    };
+    window.addEventListener('pointermove', trackPointer, { passive: true });
     return () => {
+      window.removeEventListener('pointermove', trackPointer);
       if (focusRafRef.current !== null) {
         window.cancelAnimationFrame(focusRafRef.current);
       }
     };
   }, []);
+
+  const canApplyHover = useCallback(
+    (event: React.PointerEvent<HTMLElement>) => {
+      if (event.pointerType === 'touch') return false;
+      const locked = lockedPointerRef.current;
+      if (!locked) return true;
+      // Suppress synthetic pointerenter fired when smooth scroll moves another card under a stationary cursor.
+      const moved =
+        Math.hypot(event.clientX - locked.x, event.clientY - locked.y) > 4;
+      if (!moved) return false;
+      lockedPointerRef.current = null;
+      return true;
+    },
+    []
+  );
 
   const closeDialog = useCallback(() => {
     setActiveDialog(null);
@@ -62,6 +85,9 @@ function PortfolioShellInner() {
   // Experiments live inline: selecting from Command Palette focuses the card instead of opening a dialog
   const focusProjectCard = useCallback(
     (projectId: string) => {
+      lockedPointerRef.current = lastPointerRef.current
+        ? { ...lastPointerRef.current }
+        : { x: -1, y: -1 };
       setActiveDialog(null);
       setActivePreviewId(projectId);
       if (focusRafRef.current !== null) {
@@ -150,6 +176,7 @@ function PortfolioShellInner() {
             activePreviewId={activePreviewId}
             onPreviewChange={setActivePreviewId}
             onOpenPlaceholder={openPlaceholder}
+            canApplyHover={canApplyHover}
           />
 
           <ManifestFooter

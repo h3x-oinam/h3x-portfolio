@@ -67,7 +67,10 @@ export function ManifestFooter({
         >
           {SITE_CONFIG.manifesto.label}
         </motion.p>
-        <p className="font-sans text-[14.5px] leading-[1.65] text-[#D4D4D8]">
+        <p className="font-mono text-[11px] tracking-[0.04em] text-[#D4D4D8]">
+          {SITE_CONFIG.manifesto.philosophy}
+        </p>
+        <p className="font-sans text-[14.5px] leading-[1.65] text-[#A1A1AA]">
           {SITE_CONFIG.manifesto.lines.map((line, idx) => (
             <span key={line} className="block sm:inline">
               {line}

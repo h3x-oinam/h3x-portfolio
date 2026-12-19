@@ -4,7 +4,10 @@ export type WorkspaceDirectoryId =
   'selected-work' | 'experiments' | 'field-notes';
 
 export type ExperimentId =
-  'swarm-orchestrator' | 'mcp-skill-runtime' | 'md-directive-engine';
+  | 'swarm-orchestrator'
+  | 'mcp-skill-runtime'
+  | 'md-directive-engine'
+  | 'obsidian-graph-memory';
 
 export interface WorkspaceDirectory {
   id: WorkspaceDirectoryId;
@@ -78,17 +81,64 @@ export const PROJECT_CODE_SNIPPETS: Record<ExperimentId, ProjectCodeSnippet> = {
       ']);',
     ],
   },
+  'obsidian-graph-memory': {
+    highlightLines: [4, 7],
+    lines: [
+      '// experiment: obsidian-graph-memory',
+      '',
+      'const graph = await memory.sync({',
+      '  vault: "obsidian (*.md + [[links]])",',
+      '  store: "ladybugdb (local graph)",',
+      '  transport: "fastmcp (stdio)",',
+      '  ops: ["read", "write", "search"],',
+      '});',
+    ],
+  },
 };
+
+export interface SelectedWorkItem {
+  id: string;
+  title: string;
+  summary: string;
+  badge: string;
+  status: AvailabilityStatus;
+  href?: string;
+}
+
+export const SELECTED_WORK: readonly SelectedWorkItem[] = [
+  {
+    id: 'h3x-portfolio',
+    title: 'H3X Portfolio',
+    summary: 'Terminal Noir digital identity and creative engineering.',
+    badge: 'Public repo',
+    status: 'available',
+    href: 'https://github.com/h3x-oinam/h3x-portfolio',
+  },
+  {
+    id: 'lyk',
+    title: 'LYK',
+    summary: 'Cross-platform mobile application engineering.',
+    badge: 'In progress',
+    status: 'coming-soon',
+  },
+  {
+    id: 'core-os-learning',
+    title: 'Core OS / Learning',
+    summary: 'AI-assisted learning and interactive computing.',
+    badge: 'Research',
+    status: 'coming-soon',
+  },
+] as const;
 
 export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
   {
     id: 'selected-work',
     path: 'selected-work/',
     label: 'Selected Work',
-    summary: 'Shipped software products and engineering case studies.',
-    status: 'coming-soon',
+    summary: 'Shipped software products and active engineering work.',
+    status: 'available',
     placeholderDetail:
-      'Detailed software case studies are being curated and documented.',
+      'Selected work entries are displayed directly inside the workspace.',
   },
   {
     id: 'experiments',
@@ -164,6 +214,24 @@ export const PROJECTS: readonly PortfolioProject[] = [
     publicationStatus: 'available',
     demoStatus: 'available',
     demoType: 'md-directive-engine',
+    liveUrlStatus: 'coming-soon',
+  },
+  {
+    id: 'obsidian-graph-memory',
+    slug: 'obsidian-graph-memory',
+    title: 'OBSIDIAN GRAPH MEMORY',
+    year: '2026',
+    directory: 'experiments',
+    category: 'Local Memory',
+    description:
+      'Index Obsidian Markdown notes and [[wikilinks]] in a local LadybugDB graph.',
+    technicalNote:
+      'Cross-repo decisions and handoffs served locally via FastMCP over stdio.',
+    stack: ['Obsidian', 'LadybugDB', 'FastMCP'],
+    featured: true,
+    publicationStatus: 'available',
+    demoStatus: 'available',
+    demoType: 'obsidian-graph-memory',
     liveUrlStatus: 'coming-soon',
   },
 ] as const;
