@@ -11,6 +11,7 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ### Changed
 
+- Delayed initial drone launch to `2000ms`, slowed delivery (`4050ms`) and ambient inspection (`3000ms`) cadence for clear readability, enlarged and sharpened the micro-drone silhouette, and routed compact mobile flights around the centered portrait through opposite dark side gutters (`lib/drone-config.ts`, `hooks/use-flight-geometry.ts`, `components/identity/autonomous-drone.tsx`).
 - Activated live Telegram (`https://t.me/h3xoinam`) and X (`https://x.com/h3x_oinam`) profile links in `lib/site-config.ts`.
 - Simplified the `[ INDEX ]` command palette (`components/dialogs/command-palette.tsx`) to a quieter monochrome list with compact mobile hints, directory scroll navigation for available directories, and keyboard/pointer selection guards.
 

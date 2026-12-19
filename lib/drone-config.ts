@@ -23,6 +23,7 @@ export interface FlightGeometry {
   dotDiameter: number;
   fontSize: number;
   isCompactViewport: boolean;
+  heroWidth?: number;
 }
 
 export interface CubicCurve {
@@ -55,24 +56,24 @@ export const INSTRUMENT_SERIF_I_METRICS = {
 } as const;
 
 export const DRONE_TIMINGS = {
-  initialDelayMs: 750,
+  initialDelayMs: 2000,
   ambientIdleThresholdMs: 35_000,
   delivery: {
-    preparingMs: 120,
-    emergingMs: 260,
-    outboundMs: 460,
-    hoverMs: 140,
-    deliveringMs: 150,
-    returningMs: 520,
-    dockingMs: 250,
+    preparingMs: 180,
+    emergingMs: 560,
+    outboundMs: 1050,
+    hoverMs: 460,
+    deliveringMs: 420,
+    returningMs: 930,
+    dockingMs: 450,
   },
   inspection: {
-    preparingMs: 80,
-    emergingMs: 220,
-    outboundMs: 380,
-    hoverMs: 160,
-    returningMs: 400,
-    dockingMs: 220,
+    preparingMs: 140,
+    emergingMs: 420,
+    outboundMs: 860,
+    hoverMs: 420,
+    returningMs: 780,
+    dockingMs: 380,
   },
 } as const;
 
@@ -167,14 +168,14 @@ export function computeDroneTiltDeg(dx: number, maxDeg = 5.5): number {
 }
 
 export function buildFlightPaths(geometry: FlightGeometry): FlightPaths {
-  const { dock, targetDot, isCompactViewport } = geometry;
-  const payloadOffsetY = isCompactViewport ? 9 : 11;
-  const dropClearance = isCompactViewport ? 6 : 8;
+  const { dock, targetDot, isCompactViewport, heroWidth } = geometry;
+  const payloadOffsetY = isCompactViewport ? 11 : 12;
+  const dropClearance = isCompactViewport ? 7 : 8;
 
   // Emerge from the lower-right perimeter of the neural logo
   const exitPoint: Point2D = {
-    x: dock.x + (isCompactViewport ? 9 : 11),
-    y: dock.y + (isCompactViewport ? 10 : 12),
+    x: dock.x + (isCompactViewport ? 10 : 11),
+    y: dock.y + (isCompactViewport ? 11 : 12),
   };
 
   // Hover point positions the drone chassis directly above the lowercase i dot
@@ -184,7 +185,55 @@ export function buildFlightPaths(geometry: FlightGeometry): FlightPaths {
   };
 
   const dx = hoverPoint.x - exitPoint.x;
+  const dy = hoverPoint.y - exitPoint.y;
   const midX = exitPoint.x + dx * 0.52;
+
+  // On centered mobile layouts, the portrait sits between logo and heading;
+  // route outbound/return through opposite dark side gutters so the drone stays crisp.
+  if (isCompactViewport && dy > 90) {
+    const lanePad = 14;
+    const width =
+      heroWidth ?? Math.max(280, Math.max(exitPoint.x, hoverPoint.x) * 2);
+    const leftCtrlX = lanePad;
+    const rightCtrlX = Math.max(width - lanePad, hoverPoint.x + 60);
+    const spanY = hoverPoint.y - exitPoint.y;
+
+    const outbound: CubicCurve = {
+      p0: exitPoint,
+      p1: {
+        x: leftCtrlX,
+        y: exitPoint.y + spanY * 0.24,
+      },
+      p2: {
+        x: leftCtrlX,
+        y: exitPoint.y + spanY * 0.78,
+      },
+      p3: hoverPoint,
+    };
+
+    const inbound: CubicCurve = {
+      p0: hoverPoint,
+      p1: {
+        x: rightCtrlX,
+        y: exitPoint.y + spanY * 0.74,
+      },
+      p2: {
+        x: rightCtrlX,
+        y: exitPoint.y + spanY * 0.2,
+      },
+      p3: exitPoint,
+    };
+
+    return {
+      dock,
+      exitPoint,
+      hoverPoint,
+      targetDot,
+      payloadOffsetY,
+      outbound,
+      inbound,
+    };
+  }
 
   // Outbound shallow controlled arc through negative space
   const outbound: CubicCurve = {

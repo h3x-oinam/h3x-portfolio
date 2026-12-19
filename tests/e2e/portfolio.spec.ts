@@ -823,7 +823,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       name: 'Oliver Oinam',
     });
 
-    // 1. Concealed before activation (after 400ms hero settle, before 750ms drone launch)
+    // 1. Concealed before activation (after 420ms hero settle, before 2000ms drone launch)
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(420);
     await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
@@ -832,7 +832,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     // 2. Initial arrival mission executes automatically and completes cleanly
     await expect(hero).toHaveAttribute('data-missions-completed', '1', {
-      timeout: 5000,
+      timeout: 8500,
     });
     await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
     await expect(hero).toHaveAttribute('data-dot-detached', 'false');
@@ -848,7 +848,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     // 3. Browser refresh triggers automatic initial delivery again
     await page.reload();
     await expect(hero).toHaveAttribute('data-missions-completed', '1', {
-      timeout: 5000,
+      timeout: 8500,
     });
 
     // 4. Logo click replays delivery & ignores overlapping rapid clicks
@@ -892,7 +892,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await logoBtn.click();
     await expect(page.getByTestId('autonomous-drone')).toHaveCount(1);
     await expect(hero).toHaveAttribute('data-missions-completed', '2', {
-      timeout: 4000,
+      timeout: 6500,
     });
     await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
 
@@ -900,7 +900,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await logoBtn.focus();
     await page.keyboard.press('Enter');
     await expect(hero).toHaveAttribute('data-missions-completed', '3', {
-      timeout: 4000,
+      timeout: 6500,
     });
     await expect(hero).toHaveAttribute('data-dot-detached', 'false');
   });
@@ -911,7 +911,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await page.addInitScript(() => {
       (
         window as unknown as { __H3X_OINAM_IDLE_MS__?: number }
-      ).__H3X_OINAM_IDLE_MS__ = 3200;
+      ).__H3X_OINAM_IDLE_MS__ = 7200;
     });
 
     await page.setViewportSize({ width: 1366, height: 768 });
@@ -919,9 +919,9 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
 
     const hero = page.getByTestId('hero-assembly');
 
-    // Initial delivery finishes (~2.65s), then ambient inspection fires once (~3.2s)
+    // Initial delivery finishes (~6.05s), then ambient inspection fires once (~7.2s + ~3.0s)
     await expect(hero).toHaveAttribute('data-ambient-completed', 'true', {
-      timeout: 7000,
+      timeout: 15000,
     });
     await expect(hero).toHaveAttribute('data-dot-detached', 'false');
     await expect(hero).toHaveAttribute('data-drone-phase', 'DOCKED');
@@ -970,7 +970,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     const hero = page.getByTestId('hero-assembly');
     // Wait for initial automatic delivery to complete
     await expect(hero).toHaveAttribute('data-missions-completed', '1', {
-      timeout: 5000,
+      timeout: 8500,
     });
     await page.waitForTimeout(350);
 
@@ -983,7 +983,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       'data-drone-phase',
       /OUTBOUND|HOVERING/,
       {
-        timeout: 2000,
+        timeout: 2800,
       }
     );
     await page.screenshot({
@@ -992,9 +992,28 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     });
 
     await expect(hero).toHaveAttribute('data-missions-completed', '2', {
-      timeout: 4000,
+      timeout: 6500,
     });
     await page.waitForTimeout(450);
+
+    // Capture a mobile (390x844) mid-flight frame verifying side-gutter routing around the portrait
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(200);
+    await logoBtn.click();
+    await expect(hero).toHaveAttribute('data-drone-phase', 'OUTBOUND', {
+      timeout: 2800,
+    });
+    await page.waitForTimeout(480);
+    await page.screenshot({
+      path: path.join(
+        SCREENSHOT_DIR,
+        'project-i-drone-midflight-mobile-390x844.png'
+      ),
+      fullPage: false,
+    });
+    await expect(hero).toHaveAttribute('data-missions-completed', '3', {
+      timeout: 6500,
+    });
 
     const video = page.video();
     await context.close();

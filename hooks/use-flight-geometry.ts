@@ -95,6 +95,7 @@ export function useFlightGeometry({
       dotDiameter,
       fontSize,
       isCompactViewport: window.innerWidth < 640,
+      heroWidth: heroRect.width,
     };
 
     if (geometryChangedMaterially(prevGeoRef.current, next)) {
