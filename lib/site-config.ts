@@ -98,6 +98,17 @@ export const SITE_CONFIG = {
   },
   changelog: [
     {
+      version: '0.7.0',
+      date: '2026-12-19',
+      summary:
+        'Obsidian Graph Memory experiment, live social links, index/hover fixes, and deliberate mobile drone pacing.',
+      highlights: [
+        'Added OBSIDIAN GRAPH MEMORY as the 4th experiment with a faceted knowledge-graph SVG animation and synced right-rail snippet.',
+        'Aligned hero bio, manifest philosophy, inspect modal stack, and inline selected-work/ entries with the h3x-oinam GitHub Overview; activated live Telegram (t.me/h3xoinam) and X (x.com/h3x_oinam) links.',
+        'Simplified the [ INDEX ] palette, fixed experiment card hover oscillation and scroll-induced hover races, delayed/slowed the micro-drone (2s delay, 4.05s delivery), and routed mobile flights through dark side gutters.',
+      ],
+    },
+    {
       version: '0.6.0',
       date: '2026-12-18',
       summary:
