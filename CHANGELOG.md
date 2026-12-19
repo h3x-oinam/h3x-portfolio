@@ -4,6 +4,10 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ## [Unreleased]
 
+### Changed
+
+- Increased readable prose size in `selected-work/` summaries and `experiments/` descriptions to `13.5px` on mobile and `14px` on desktop following a scoped `look.mjs` typography audit (`components/workspace/workspace-index.tsx`).
+
 ## [0.7.0] - 2026-12-19
 
 ### Added

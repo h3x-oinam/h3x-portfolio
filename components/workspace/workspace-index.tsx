@@ -148,10 +148,10 @@ export function WorkspaceIndex({
                     const inner = (
                       <>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate font-mono text-[12.5px] font-medium tracking-[0.04em] text-[#F4F4F5] transition-colors duration-150 group-hover:text-[#A6B8A0] sm:text-[13px]">
+                          <span className="block truncate font-mono text-[13px] font-medium tracking-[0.04em] text-[#F4F4F5] transition-colors duration-150 group-hover:text-[#A6B8A0] sm:text-[13.5px]">
                             {item.title}
                           </span>
-                          <span className="mt-0.5 block font-sans text-[12.5px] leading-[1.45] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:text-[13px]">
+                          <span className="mt-0.5 block font-sans text-[13.5px] leading-[1.45] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:text-[14px]">
                             {item.summary}
                           </span>
                         </span>
@@ -341,7 +341,7 @@ export function WorkspaceIndex({
                             </span>
                           </span>
 
-                          <span className="mt-1.5 block min-h-[4.5em] font-sans text-[13.5px] leading-[1.5] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:mt-1 sm:min-h-[2.9em] sm:text-[13px] sm:leading-[1.45]">
+                          <span className="mt-1.5 block min-h-[4.5em] font-sans text-[13.5px] leading-[1.5] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:mt-1 sm:min-h-[2.9em] sm:text-[14px] sm:leading-[1.45]">
                             {isPreviewActive
                               ? project.technicalNote
                               : project.description}
