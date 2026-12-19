@@ -11,6 +11,7 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ### Changed
 
+- Activated live Telegram (`https://t.me/h3xoinam`) and X (`https://x.com/h3x_oinam`) profile links in `lib/site-config.ts`.
 - Simplified the `[ INDEX ]` command palette (`components/dialogs/command-palette.tsx`) to a quieter monochrome list with compact mobile hints, directory scroll navigation for available directories, and keyboard/pointer selection guards.
 
 ### Fixed

@@ -99,6 +99,14 @@ describe('portfolio-utils & data integrity', () => {
       SITE_CONFIG.channels.map((c) => c.id),
       ['telegram', 'x']
     );
+    const telegram = SITE_CONFIG.channels.find((c) => c.id === 'telegram');
+    assert.equal(telegram?.status, 'available');
+    assert.equal(telegram?.href, 'https://t.me/h3xoinam');
+    assert.equal(telegram?.handle, '@h3xoinam');
+    const xChannel = SITE_CONFIG.channels.find((c) => c.id === 'x');
+    assert.equal(xChannel?.status, 'available');
+    assert.equal(xChannel?.href, 'https://x.com/h3x_oinam');
+    assert.equal(xChannel?.handle, '@h3x_oinam');
     for (const channel of SITE_CONFIG.channels) {
       if (channel.status === 'coming-soon') {
         assert.equal(channel.href, undefined);
