@@ -2,11 +2,18 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { AiBrandSymbol } from '@/components/identity/ai-brand-symbol';
 import { AutonomousDrone } from '@/components/identity/autonomous-drone';
 import { useDroneMission } from '@/hooks/use-drone-mission';
 import { useFlightGeometry } from '@/hooks/use-flight-geometry';
+import { usePageVisible } from '@/hooks/use-page-visible';
 import { useReducedMotionSafe } from '@/hooks/use-reduced-motion-safe';
 import { INSTRUMENT_SERIF_I_METRICS } from '@/lib/drone-config';
 import {
@@ -16,17 +23,28 @@ import {
 } from '@/lib/motion-tokens';
 import { SITE_CONFIG } from '@/lib/site-config';
 
+const subscribeNoop = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 interface HeroEntranceProps {
   isDialogOpen?: boolean;
 }
 
 export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
   const reducedMotion = useReducedMotionSafe();
+  const isClient = useSyncExternalStore(
+    subscribeNoop,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+  const pageVisible = usePageVisible();
   const heroRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLButtonElement>(null);
   const iGlyphRef = useRef<HTMLSpanElement>(null);
   const droneNodeRef = useRef<HTMLDivElement>(null);
   const payloadDotRef = useRef<HTMLSpanElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const cancelRef = useRef<() => void>(() => {});
   const handleGeometryShift = useCallback(() => {
@@ -58,6 +76,22 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
   const dotDiameter = geometry?.dotDiameter ?? 3.4;
 
   const [avatarFailed, setAvatarFailed] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const showVideo = isClient && !reducedMotion && !videoFailed;
+
+  useEffect(() => {
+    if (!showVideo) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    if (pageVisible) {
+      video.play()?.catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [pageVisible, showVideo]);
+
   // A priority image can fail before hydration attaches onError, so also
   // inspect the element's load state once it mounts.
   const avatarRef = useCallback((img: HTMLImageElement | null) => {
@@ -81,29 +115,45 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
         {SITE_CONFIG.github.handle}
       </span>
     </span>
-  ) : (
-    // Native <picture> ensures reduced-motion browsers select the static JPEG during
-    // SSR/first paint without flashing or downloading the animated GIF first.
-    <picture className="block aspect-square w-full">
+  ) : showVideo ? (
+    <video
+      ref={videoRef}
+      autoPlay
+      loop
+      muted
+      playsInline
+      disablePictureInPicture
+      disableRemotePlayback
+      preload="auto"
+      poster={SITE_CONFIG.github.staticAvatarSrc}
+      width={800}
+      height={800}
+      aria-label={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
+      onError={() => setVideoFailed(true)}
+      data-testid="github-profile-image"
+      className="block aspect-square h-auto w-full select-none object-cover transition-opacity duration-200 group-hover:opacity-90"
+    >
+      <source src={SITE_CONFIG.github.avatarWebmSrc} type="video/webm" />
       <source
-        media="(prefers-reduced-motion: reduce)"
-        srcSet={SITE_CONFIG.github.staticAvatarSrc}
-        type="image/jpeg"
+        src={SITE_CONFIG.github.avatarMp4Src}
+        type="video/mp4"
+        onError={() => setVideoFailed(true)}
       />
-      <Image
-        ref={avatarRef}
-        src={SITE_CONFIG.github.avatarSrc}
-        alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
-        width={384}
-        height={384}
-        unoptimized
-        loading="eager"
-        fetchPriority="high"
-        onError={() => setAvatarFailed(true)}
-        data-testid="github-profile-image"
-        className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
-      />
-    </picture>
+    </video>
+  ) : (
+    <Image
+      ref={avatarRef}
+      src={SITE_CONFIG.github.staticAvatarSrc}
+      alt={`${SITE_CONFIG.name} monochrome pixel-art workspace portrait`}
+      width={800}
+      height={800}
+      unoptimized
+      loading="eager"
+      fetchPriority="high"
+      onError={() => setAvatarFailed(true)}
+      data-testid="github-profile-image"
+      className="block aspect-square h-auto w-full select-none transition-opacity duration-200 group-hover:opacity-90"
+    />
   );
 
   // Split hero display name cleanly around the lowercase "i" while preserving exact semantic text

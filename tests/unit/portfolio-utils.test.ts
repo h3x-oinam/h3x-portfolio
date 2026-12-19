@@ -93,6 +93,16 @@ describe('portfolio-utils & data integrity', () => {
     assert.equal(SITE_CONFIG.github.label, 'GITHUB');
     assert.equal(SITE_CONFIG.github.href, 'https://github.com/h3x-oinam');
     assert.equal(SITE_CONFIG.github.handle, '@h3x-oinam');
+    assert.equal(SITE_CONFIG.github.avatarSrc, '/assets/github-profile.gif');
+    assert.equal(
+      SITE_CONFIG.github.avatarWebmSrc,
+      '/assets/github-profile.webm'
+    );
+    assert.equal(SITE_CONFIG.github.avatarMp4Src, '/assets/github-profile.mp4');
+    assert.equal(
+      SITE_CONFIG.github.staticAvatarSrc,
+      '/assets/github-profile.png'
+    );
     assert.equal(SITE_CONFIG.github.status, 'available');
 
     assert.deepEqual(

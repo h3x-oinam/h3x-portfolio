@@ -11,6 +11,7 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ### Changed
 
+- Upgraded the hero portrait to 800x800 V4 WebM/MP4 video with an instant 800x800 PNG poster and reduced-motion static fallback, and updated public/assets/github-profile.gif to OINAM_GitHub_V4.gif (400x400, 4.94 MiB) for README compatibility.
 - Delayed initial drone launch to `2000ms`, slowed delivery (`4050ms`) and ambient inspection (`3000ms`) cadence for clear readability, enlarged and sharpened the micro-drone silhouette, and routed compact mobile flights around the centered portrait through opposite dark side gutters (`lib/drone-config.ts`, `hooks/use-flight-geometry.ts`, `components/identity/autonomous-drone.tsx`).
 - Activated live Telegram (`https://t.me/h3xoinam`) and X (`https://x.com/h3x_oinam`) profile links in `lib/site-config.ts`.
 - Simplified the `[ INDEX ]` command palette (`components/dialogs/command-palette.tsx`) to a quieter monochrome list with compact mobile hints, directory scroll navigation for available directories, and keyboard/pointer selection guards.

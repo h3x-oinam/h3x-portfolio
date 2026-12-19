@@ -61,9 +61,24 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     await expect(portrait).toBeVisible();
     await expect
       .poll(() =>
-        portrait.evaluate((el) => (el as HTMLImageElement).currentSrc)
+        portrait.evaluate((el) => (el as HTMLVideoElement).currentSrc)
       )
-      .toMatch(/\/assets\/github-profile\.gif$/);
+      .toMatch(/\/assets\/github-profile\.(webm|mp4)$/);
+    await expect
+      .poll(() =>
+        portrait.evaluate((el) => ({
+          tag: el.tagName,
+          w: (el as HTMLVideoElement).videoWidth,
+          h: (el as HTMLVideoElement).videoHeight,
+          ready: (el as HTMLVideoElement).readyState,
+        }))
+      )
+      .toMatchObject({ tag: 'VIDEO', w: 800, h: 800 });
+    await expect
+      .poll(() =>
+        portrait.evaluate((el) => (el as HTMLVideoElement).readyState)
+      )
+      .toBeGreaterThanOrEqual(2);
     const bio = page.getByTestId('hero-bio');
     const swarmCard = page.getByTestId('experiment-row-swarm-orchestrator');
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
@@ -625,11 +640,15 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     );
     await expect
       .poll(() =>
-        page
-          .getByTestId('github-profile-image')
-          .evaluate((el) => (el as HTMLImageElement).currentSrc)
+        page.getByTestId('github-profile-image').evaluate((el) => ({
+          tag: el.tagName,
+          src: (el as HTMLImageElement).currentSrc,
+        }))
       )
-      .toMatch(/\/assets\/github-profile\.jpg$/);
+      .toMatchObject({
+        tag: 'IMG',
+        src: expect.stringMatching(/\/assets\/github-profile\.png$/),
+      });
     await expect(
       page.getByTestId('experiment-graphic-swarm-orchestrator')
     ).toHaveAttribute('data-graphic-mode', 'reduced');
@@ -1045,7 +1064,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
   test('renders accessible portrait fallback when GitHub artwork fails to load', async ({
     page,
   }) => {
-    await page.route('**/assets/github-profile.{gif,jpg}', (route) =>
+    await page.route('**/assets/github-profile.{webm,mp4,gif,png}', (route) =>
       route.abort()
     );
     await page.goto('/');
