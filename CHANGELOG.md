@@ -4,6 +4,8 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-19
+
 ### Added
 
 - Added **OBSIDIAN GRAPH MEMORY** (`obsidian-graph-memory`) as the fourth experiment inside `./workspace/experiments/` with a custom faceted knowledge-graph SVG animation, reduced-motion static fallback, and synced right-rail snippet (`lib/portfolio-data.ts`, `components/workspace/experiment-graphic.tsx`, `app/globals.css`).

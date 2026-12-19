@@ -100,6 +100,17 @@ export const SITE_CONFIG = {
   },
   changelog: [
     {
+      version: '0.7.0',
+      date: '2026-12-19',
+      summary:
+        'V4 portrait video upgrade, Obsidian Graph Memory experiment, live social links, index/hover fixes, and deliberate mobile drone pacing.',
+      highlights: [
+        'Upgraded the hero portrait to 800x800 V4 WebM/MP4 video with an instant PNG poster and reduced-motion static fallback, and refreshed public/assets/github-profile.gif (400x400, 4.94 MiB) for README compatibility.',
+        'Added OBSIDIAN GRAPH MEMORY as the 4th experiment with a faceted knowledge-graph SVG animation and synced right-rail snippet; aligned hero bio, manifest philosophy, inspect modal stack, and inline selected-work/ entries with the h3x-oinam GitHub Overview.',
+        'Activated live Telegram (t.me/h3xoinam) and X (x.com/h3x_oinam) links, simplified the [ INDEX ] palette, fixed experiment card hover oscillation and scroll-induced hover races, delayed/slowed the micro-drone (2s delay, 4.05s delivery), and routed mobile flights through dark side gutters.',
+      ],
+    },
+    {
       version: '0.6.0',
       date: '2026-12-18',
       summary:
