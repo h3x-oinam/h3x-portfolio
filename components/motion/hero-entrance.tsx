@@ -130,13 +130,13 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
   ) : avatarFailed ? (
     <span
       data-testid="github-profile-fallback"
-      className="flex aspect-square w-full flex-col items-center justify-center gap-3 border border-[#27272A] bg-[#111113]"
+      className="flex aspect-square w-full flex-col items-center justify-center gap-3 border border-border-structural bg-surface"
     >
       <AiBrandSymbol
-        className="h-10 w-10 text-[#A6B8A0]"
+        className="h-10 w-10 text-accent-syntax"
         testId="github-profile-fallback-mark"
       />
-      <span className="font-mono text-[11px] tracking-[0.06em] text-[#A1A1AA]">
+      <span className="font-mono text-[11px] tracking-[0.06em] text-fg-muted">
         {SITE_CONFIG.github.handle}
       </span>
     </span>
@@ -195,7 +195,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
               width: `${dotDiameter}px`,
               height: `${dotDiameter}px`,
             }}
-            className="absolute left-0 top-0 rounded-full bg-[#F4F4F5] opacity-0"
+            className="absolute left-0 top-0 rounded-full bg-fg-primary opacity-0"
           />
         </div>
       ) : null}
@@ -206,15 +206,15 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
           type="button"
           onClick={mission.triggerUserReplay}
           aria-label="Replay autonomous assembly animation"
-          className="group relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-transparent transition-colors duration-150 hover:border-[#A6B8A0]/45 sm:h-8 sm:w-8"
+          className="group relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-transparent transition-colors duration-150 hover:border-accent-syntax/45 sm:h-8 sm:w-8"
         >
-          <AiBrandSymbol className="h-7 w-7 shrink-0 text-[#A6B8A0] transition-opacity duration-150 group-hover:opacity-100" />
+          <AiBrandSymbol className="h-7 w-7 shrink-0 text-accent-syntax transition-opacity duration-150 group-hover:opacity-100" />
         </button>
 
-        <p className="font-mono text-[13px] tracking-[0.06em] text-[#A1A1AA]">
+        <p className="font-mono text-[13px] tracking-[0.06em] text-fg-muted">
           {SITE_CONFIG.workspacePath.startsWith('~/') ? (
             <>
-              <span className="text-[#A6B8A0]">~/</span>
+              <span className="text-accent-syntax">~/</span>
               {SITE_CONFIG.workspacePath.slice(2)}
             </>
           ) : (
@@ -226,7 +226,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
       <div className="relative z-0 row-start-3 min-w-0 text-center sm:col-start-1 sm:row-start-2 sm:self-end sm:text-left">
         <motion.h1
           aria-label={SITE_CONFIG.heroName}
-          className="font-serif font-normal text-[38px] leading-[1.05] tracking-[-0.005em] text-[#F4F4F5] min-[380px]:text-[42px] sm:text-[length:var(--text-identity)]"
+          className="font-mono font-medium text-[36px] leading-[1.05] tracking-[-0.03em] text-fg-primary min-[380px]:text-[40px] sm:text-[length:var(--text-identity)]"
           initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
           animate={{ opacity: 1, y: 0 }}
           transition={
@@ -256,7 +256,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
                       top: `${INSTRUMENT_SERIF_I_METRICS.maskTopRatio * 100}%`,
                       height: `${INSTRUMENT_SERIF_I_METRICS.maskHeightRatio * 100}%`,
                     }}
-                    className="pointer-events-none absolute -inset-x-[1.5px] bg-[#09090B]"
+                    className="pointer-events-none absolute -inset-x-[1.5px] bg-canvas"
                   />
                 ) : null}
               </span>
@@ -269,7 +269,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
       </div>
 
       <motion.p
-        className="relative z-0 row-start-4 -mt-2 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0] min-[380px]:text-[11.5px] sm:col-start-1 sm:row-start-3 sm:mt-0 sm:text-left sm:text-[12px] sm:tracking-[0.12em]"
+        className="relative z-0 row-start-4 -mt-2 text-center font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-accent-syntax min-[380px]:text-[11.5px] sm:col-start-1 sm:row-start-3 sm:mt-0 sm:text-left sm:text-[12px] sm:tracking-[0.13em]"
         initial={
           reducedMotion ? false : { opacity: 0.88, y: subtleShift * 0.6 }
         }
@@ -289,7 +289,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
 
       <motion.p
         data-testid="hero-bio"
-        className="relative z-0 row-start-5 mx-auto max-w-[34ch] text-center font-sans text-[15.5px] leading-[1.65] text-[#D4D4D8] sm:col-start-1 sm:row-start-4 sm:mx-0 sm:max-w-[38ch] sm:text-left sm:text-[16px] sm:leading-[1.68] lg:text-[16.5px]"
+        className="relative z-0 row-start-5 mx-auto max-w-[34ch] text-center font-sans text-[15.5px] leading-[1.65] text-fg-secondary sm:col-start-1 sm:row-start-4 sm:mx-0 sm:max-w-[38ch] sm:text-left sm:text-[16px] sm:leading-[1.68] lg:text-[16.5px]"
         initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
         animate={{ opacity: 1, y: 0 }}
         transition={
@@ -328,7 +328,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
               rel="noopener noreferrer"
               aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
               data-testid="github-profile-link"
-              className={`group ${portraitFrameClass} focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A6B8A0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090B]`}
+              className={`group ${portraitFrameClass} focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-syntax focus-visible:ring-offset-4 focus-visible:ring-offset-canvas`}
             >
               {portraitContent}
             </a>

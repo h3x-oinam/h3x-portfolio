@@ -50,11 +50,11 @@ export function ManifestFooter({
       ref={footerRef}
       data-testid="manifest-footer"
       data-footer-activated={activated ? 'true' : 'false'}
-      className="border-t border-[#27272A] pt-6"
+      className="border-t border-border-structural pt-8"
     >
-      <div className="space-y-2 text-center sm:text-left">
+      <div className="space-y-2.5 text-center sm:text-left">
         <motion.p
-          className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]"
+          className="font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-accent-syntax"
           animate={
             activated && !reducedMotion
               ? { opacity: [0.65, 1] }
@@ -67,10 +67,10 @@ export function ManifestFooter({
         >
           {SITE_CONFIG.manifesto.label}
         </motion.p>
-        <p className="font-mono text-[11px] tracking-[0.04em] text-[#D4D4D8]">
+        <p className="font-mono text-[12px] font-medium tracking-[0.03em] text-fg-primary">
           {SITE_CONFIG.manifesto.philosophy}
         </p>
-        <p className="font-sans text-[14.5px] leading-[1.65] text-[#A1A1AA]">
+        <p className="font-sans text-[14.5px] leading-[1.65] text-fg-muted">
           {SITE_CONFIG.manifesto.lines.map((line, idx) => (
             <span key={line} className="block sm:inline">
               {line}
@@ -82,14 +82,14 @@ export function ManifestFooter({
         </p>
       </div>
 
-      <div className="mt-5 flex flex-col items-center gap-y-3 border-t border-[#27272A]/80 pt-4 text-center font-mono text-[11.5px] tracking-[0.05em] text-[#A1A1AA] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:text-left sm:text-[11px]">
+      <div className="mt-6 flex flex-col items-center gap-y-3 border-t border-border-structural/80 pt-5 text-center font-mono text-[11.5px] tracking-[0.05em] text-fg-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:text-left sm:text-[11px]">
         <div className="flex flex-col items-center gap-y-0.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1">
           <div className="flex flex-wrap items-center justify-center gap-x-4 sm:contents">
             <a
               href={SITE_CONFIG.license.creditHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] items-center text-[#A1A1AA] transition-colors hover:text-[#F4F4F5] sm:min-h-0"
+              className="inline-flex min-h-[38px] items-center text-fg-muted transition-colors hover:text-fg-primary sm:min-h-0"
             >
               {SITE_CONFIG.copyright}
             </a>
@@ -112,7 +112,7 @@ export function ManifestFooter({
               href={SITE_CONFIG.license.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center text-[#D4D4D8] underline decoration-[#27272A] underline-offset-4 transition-colors hover:text-[#A6B8A0] hover:decoration-[#A6B8A0] sm:min-h-0"
+              className="inline-flex min-h-[44px] items-center text-fg-secondary underline decoration-border-structural underline-offset-4 transition-colors hover:text-accent-syntax hover:decoration-accent-syntax sm:min-h-0"
             >
               {SITE_CONFIG.license.label}
             </a>
@@ -125,7 +125,7 @@ export function ManifestFooter({
                 triggerSound('tick');
                 onOpenChangelog();
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center text-[#D4D4D8] underline decoration-[#27272A] underline-offset-4 transition-colors hover:text-[#A6B8A0] hover:decoration-[#A6B8A0] sm:min-h-0"
+              className="inline-flex min-h-[44px] cursor-pointer items-center text-fg-secondary underline decoration-border-structural underline-offset-4 transition-colors hover:text-accent-syntax hover:decoration-accent-syntax sm:min-h-0"
             >
               Changelog
             </button>
@@ -142,7 +142,7 @@ export function ManifestFooter({
                 ? 'Mute interface sound effects'
                 : 'Enable interface sound effects'
             }
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#27272A] text-[#A1A1AA] transition-colors hover:border-[#A6B8A0] hover:text-[#F4F4F5] sm:h-8 sm:w-8"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-border-structural text-fg-muted transition-colors hover:border-accent-syntax hover:text-fg-primary sm:h-8 sm:w-8"
           >
             {soundEnabled ? (
               <SpeakerHigh size={15} weight="light" aria-hidden="true" />
@@ -158,14 +158,14 @@ export function ManifestFooter({
               onOpenPalette();
             }}
             aria-label="Open command palette (Control or Command plus K)"
-            className="inline-flex h-10 cursor-pointer items-center justify-center border border-[#27272A] px-3 font-mono text-[11.5px] text-[#D4D4D8] transition-colors hover:border-[#A6B8A0] hover:text-[#F4F4F5] sm:h-8 sm:px-2.5 sm:text-[11px]"
+            className="inline-flex h-10 cursor-pointer items-center justify-center border border-border-structural px-3 font-mono text-[11.5px] text-fg-secondary transition-colors hover:border-accent-syntax hover:text-fg-primary sm:h-8 sm:px-2.5 sm:text-[11px]"
           >
             ⌘K
           </button>
 
           <span
             aria-hidden="true"
-            className="inline-flex items-baseline pl-1 font-mono text-[11px] tracking-[0.08em] text-[#A6B8A0]"
+            className="inline-flex items-baseline pl-1 font-mono text-[11px] font-medium tracking-[0.08em] text-accent-syntax"
           >
             <span>EOF</span>
             <motion.span

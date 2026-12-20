@@ -44,13 +44,13 @@ export function AiBrandSymbol({
       {/* Canvas-matched local docking occlusion polygon (conceals micro-drone behind logo without rectangular patch) */}
       <polygon
         points="16,4 26.5,10 26.5,22 16,28 5.5,22 5.5,10"
-        fill="#09090B"
+        fill="#0B0B0D"
       />
 
       {/* Outer neural lattice edges */}
       <motion.path
         d="M16 4L26.5 10V22L16 28L5.5 22V10L16 4Z"
-        stroke="#A6B8A0"
+        stroke="#A3AF9B"
         strokeWidth="1.15"
         strokeLinejoin="miter"
         initial={{ strokeOpacity: 0.42 }}
@@ -73,7 +73,7 @@ export function AiBrandSymbol({
       {/* Internal asymmetric intelligence pathways */}
       <motion.path
         d="M16 4L14 15.5M26.5 10L14 15.5M26.5 22L19.5 17.5M16 28L19.5 17.5M5.5 22L14 15.5M5.5 10L19.5 17.5M14 15.5L19.5 17.5"
-        stroke="#A6B8A0"
+        stroke="#A3AF9B"
         strokeWidth="1.1"
         initial={{ strokeOpacity: 0.72 }}
         animate={
@@ -100,7 +100,7 @@ export function AiBrandSymbol({
           cx={node.cx}
           cy={node.cy}
           r={node.r}
-          fill="#A6B8A0"
+          fill="#A3AF9B"
           style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
           initial={{ opacity: 0.85, scale: 1 }}
           animate={
@@ -129,7 +129,7 @@ export function AiBrandSymbol({
         cx="14"
         cy="15.5"
         r="2.15"
-        fill="#F4F4F5"
+        fill="#F0F0F0"
         style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial={{ opacity: 1, scale: 1 }}
         animate={
@@ -154,7 +154,7 @@ export function AiBrandSymbol({
         cx="19.5"
         cy="17.5"
         r="1.75"
-        fill="#A6B8A0"
+        fill="#A3AF9B"
         style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial={{ opacity: 0.9, scale: 1 }}
         animate={

@@ -18,24 +18,24 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
       className="max-w-[54ch]"
     >
       <div className="flex max-h-[84dvh] flex-col overflow-hidden">
-        <div className="flex items-start justify-between gap-4 border-b border-[#27272A] px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-border-structural px-6 py-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-syntax">
               {'// RELEASE LOG'}
             </p>
-            <h1
+            <h2
               id="changelog-title"
-              className="mt-1 font-serif text-[24px] font-normal text-[#F4F4F5]"
+              className="mt-1 font-mono text-[20px] font-medium tracking-[-0.02em] text-fg-primary"
             >
               Changelog
-            </h1>
+            </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close changelog dialog"
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[#27272A] text-[#A1A1AA] transition-colors hover:border-[#A6B8A0] hover:text-[#F4F4F5]"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-border-structural text-fg-muted transition-colors hover:border-accent-syntax hover:text-fg-primary"
           >
             <X size={14} weight="light" aria-hidden="true" />
           </button>
@@ -45,21 +45,21 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
           {SITE_CONFIG.changelog.map((release) => (
             <article
               key={release.version}
-              className="border-b border-[#27272A] pb-5 last:border-b-0 last:pb-0"
+              className="border-b border-border-structural pb-5 last:border-b-0 last:pb-0"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[12px]">
-                <span className="text-[#A6B8A0]">v{release.version}</span>
-                <span className="text-[#A1A1AA]">{release.date}</span>
+                <span className="text-accent-syntax">v{release.version}</span>
+                <span className="text-fg-muted">{release.date}</span>
               </div>
-              <p className="mt-2 font-sans text-[14.5px] font-medium text-[#F4F4F5]">
+              <p className="mt-2 font-sans text-[14.5px] font-medium text-fg-primary">
                 {release.summary}
               </p>
-              <ul className="mt-2.5 space-y-1.5 font-sans text-[13.5px] leading-[1.6] text-[#D4D4D8]">
+              <ul className="mt-2.5 space-y-1.5 font-sans text-[13.5px] leading-[1.6] text-fg-secondary">
                 {release.highlights.map((item) => (
                   <li key={item} className="flex gap-2">
                     <span
                       aria-hidden="true"
-                      className="font-mono text-[#A6B8A0]"
+                      className="font-mono text-accent-syntax"
                     >
                       -
                     </span>
@@ -71,7 +71,7 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
           ))}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#27272A] px-6 py-3 font-mono text-[11px] text-[#A1A1AA]">
+        <div className="flex items-center justify-between border-t border-border-structural px-6 py-3 font-mono text-[11px] text-fg-muted">
           <span>
             {SITE_CONFIG.buildDate
               ? `Built: ${SITE_CONFIG.buildDate}`
@@ -80,9 +80,9 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer text-[#A6B8A0] transition-colors hover:text-[#F4F4F5]"
+            className="cursor-pointer uppercase text-accent-syntax transition-colors hover:text-fg-primary"
           >
-            [ Close ]
+            [ CLOSE ]
           </button>
         </div>
       </div>

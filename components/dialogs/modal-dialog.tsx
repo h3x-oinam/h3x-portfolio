@@ -176,7 +176,7 @@ export function ModalDialog({
       {...({ closedby: 'any' } as Record<string, string>)}
       aria-labelledby={ariaLabelledBy}
       aria-label={ariaLabel}
-      className={`terminal-dialog m-auto max-h-[90dvh] w-[calc(100%-1rem)] overflow-hidden border border-[#27272A] bg-[#111113] p-0 text-[#F4F4F5] shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:w-[calc(100%-2rem)] ${className}`}
+      className={`terminal-dialog m-auto max-h-[90dvh] w-[calc(100%-1rem)] overflow-hidden border border-border-strong/80 bg-surface p-0 text-fg-primary shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:w-[calc(100%-2rem)] ${className}`}
     >
       {children}
     </dialog>

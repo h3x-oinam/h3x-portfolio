@@ -124,10 +124,10 @@ export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
     >
       <div
         className={`sticky top-24 w-[300px] overflow-hidden border bg-white/[0.015] font-mono transition-colors duration-300 xl:top-28 xl:w-[340px] ${
-          isActive ? 'border-white/[0.14]' : 'border-white/[0.09]'
+          isActive ? 'border-white/[0.16]' : 'border-white/[0.10]'
         }`}
       >
-        <div className="flex items-center justify-between border-white/[0.08] border-b px-3 py-2 text-[10px]">
+        <div className="flex items-center justify-between border-white/[0.08] border-b px-3.5 py-2 text-[10.5px]">
           <span className="truncate text-white/[0.22]">{headerPath}</span>
           <span className="shrink-0 pl-2 tracking-[0.14em] text-white/[0.18]">
             {isActive ? 'ACTIVE' : 'IDLE'}
@@ -135,7 +135,7 @@ export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
         </div>
 
         <div
-          className="relative h-[288px] overflow-hidden px-3 py-3 text-[11px] leading-[1.75] xl:h-[312px] xl:text-[11.5px]"
+          className="relative h-[288px] overflow-hidden px-3.5 py-3 text-[11px] leading-[1.75] xl:h-[312px] xl:text-[11.5px]"
           style={{
             maskImage:
               'linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)',
@@ -166,7 +166,7 @@ export function CodeBackdrop({ activeProject }: CodeBackdropProps) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-white/[0.08] border-t px-3 py-1.5 text-[9.5px] text-white/[0.18]">
+        <div className="flex items-center justify-between border-white/[0.08] border-t px-3.5 py-2 text-[10px] text-white/[0.18]">
           <span className="truncate">{footerMeta}</span>
           <span className="shrink-0 pl-2 tabular-nums">
             {snippet.lines.length} ln

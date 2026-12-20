@@ -4,6 +4,12 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ## [Unreleased]
 
+### Changed
+
+- Applied Terminal Noir Precision refinement pass: migrated typography from `Instrument Serif`/`Inter`/`JetBrains Mono` to `Geist Mono` and `Geist Sans`, centralized calibrated Tailwind v4 `@theme inline` tokens (`#0B0B0D`, `#111113`, `#161618`, `#F0F0F0`, `#C4C4C8`, `#9898A0`, `#A3AF9B`, `#262629`, `#3A3A40`), smoothed scrollbar hover transition, and recalibrated Geist Mono `i` tittle ratios (`app/layout.tsx`, `app/globals.css`, `app/opengraph-image.tsx`, `components/identity/ai-brand-symbol.tsx`, `components/motion/hero-entrance.tsx`, `lib/drone-config.ts`).
+- Tuned spacing, hierarchy, and semantic tokens across primary navigation, manifesto backdrop frame, `$ ls ./workspace`, `selected-work/`, `experiments/` readability, and footer rhythm; normalized experiment SVG stroke weights from 7 widths to 3 (`0.85`, `1`, `1.2`) (`components/navigation/primary-nav.tsx`, `components/identity/code-backdrop.tsx`, `components/workspace/workspace-index.tsx`, `components/workspace/experiment-graphic.tsx`, `components/footer/manifest-footer.tsx`).
+- Unified all 4 `<dialog>` modals (stronger border contrast, matching close controls, uppercase `[ CLOSE ]`, single-`<h1>` semantics via `<h2>`, balanced 8-token Inspect grid, tighter `v0.7.0` changelog highlights, and compact mobile `[ INDEX ]` rows so all 13 items fit without scroll clipping) (`components/dialogs/*.tsx`, `lib/site-config.ts`).
+
 ## [0.7.0] - 2026-12-19
 
 ### Added
