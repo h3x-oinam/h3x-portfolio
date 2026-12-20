@@ -100,6 +100,18 @@ export const SITE_CONFIG = {
   },
   changelog: [
     {
+      version: '0.8.0',
+      date: '2026-12-20',
+      summary:
+        'Terminal Noir Precision refinement, Geist SemiBold wordmark, TAC-XPRESS & attested backup pipeline, and Chromatic CI visual regression.',
+      highlights: [
+        'Switched to Geist + Geist Mono with a Geist SemiBold wordmark, calibrated Terminal Noir tokens, normalized SVG strokes, and unified modal dialogs.',
+        'Added ATTESTED BACKUP PIPELINE (Restic, Ed25519, zero-creds) as the 5th experiment and TAC-XPRESS plus an Ecosystem matrix across projects.',
+        'Added dedicated Chromatic Playwright visual regression suite and automated CI publishing gated on CHROMATIC_PROJECT_TOKEN.',
+        'Rewrote hero descriptor and bio in a concise, self-taught, AI-native tone.',
+      ],
+    },
+    {
       version: '0.7.0',
       date: '2026-12-19',
       summary:
