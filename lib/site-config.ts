@@ -38,7 +38,7 @@ export const SITE_CONFIG = {
   name: 'H3X Oinam',
   heroName: 'Oliver Oinam',
   descriptor: 'SELF-TAUGHT BUILDER · AI-NATIVE SYSTEMS',
-  bio: 'Self-taught builder shipping production Next.js platforms, real-time Postgres backends, and local-first AI agent tooling with TypeScript, Bun, and MCP.',
+  bio: 'Self-taught builder architecting decentralized AI workflows, driven by perpetual curiosity and continuous learning.',
   email: {
     label: 'EMAIL',
     address: 'oinam.labs@gmail.com',
@@ -95,7 +95,7 @@ export const SITE_CONFIG = {
   metadata: {
     title: 'Oliver Oinam (H3X Oinam) | Self-Taught Builder & AI-Native Systems',
     description:
-      'Personal digital workspace of Oliver Oinam (H3X Oinam): self-taught builder shipping production Next.js platforms, real-time Postgres backends, and local-first AI agent tooling with TypeScript, Bun, and MCP.',
+      'Personal digital workspace of Oliver Oinam (H3X Oinam): self-taught builder architecting decentralized AI workflows, driven by perpetual curiosity and continuous learning.',
     siteUrl: parseOptionalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   },
   changelog: [

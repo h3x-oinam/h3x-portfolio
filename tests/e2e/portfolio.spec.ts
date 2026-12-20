@@ -166,7 +166,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     ).toBeVisible();
     await expect(
       page.getByText(
-        'Self-taught builder shipping production Next.js platforms, real-time Postgres backends, and local-first AI agent tooling with TypeScript, Bun, and MCP.'
+        'Self-taught builder architecting decentralized AI workflows, driven by perpetual curiosity and continuous learning.'
       )
     ).toBeVisible();
 
