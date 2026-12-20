@@ -25,8 +25,35 @@ const STACK_ITEMS = [
   'React 19 + Strict TypeScript',
   'Tailwind CSS v4 (Semantic Design Tokens)',
   'Framer Motion + Pure SVG/CSS Micro-Animations',
-  'Biome + Playwright + Bun',
+  'Biome + Playwright + Chromatic + Bun',
   'Local memory: Obsidian + LadybugDB + FastMCP (stdio)',
+] as const;
+
+const ECOSYSTEM_GROUPS = [
+  {
+    label: 'Data & API',
+    value: 'Postgres · Supabase · Drizzle ORM · PGlite · Zod · SSE',
+  },
+  {
+    label: 'Auth & Security',
+    value: 'WebAuthn · Auth0 · Arcjet · Ed25519 · Restic',
+  },
+  {
+    label: 'Commerce & Comms',
+    value: 'Razorpay · Resend · WhatsApp · pdf-lib · QR/Barcode',
+  },
+  {
+    label: 'UI & Viz',
+    value: 'Radix UI · TanStack · MapLibre GL · Recharts · GSAP',
+  },
+  {
+    label: 'AI & Memory',
+    value: 'AI SDK · OpenAI · MCP · FastMCP · Obsidian · LadybugDB',
+  },
+  {
+    label: 'QA & Ops',
+    value: 'Playwright · Chromatic · Vitest · axe-core · Sentry · PostHog',
+  },
 ] as const;
 
 export function InspectModal({ open, onClose }: InspectModalProps) {
@@ -79,6 +106,27 @@ export function InspectModal({ open, onClose }: InspectModalProps) {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section className="space-y-2.5">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-syntax">
+              ECOSYSTEM (ACROSS PROJECTS)
+            </h3>
+            <div className="divide-y divide-border-structural border border-border-structural bg-canvas">
+              {ECOSYSTEM_GROUPS.map((group) => (
+                <div
+                  key={group.label}
+                  className="flex flex-col gap-0.5 px-3 py-2 font-mono text-[11px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"
+                >
+                  <span className="shrink-0 text-fg-primary">
+                    {group.label}
+                  </span>
+                  <span className="text-fg-muted sm:text-right">
+                    {group.value}
+                  </span>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section className="space-y-2.5">

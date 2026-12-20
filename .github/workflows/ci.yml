@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -46,6 +48,16 @@ jobs:
 
       - name: Run Playwright E2E suite
         run: bun run test:e2e -- --workers=2
+
+      - name: Publish Chromatic visual regression build
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+        run: |
+          if [ -n "$CHROMATIC_PROJECT_TOKEN" ]; then
+            bun run chromatic --ci --exit-once-uploaded
+          else
+            echo "Skipping Chromatic publish: CHROMATIC_PROJECT_TOKEN is not configured."
+          fi
 
       - name: Upload Playwright failure artifacts
         if: failure()

@@ -107,9 +107,19 @@ export interface SelectedWorkItem {
 
 export const SELECTED_WORK: readonly SelectedWorkItem[] = [
   {
+    id: 'tac-xpress',
+    title: 'TAC-XPRESS',
+    summary:
+      'All-India freight ops platform: Next.js 16, Drizzle, Supabase, SSE tracking, Razorpay, WhatsApp, and ePoD.',
+    badge: 'Live platform',
+    status: 'available',
+    href: 'https://github.com/tac-xps/tac-xpress-logistic',
+  },
+  {
     id: 'h3x-portfolio',
     title: 'H3X Portfolio',
-    summary: 'Terminal Noir digital identity and creative engineering.',
+    summary:
+      'Static-first Next.js 16 workspace with Geist typography, Playwright E2E, and Chromatic visual regression.',
     badge: 'Public repo',
     status: 'available',
     href: 'https://github.com/h3x-oinam/h3x-portfolio',
@@ -117,14 +127,14 @@ export const SELECTED_WORK: readonly SelectedWorkItem[] = [
   {
     id: 'lyk',
     title: 'LYK',
-    summary: 'Cross-platform mobile application engineering.',
+    summary: 'Cross-platform mobile product engineered with strict TypeScript.',
     badge: 'In progress',
     status: 'coming-soon',
   },
   {
     id: 'core-os-learning',
     title: 'Core OS / Learning',
-    summary: 'AI-assisted learning and interactive computing.',
+    summary: 'Interactive computing experiments for AI-assisted learning.',
     badge: 'Research',
     status: 'coming-soon',
   },
@@ -135,7 +145,7 @@ export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
     id: 'selected-work',
     path: 'selected-work/',
     label: 'Selected Work',
-    summary: 'Shipped software products and active engineering work.',
+    summary: 'Production software and active engineering work.',
     status: 'available',
     placeholderDetail:
       'Selected work entries are displayed directly inside the workspace.',
@@ -145,7 +155,7 @@ export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
     path: 'experiments/',
     label: 'Experiments',
     summary:
-      'Minimalist multi-agent swarm, MCP skill runtime, and Markdown directive concepts.',
+      'Multi-agent orchestration, MCP skill runtimes, rule compilers, and graph memory.',
     status: 'available',
     placeholderDetail:
       'Experiments are displayed directly inside the workspace.',
@@ -155,7 +165,7 @@ export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
     path: 'field-notes/',
     label: 'Field Notes',
     summary:
-      'Writing on artificial intelligence, creative engineering, and philosophy.',
+      'Engineering notes on full-stack architecture, local AI, and interfaces.',
     status: 'coming-soon',
     placeholderDetail: 'Field notes and essays are not published yet.',
   },
@@ -170,7 +180,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     directory: 'experiments',
     category: 'Multi-Agent Swarm',
     description:
-      'Coordinate autonomous coding agents across isolated worktrees over a shared message board.',
+      'Parallel coding agents in isolated worktrees coordinated over a shared message board.',
     technicalNote:
       'Coordinator, specialist workers, stall watchdog, and @mention handoffs.',
     stack: ['Swarm', 'Worktrees', 'Message Board'],
@@ -188,7 +198,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     directory: 'experiments',
     category: 'Protocol Runtime',
     description:
-      'Discover scoped SKILL.md instructions and bind lazy MCP tool schemas on demand.',
+      'On-demand SKILL.md loading wired to scoped JSON-RPC tool discovery over stdio.',
     technicalNote:
       'Progressive skill loading paired with scoped JSON-RPC tool discovery.',
     stack: ['MCP', 'SKILL.md', 'Plugins'],
@@ -206,7 +216,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     directory: 'experiments',
     category: 'Agent Architecture',
     description:
-      'Compile AGENTS.md, design specs, and hooks into layered engineering rules.',
+      'Rule compiler turning AGENTS.md specs and hooks into enforced repo invariants.',
     technicalNote:
       'Deterministic instruction precedence across docs, skills, and checks.',
     stack: ['AGENTS.md', 'Rules', 'Hooks'],
@@ -224,9 +234,9 @@ export const PROJECTS: readonly PortfolioProject[] = [
     directory: 'experiments',
     category: 'Local Memory',
     description:
-      'Index Obsidian Markdown notes and [[wikilinks]] in a local LadybugDB graph.',
+      'Obsidian Markdown vault indexed in LadybugDB and queried via FastMCP over stdio.',
     technicalNote:
-      'Cross-repo decisions and handoffs served locally via FastMCP over stdio.',
+      'Cross-repo decisions and handoffs synced locally with zero cloud state.',
     stack: ['Obsidian', 'LadybugDB', 'FastMCP'],
     featured: true,
     publicationStatus: 'available',

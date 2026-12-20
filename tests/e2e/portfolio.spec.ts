@@ -162,11 +162,11 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
     );
     await expect(page.getByText('h3xoinam', { exact: true })).toBeVisible();
     await expect(
-      page.getByText('BUILDER / AI-NATIVE / EXPLORER')
+      page.getByText('SELF-TAUGHT BUILDER · AI-NATIVE SYSTEMS')
     ).toBeVisible();
     await expect(
       page.getByText(
-        'I build web, mobile and intelligent systems at the intersection of software engineering, design and human curiosity.'
+        'Self-taught builder architecting decentralized AI workflows, driven by perpetual curiosity and continuous learning.'
       )
     ).toBeVisible();
 
