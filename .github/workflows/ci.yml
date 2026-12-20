@@ -47,6 +47,16 @@ jobs:
       - name: Run Playwright E2E suite
         run: bun run test:e2e -- --workers=2
 
+      - name: Publish Chromatic visual regression build
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+        run: |
+          if [ -n "$CHROMATIC_PROJECT_TOKEN" ]; then
+            bun run chromatic --exit-once-uploaded
+          else
+            echo "Skipping Chromatic publish: CHROMATIC_PROJECT_TOKEN is not configured."
+          fi
+
       - name: Upload Playwright failure artifacts
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -226,7 +226,7 @@ export function HeroEntrance({ isDialogOpen = false }: HeroEntranceProps) {
       <div className="relative z-0 row-start-3 min-w-0 text-center sm:col-start-1 sm:row-start-2 sm:self-end sm:text-left">
         <motion.h1
           aria-label={SITE_CONFIG.heroName}
-          className="font-mono font-medium text-[36px] leading-[1.05] tracking-[-0.03em] text-fg-primary min-[380px]:text-[40px] sm:text-[length:var(--text-identity)]"
+          className="font-sans font-semibold text-[36px] leading-[1.04] tracking-[-0.035em] text-fg-primary min-[380px]:text-[40px] sm:text-[length:var(--text-identity)]"
           initial={reducedMotion ? false : { opacity: 0.92, y: subtleShift }}
           animate={{ opacity: 1, y: 0 }}
           transition={

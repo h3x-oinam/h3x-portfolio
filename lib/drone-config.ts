@@ -44,15 +44,15 @@ export interface FlightPaths {
 }
 
 /**
- * Empirically calibrated Geist Mono lowercase "i" tittle ratios.
+ * Empirically calibrated Geist SemiBold lowercase "i" tittle ratios.
  * Symbol name retained for compatibility with existing flight-geometry imports.
  */
 export const INSTRUMENT_SERIF_I_METRICS = {
   dotCenterXRatio: 0.5,
-  dotCenterYRatio: 0.185,
-  dotDiameterRatio: 0.112,
-  maskTopRatio: 0.04,
-  maskHeightRatio: 0.23,
+  dotCenterYRatio: 0.165,
+  dotDiameterRatio: 0.115,
+  maskTopRatio: 0.03,
+  maskHeightRatio: 0.24,
 } as const;
 
 export const DRONE_TIMINGS = {
