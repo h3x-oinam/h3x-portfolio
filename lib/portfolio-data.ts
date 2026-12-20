@@ -7,7 +7,8 @@ export type ExperimentId =
   | 'swarm-orchestrator'
   | 'mcp-skill-runtime'
   | 'md-directive-engine'
-  | 'obsidian-graph-memory';
+  | 'obsidian-graph-memory'
+  | 'attested-backup-pipeline';
 
 export interface WorkspaceDirectory {
   id: WorkspaceDirectoryId;
@@ -94,6 +95,19 @@ export const PROJECT_CODE_SNIPPETS: Record<ExperimentId, ProjectCodeSnippet> = {
       '});',
     ],
   },
+  'attested-backup-pipeline': {
+    highlightLines: [4, 6],
+    lines: [
+      '// experiment: attested-backup-pipeline',
+      '',
+      'const gate = await monitor.verify({',
+      '  source: "restic (encrypted offsite)",',
+      '  proof: "ed25519 signature check",',
+      '  creds: "none (read-only isolate)",',
+      '  alert: "freshness SLA watchdog",',
+      '});',
+    ],
+  },
 };
 
 export interface SelectedWorkItem {
@@ -155,7 +169,7 @@ export const WORKSPACE_DIRECTORIES: readonly WorkspaceDirectory[] = [
     path: 'experiments/',
     label: 'Experiments',
     summary:
-      'Multi-agent orchestration, MCP skill runtimes, rule compilers, and graph memory.',
+      'Multi-agent orchestration, MCP runtimes, rule compilers, graph memory, and attested ops.',
     status: 'available',
     placeholderDetail:
       'Experiments are displayed directly inside the workspace.',
@@ -242,6 +256,24 @@ export const PROJECTS: readonly PortfolioProject[] = [
     publicationStatus: 'available',
     demoStatus: 'available',
     demoType: 'obsidian-graph-memory',
+    liveUrlStatus: 'coming-soon',
+  },
+  {
+    id: 'attested-backup-pipeline',
+    slug: 'attested-backup-pipeline',
+    title: 'ATTESTED BACKUP PIPELINE',
+    year: '2026',
+    directory: 'experiments',
+    category: 'Security / Ops',
+    description:
+      'Three-repo isolation pairing encrypted offsite Restic snapshots with Ed25519 attestation checks.',
+    technicalNote:
+      'Ops runs backups, monitor verifies freshness read-only with zero database credentials.',
+    stack: ['Restic', 'Ed25519', 'Zero-Creds'],
+    featured: true,
+    publicationStatus: 'available',
+    demoStatus: 'available',
+    demoType: 'attested-backup-pipeline',
     liveUrlStatus: 'coming-soon',
   },
 ] as const;

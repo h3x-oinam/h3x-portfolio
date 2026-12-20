@@ -521,6 +521,7 @@ test.describe('H3X Oinam — Terminal Editorial & Quiet Intelligence E2E Suite',
       'mcp-skill-runtime',
       'md-directive-engine',
       'obsidian-graph-memory',
+      'attested-backup-pipeline',
     ] as const;
 
     for (const id of cardIds) {
