@@ -41,9 +41,9 @@ export function ExperimentGraphic({
             cy="35"
             r="23"
             fill="none"
-            stroke="#A6B8A0"
+            stroke="#A3AF9B"
             strokeOpacity="0.18"
-            strokeWidth="0.9"
+            strokeWidth="0.85"
             strokeDasharray="2 3"
           />
           <circle
@@ -51,9 +51,9 @@ export function ExperimentGraphic({
             cy="35"
             r="13.5"
             fill="none"
-            stroke="#A6B8A0"
+            stroke="#A3AF9B"
             strokeOpacity="0.24"
-            strokeWidth="0.9"
+            strokeWidth="0.85"
           />
 
           {/* Outer counter-clockwise / clockwise micro-agent swarm dots */}
@@ -68,7 +68,7 @@ export function ExperimentGraphic({
                   cx={cx}
                   cy={cy}
                   r={idx % 2 === 0 ? 1.55 : 1.15}
-                  fill="#A6B8A0"
+                  fill="#A3AF9B"
                   className="exp-swarm-dot"
                   style={{ animationDelay: `${idx * -0.55}s` }}
                 />
@@ -88,7 +88,7 @@ export function ExperimentGraphic({
                   cx={cx}
                   cy={cy}
                   r="1.35"
-                  fill="#D4D4D8"
+                  fill="#C4C4C8"
                   fillOpacity="0.82"
                   className="exp-swarm-dot"
                   style={{ animationDelay: `${idx * -0.9}s` }}
@@ -98,7 +98,7 @@ export function ExperimentGraphic({
           </g>
 
           {/* Coordinator radial link lattice */}
-          <g stroke="#A6B8A0" strokeWidth="0.75" className="exp-active-accent">
+          <g stroke="#A3AF9B" strokeWidth="0.85" className="exp-active-accent">
             <line x1="44" y1="35" x2="44" y2="12" />
             <line x1="44" y1="35" x2="67" y2="35" />
             <line x1="44" y1="35" x2="44" y2="58" />
@@ -111,11 +111,11 @@ export function ExperimentGraphic({
             cy="35"
             r="5.5"
             fill="none"
-            stroke="#A6B8A0"
-            strokeWidth="0.9"
+            stroke="#A3AF9B"
+            strokeWidth="0.85"
             className="exp-active-accent"
           />
-          <circle cx="44" cy="35" r="2.2" fill="#F4F4F5" />
+          <circle cx="44" cy="35" r="2.2" fill="#F0F0F0" />
         </svg>
       ) : kind === 'mcp-skill-runtime' ? (
         <svg
@@ -133,13 +133,13 @@ export function ExperimentGraphic({
               y2="35"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#A6B8A0" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#A6B8A0" stopOpacity="0" />
+              <stop offset="0%" stopColor="#A3AF9B" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#A3AF9B" stopOpacity="0" />
             </linearGradient>
           </defs>
 
           {/* Static scope grid */}
-          <g stroke="#A6B8A0" strokeOpacity="0.24" strokeWidth="1" fill="none">
+          <g stroke="#A3AF9B" strokeOpacity="0.24" strokeWidth="1" fill="none">
             <circle cx="44" cy="35" r="25" vectorEffect="non-scaling-stroke" />
             <circle
               cx="44"
@@ -172,14 +172,14 @@ export function ExperimentGraphic({
             cy="35"
             r="28.5"
             fill="none"
-            stroke="#A6B8A0"
+            stroke="#A3AF9B"
             strokeWidth="0.85"
             strokeDasharray="3 4"
             className="exp-active-accent"
           />
 
           {/* Origin point */}
-          <circle cx="44" cy="35" r="1.65" fill="#F4F4F5" fillOpacity="0.85" />
+          <circle cx="44" cy="35" r="1.65" fill="#F0F0F0" fillOpacity="0.85" />
 
           {/* Sweeping beam + sector fade */}
           <g className="exp-origin-center exp-radar-arm">
@@ -192,8 +192,8 @@ export function ExperimentGraphic({
               y1="35"
               x2="44"
               y2="10"
-              stroke="#A6B8A0"
-              strokeWidth="1.25"
+              stroke="#A3AF9B"
+              strokeWidth="1.2"
               strokeLinecap="round"
               strokeOpacity="0.92"
             />
@@ -204,7 +204,7 @@ export function ExperimentGraphic({
             cx="55.7"
             cy="23.3"
             r="1.7"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-radar-blip exp-radar-blip-primary"
             style={{ animationDelay: '0.75s' }}
           />
@@ -212,7 +212,7 @@ export function ExperimentGraphic({
             cx="60.2"
             cy="46.6"
             r="1.7"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-radar-blip"
             style={{ animationDelay: '2.15s' }}
           />
@@ -220,7 +220,7 @@ export function ExperimentGraphic({
             cx="32.3"
             cy="46.7"
             r="1.7"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-radar-blip"
             style={{ animationDelay: '3.75s' }}
           />
@@ -228,7 +228,7 @@ export function ExperimentGraphic({
             cx="31.8"
             cy="22.8"
             r="1.7"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-radar-blip"
             style={{ animationDelay: '5.15s' }}
           />
@@ -243,8 +243,8 @@ export function ExperimentGraphic({
           {/* Wikilink edges radiating from central Obsidian crystal hub */}
           <g
             fill="none"
-            stroke="#A6B8A0"
-            strokeWidth="0.9"
+            stroke="#A3AF9B"
+            strokeWidth="0.85"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
           >
@@ -327,7 +327,7 @@ export function ExperimentGraphic({
             cx="23"
             cy="18"
             r="2.1"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-graph-node"
             style={{ animationDelay: '0s' }}
           />
@@ -335,7 +335,7 @@ export function ExperimentGraphic({
             cx="65"
             cy="17"
             r="2.1"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-graph-node"
             style={{ animationDelay: '-1.1s' }}
           />
@@ -343,7 +343,7 @@ export function ExperimentGraphic({
             cx="70"
             cy="37"
             r="1.9"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-graph-node"
             style={{ animationDelay: '-2.2s' }}
           />
@@ -351,7 +351,7 @@ export function ExperimentGraphic({
             cx="61"
             cy="54"
             r="2.1"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-graph-node"
             style={{ animationDelay: '-3.3s' }}
           />
@@ -359,7 +359,7 @@ export function ExperimentGraphic({
             cx="24"
             cy="52"
             r="1.9"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-graph-node"
             style={{ animationDelay: '-4.4s' }}
           />
@@ -367,7 +367,7 @@ export function ExperimentGraphic({
             cx="18"
             cy="34"
             r="1.8"
-            fill="#A6B8A0"
+            fill="#A3AF9B"
             className="exp-self-center exp-graph-node"
             style={{ animationDelay: '-5.5s' }}
           />
@@ -376,29 +376,29 @@ export function ExperimentGraphic({
           <g className="exp-origin-center exp-graph-core">
             <polygon
               points="44,21 53,29 50,45 41,49 35,38 37,27"
-              fill="#09090B"
-              stroke="#A6B8A0"
-              strokeWidth="1.15"
+              fill="#0B0B0D"
+              stroke="#A3AF9B"
+              strokeWidth="1.2"
               strokeOpacity="0.88"
               vectorEffect="non-scaling-stroke"
             />
             <polyline
               points="44,21 43,35 50,45"
               fill="none"
-              stroke="#A6B8A0"
-              strokeWidth="0.9"
+              stroke="#A3AF9B"
+              strokeWidth="0.85"
               strokeOpacity="0.58"
               vectorEffect="non-scaling-stroke"
             />
             <polyline
               points="37,27 43,35 53,29"
               fill="none"
-              stroke="#A6B8A0"
+              stroke="#A3AF9B"
               strokeWidth="0.85"
               strokeOpacity="0.45"
               vectorEffect="non-scaling-stroke"
             />
-            <circle cx="43" cy="35" r="1.65" fill="#F4F4F5" />
+            <circle cx="43" cy="35" r="1.65" fill="#F0F0F0" />
           </g>
         </svg>
       ) : (
@@ -415,8 +415,8 @@ export function ExperimentGraphic({
               cy="35"
               r="16.5"
               fill="none"
-              stroke="#A6B8A0"
-              strokeWidth="1.05"
+              stroke="#A3AF9B"
+              strokeWidth="1"
               strokeOpacity="0.58"
               vectorEffect="non-scaling-stroke"
             />
@@ -425,8 +425,8 @@ export function ExperimentGraphic({
               cy="35"
               r="25"
               fill="none"
-              stroke="#A6B8A0"
-              strokeWidth="1.15"
+              stroke="#A3AF9B"
+              strokeWidth="1.2"
               strokeOpacity="0.88"
               vectorEffect="non-scaling-stroke"
             />
@@ -442,8 +442,8 @@ export function ExperimentGraphic({
               cy="35"
               r="16.5"
               fill="none"
-              stroke="#A6B8A0"
-              strokeWidth="1.05"
+              stroke="#A3AF9B"
+              strokeWidth="1"
               strokeOpacity="0.58"
               vectorEffect="non-scaling-stroke"
             />
@@ -452,8 +452,8 @@ export function ExperimentGraphic({
               cy="35"
               r="25"
               fill="none"
-              stroke="#A6B8A0"
-              strokeWidth="1.15"
+              stroke="#A3AF9B"
+              strokeWidth="1.2"
               strokeOpacity="0.88"
               vectorEffect="non-scaling-stroke"
             />
@@ -462,7 +462,7 @@ export function ExperimentGraphic({
           {/* Directive boundary bracket ticks */}
           <g
             fill="none"
-            stroke="#A6B8A0"
+            stroke="#A3AF9B"
             strokeWidth="1"
             strokeLinecap="square"
             className="exp-active-accent"
@@ -475,33 +475,33 @@ export function ExperimentGraphic({
 
           {/* Central 5-dot '+' Directive Emitter with 9.6s mechanical quarter-turns */}
           <g className="exp-origin-center exp-emitter-core">
-            <circle cx="44" cy="35" r="1.75" fill="#F4F4F5" />
+            <circle cx="44" cy="35" r="1.75" fill="#F0F0F0" />
             <circle
               cx="44"
               cy="29.5"
               r="1.5"
-              fill="#A6B8A0"
+              fill="#A3AF9B"
               fillOpacity="0.62"
             />
             <circle
               cx="49.5"
               cy="35"
               r="1.5"
-              fill="#A6B8A0"
+              fill="#A3AF9B"
               fillOpacity="0.62"
             />
             <circle
               cx="44"
               cy="40.5"
               r="1.5"
-              fill="#A6B8A0"
+              fill="#A3AF9B"
               fillOpacity="0.62"
             />
             <circle
               cx="38.5"
               cy="35"
               r="1.5"
-              fill="#A6B8A0"
+              fill="#A3AF9B"
               fillOpacity="0.62"
             />
           </g>

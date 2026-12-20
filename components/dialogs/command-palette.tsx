@@ -370,10 +370,10 @@ function CommandPaletteBody({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: delegates keyboard navigation across combobox and listbox options
     <div onKeyDown={handleKeyDown} className="flex flex-col">
-      <div className="flex items-center gap-2.5 border-[#27272A] border-b px-4 py-3">
+      <div className="flex items-center gap-2.5 border-border-structural border-b px-4 py-3">
         <span
           aria-hidden="true"
-          className="shrink-0 font-mono text-[13px] text-[#A6B8A0]"
+          className="shrink-0 font-mono text-[13px] text-accent-syntax"
         >
           $
         </span>
@@ -395,21 +395,27 @@ function CommandPaletteBody({
           }}
           placeholder="Filter index..."
           aria-label="Filter workspace, experiments, and actions"
-          className="w-full min-w-0 bg-transparent font-mono text-[13px] text-[#F4F4F5] placeholder-[#A1A1AA] focus:outline-none"
+          className="w-full min-w-0 bg-transparent font-mono text-[13px] text-fg-primary placeholder-fg-muted focus:outline-none"
         />
+        <span
+          aria-live="polite"
+          className="shrink-0 font-mono text-[11px] text-fg-muted tabular-nums"
+        >
+          {filteredItems.length}
+        </span>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close command palette"
-          className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-transparent text-[#A1A1AA] transition-colors hover:border-[#27272A] hover:text-[#F4F4F5] sm:h-8 sm:w-8"
+          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-border-structural text-fg-muted transition-colors hover:border-accent-syntax hover:text-fg-primary"
         >
           <X size={14} weight="light" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="max-h-[74dvh] overflow-y-auto px-2 py-1.5 sm:max-h-[76dvh]">
+      <div className="max-h-[78dvh] overflow-y-auto px-2 py-1.5 sm:max-h-[76dvh]">
         {filteredItems.length === 0 ? (
-          <p className="px-3 py-8 text-center font-mono text-[12px] tracking-[0.04em] text-[#A1A1AA]">
+          <p className="px-3 py-8 text-center font-mono text-[12px] tracking-[0.04em] text-fg-muted">
             No matches for &ldquo;{query.trim()}&rdquo;.
           </p>
         ) : (
@@ -429,9 +435,9 @@ function CommandPaletteBody({
                 <div key={item.id} role="presentation">
                   {showGroupHeader ? (
                     <div
-                      className={`px-2.5 pb-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA] ${
+                      className={`px-2.5 pb-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-fg-muted ${
                         idx > 0
-                          ? 'mt-1.5 border-[#27272A]/60 border-t pt-2'
+                          ? 'mt-1 border-border-structural/60 border-t pt-1.5'
                           : 'pt-0.5'
                       }`}
                     >
@@ -479,17 +485,17 @@ function CommandPaletteBody({
                       triggerSound('pop');
                       item.onRun();
                     }}
-                    className={`flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-3 px-2.5 py-1 text-left transition-colors sm:min-h-[32px] ${
+                    className={`flex min-h-[36px] w-full cursor-pointer items-center justify-between gap-3 px-2.5 py-1 text-left transition-colors sm:min-h-[32px] ${
                       isSelected
-                        ? 'bg-[#09090B] text-[#F4F4F5] shadow-[inset_2px_0_0_0_#A6B8A0]'
-                        : 'text-[#D4D4D8] hover:bg-[#09090B]/60 hover:text-[#F4F4F5]'
+                        ? 'bg-canvas text-fg-primary shadow-[inset_2px_0_0_0_var(--color-accent-syntax)]'
+                        : 'text-fg-secondary hover:bg-canvas/60 hover:text-fg-primary'
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <span
                         aria-hidden="true"
                         className={`w-3 shrink-0 font-mono text-[11px] ${
-                          isSelected ? 'text-[#A6B8A0]' : 'text-[#A1A1AA]/50'
+                          isSelected ? 'text-accent-syntax' : 'text-fg-muted/50'
                         }`}
                       >
                         {isSelected ? '>' : '·'}
@@ -500,10 +506,10 @@ function CommandPaletteBody({
                     </span>
                     {item.hint ? (
                       <>
-                        <span className="shrink-0 font-mono text-[10.5px] tracking-[0.04em] text-[#A1A1AA] sm:hidden">
+                        <span className="shrink-0 font-mono text-[10.5px] tracking-[0.04em] text-fg-muted sm:hidden">
                           {item.compactHint ?? item.hint}
                         </span>
-                        <span className="hidden shrink-0 font-mono text-[11px] tracking-[0.04em] text-[#A1A1AA] sm:inline">
+                        <span className="hidden shrink-0 font-mono text-[11px] tracking-[0.04em] text-fg-muted sm:inline">
                           {item.hint}
                         </span>
                       </>
@@ -516,7 +522,7 @@ function CommandPaletteBody({
         )}
       </div>
 
-      <div className="hidden items-center justify-between border-[#27272A] border-t px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#A1A1AA] sm:flex">
+      <div className="hidden items-center justify-between border-border-structural border-t px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted sm:flex">
         <span>↑↓ navigate · ↵ select</span>
         <span>esc close</span>
       </div>

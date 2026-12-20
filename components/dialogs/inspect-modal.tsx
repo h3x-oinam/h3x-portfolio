@@ -10,13 +10,14 @@ interface InspectModalProps {
 }
 
 const COLOR_TOKENS = [
-  { name: 'Canvas', value: '#09090B' },
+  { name: 'Canvas', value: '#0B0B0D' },
   { name: 'Surface', value: '#111113' },
-  { name: 'Primary FG', value: '#F4F4F5' },
-  { name: 'Secondary FG', value: '#D4D4D8' },
-  { name: 'Muted FG', value: '#A1A1AA' },
-  { name: 'Syntax Accent', value: '#A6B8A0' },
-  { name: 'Border', value: '#27272A' },
+  { name: 'Hover', value: '#161618' },
+  { name: 'Primary FG', value: '#F0F0F0' },
+  { name: 'Body FG', value: '#C4C4C8' },
+  { name: 'Muted FG', value: '#9898A0' },
+  { name: 'Accent', value: '#A3AF9B' },
+  { name: 'Border', value: '#262629' },
 ] as const;
 
 const STACK_ITEMS = [
@@ -37,38 +38,41 @@ export function InspectModal({ open, onClose }: InspectModalProps) {
       className="max-w-[58ch]"
     >
       <div className="flex max-h-[84dvh] flex-col overflow-hidden">
-        <div className="flex items-start justify-between gap-4 border-b border-[#27272A] px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-border-structural px-6 py-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-syntax">
               {'// WORKSPACE INSPECTION'}
             </p>
-            <h1
+            <h2
               id="inspect-workspace-title"
-              className="mt-1 font-serif text-[24px] font-normal text-[#F4F4F5]"
+              className="mt-1 font-mono text-[20px] font-medium tracking-[-0.02em] text-fg-primary"
             >
               Architecture &amp; Design System
-            </h1>
+            </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close workspace inspection dialog"
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[#27272A] text-[#A1A1AA] transition-colors hover:border-[#A6B8A0] hover:text-[#F4F4F5]"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-border-structural text-fg-muted transition-colors hover:border-accent-syntax hover:text-fg-primary"
           >
             <X size={14} weight="light" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-5">
+        <div className="flex-1 space-y-6 overflow-y-auto px-6 pt-5 pb-6">
           <section className="space-y-2">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-syntax">
               STACK
-            </h2>
-            <ul className="space-y-1 font-sans text-[13.5px] text-[#D4D4D8]">
+            </h3>
+            <ul className="space-y-1 font-sans text-[13.5px] text-fg-secondary">
               {STACK_ITEMS.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <span aria-hidden="true" className="font-mono text-[#A6B8A0]">
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-accent-syntax"
+                  >
                     -
                   </span>
                   <span>{item}</span>
@@ -78,55 +82,55 @@ export function InspectModal({ open, onClose }: InspectModalProps) {
           </section>
 
           <section className="space-y-2.5">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-syntax">
               TERMINAL EDITORIAL TOKENS
-            </h2>
+            </h3>
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {COLOR_TOKENS.map((token) => (
                 <div
                   key={token.name}
-                  className="flex items-center justify-between border border-[#27272A] bg-[#09090B] px-3 py-1.5 font-mono text-[11.5px]"
+                  className="flex items-center justify-between border border-border-structural bg-canvas px-3 py-1.5 font-mono text-[11.5px]"
                 >
-                  <span className="flex items-center gap-2 text-[#D4D4D8]">
+                  <span className="flex items-center gap-2 text-fg-secondary">
                     <span
                       aria-hidden="true"
-                      className="inline-block h-3 w-3 border border-[#A1A1AA]/40"
+                      className="inline-block h-3 w-3 border border-fg-muted/40"
                       style={{ backgroundColor: token.value }}
                     />
                     {token.name}
                   </span>
-                  <span className="text-[#A1A1AA]">{token.value}</span>
+                  <span className="text-fg-muted">{token.value}</span>
                 </div>
               ))}
             </div>
           </section>
 
           <section className="space-y-2.5">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6B8A0]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-accent-syntax">
               QUIET INTELLIGENCE MOTION TOKENS
-            </h2>
-            <div className="divide-y divide-[#27272A] border border-[#27272A] bg-[#09090B]">
+            </h3>
+            <div className="divide-y divide-border-structural border border-border-structural bg-canvas">
               {MOTION_TOKEN_SUMMARY.map((item) => (
                 <div
                   key={item.token}
                   className="flex flex-wrap items-baseline justify-between gap-2 px-3 py-2 font-mono text-[11px]"
                 >
-                  <span className="text-[#F4F4F5]">{item.token}</span>
-                  <span className="text-[#A6B8A0]">{item.value}</span>
+                  <span className="text-fg-primary">{item.token}</span>
+                  <span className="text-accent-syntax">{item.value}</span>
                 </div>
               ))}
             </div>
           </section>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#27272A] px-6 py-3 font-mono text-[11px] text-[#A1A1AA]">
+        <div className="flex items-center justify-between border-t border-border-structural px-6 py-3 font-mono text-[11px] text-fg-muted">
           <span>Static-first · WCAG 2.2 AA</span>
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer uppercase text-[#A6B8A0] transition-colors hover:text-[#F4F4F5]"
+            className="cursor-pointer uppercase text-accent-syntax transition-colors hover:text-fg-primary"
           >
-            [ Close ]
+            [ CLOSE ]
           </button>
         </div>
       </div>

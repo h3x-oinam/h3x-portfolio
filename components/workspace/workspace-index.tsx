@@ -92,19 +92,19 @@ export function WorkspaceIndex({
       <div className="flex items-baseline justify-between gap-3">
         <h2
           id="workspace-heading"
-          className="font-mono text-[13.5px] font-medium tracking-[0.04em] text-[#F4F4F5] sm:text-[14px]"
+          className="font-mono text-[14.5px] font-medium tracking-[0.04em] text-fg-primary sm:text-[15px]"
         >
-          <span className="text-[#A6B8A0]" aria-hidden="true">
+          <span className="text-accent-syntax" aria-hidden="true">
             ${' '}
           </span>
           ls ./workspace
         </h2>
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-muted">
           {activeExperiments.length} concepts
         </span>
       </div>
 
-      <div className="border-t border-[#27272A]">
+      <div className="border-t border-border-structural">
         {visibleDirectories.map((dir) => {
           const isSelectedWork = dir.id === 'selected-work';
           const isExperiments = dir.id === 'experiments';
@@ -121,46 +121,46 @@ export function WorkspaceIndex({
               <div
                 key={dir.id}
                 id="workspace-dir-selected-work"
-                className="border-b border-[#27272A] py-3"
+                className="border-b border-border-structural py-3"
               >
-                <div className="flex items-center justify-between gap-4 pb-2.5 font-mono text-[13px] sm:px-2 sm:text-[14px]">
-                  <span className="flex min-w-0 items-center gap-2.5 text-[#F4F4F5]">
+                <div className="flex items-center justify-between gap-4 pb-2.5 font-mono text-[13.5px] sm:px-2 sm:text-[14px]">
+                  <span className="flex min-w-0 items-center gap-2.5 text-fg-primary">
                     <FolderSimple
                       size={15}
                       weight="light"
                       aria-hidden="true"
-                      className="shrink-0 text-[#A6B8A0]"
+                      className="shrink-0 text-accent-syntax"
                     />
                     <span>{dir.path}</span>
                   </span>
-                  <span className="shrink-0 text-[11px] tracking-[0.04em] text-[#A6B8A0] tabular-nums">
+                  <span className="shrink-0 text-[11px] tracking-[0.04em] text-accent-syntax tabular-nums">
                     {String(visibleWorkItems.length).padStart(2, '0')} items
                   </span>
                 </div>
 
                 <ul
                   data-testid="selected-work-list"
-                  className="divide-y divide-[#27272A]/70 border border-[#27272A]/80"
+                  className="divide-y divide-border-structural/70 border border-border-structural/80"
                 >
                   {visibleWorkItems.map((item) => {
                     const rowClass =
-                      'group flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 bg-[#09090B] px-3 py-2.5 text-left transition-colors duration-150 hover:bg-[#111113] sm:px-4';
+                      'group flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 bg-canvas px-3 py-2.5 text-left transition-colors duration-150 hover:bg-surface-hover sm:px-4';
                     const inner = (
                       <>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate font-mono text-[13px] font-medium tracking-[0.04em] text-[#F4F4F5] transition-colors duration-150 group-hover:text-[#A6B8A0] sm:text-[13.5px]">
+                          <span className="block truncate font-mono text-[13.5px] font-medium tracking-[0.04em] text-fg-primary transition-colors duration-150 group-hover:text-accent-syntax sm:text-[14px]">
                             {item.title}
                           </span>
-                          <span className="mt-0.5 block font-sans text-[13.5px] leading-[1.45] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:text-[14px]">
+                          <span className="mt-0.5 block font-sans text-[13.5px] leading-[1.45] text-fg-muted transition-colors duration-150 group-hover:text-fg-secondary sm:text-[14px]">
                             {item.summary}
                           </span>
                         </span>
-                        <span className="flex shrink-0 items-center gap-2 font-mono text-[10.5px] tracking-[0.04em] text-[#A1A1AA]">
+                        <span className="flex shrink-0 items-center gap-2 font-mono text-[10.5px] tracking-[0.04em] text-fg-muted">
                           <span
                             className={
                               item.status === 'available'
-                                ? 'text-[#A6B8A0]'
-                                : 'text-[#A1A1AA]'
+                                ? 'text-accent-syntax'
+                                : 'text-fg-muted'
                             }
                           >
                             {item.badge}
@@ -170,7 +170,7 @@ export function WorkspaceIndex({
                               size={13}
                               weight="light"
                               aria-hidden="true"
-                              className="text-[#A6B8A0]"
+                              className="text-accent-syntax"
                             />
                           ) : null}
                         </span>
@@ -210,22 +210,22 @@ export function WorkspaceIndex({
 
           if (!isExperiments || dir.status !== 'available') {
             return (
-              <div key={dir.id} className="border-b border-[#27272A]">
+              <div key={dir.id} className="border-b border-border-structural">
                 <button
                   type="button"
                   onClick={() => handleDirectoryAction(dir)}
-                  className="group flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left font-mono text-[13.5px] transition-colors duration-150 hover:bg-[#111113] sm:min-h-[48px] sm:px-2 sm:py-3 sm:text-[14px]"
+                  className="group flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left font-mono text-[13.5px] transition-colors duration-150 hover:bg-surface-hover sm:min-h-[48px] sm:px-2 sm:py-3 sm:text-[14px]"
                 >
-                  <span className="flex min-w-0 items-center gap-2.5 text-[#D4D4D8] group-hover:text-[#F4F4F5]">
+                  <span className="flex min-w-0 items-center gap-2.5 text-fg-secondary group-hover:text-fg-primary">
                     <FolderSimple
                       size={15}
                       weight="light"
                       aria-hidden="true"
-                      className="shrink-0 text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#A6B8A0]"
+                      className="shrink-0 text-fg-muted transition-colors duration-150 group-hover:text-accent-syntax"
                     />
                     <span className="truncate">{dir.path}</span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-3 text-[11px] tracking-[0.04em] text-[#A1A1AA]">
+                  <span className="flex shrink-0 items-center gap-3 text-[11px] tracking-[0.04em] text-fg-muted">
                     <span>
                       {dir.status === 'available'
                         ? '(available)'
@@ -235,7 +235,7 @@ export function WorkspaceIndex({
                       size={13}
                       weight="light"
                       aria-hidden="true"
-                      className="text-[#A1A1AA] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#A6B8A0]"
+                      className="text-fg-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-accent-syntax"
                     />
                   </span>
                 </button>
@@ -248,26 +248,29 @@ export function WorkspaceIndex({
           );
 
           return (
-            <div key={dir.id} className="border-b border-[#27272A] py-3">
-              <div className="flex items-center justify-between gap-4 pb-3 font-mono text-[13px] sm:px-2 sm:text-[14px]">
-                <span className="flex min-w-0 items-center gap-2.5 text-[#F4F4F5]">
+            <div
+              key={dir.id}
+              className="border-b border-border-structural py-3"
+            >
+              <div className="flex items-center justify-between gap-4 pb-3 font-mono text-[13.5px] sm:px-2 sm:text-[14px]">
+                <span className="flex min-w-0 items-center gap-2.5 text-fg-primary">
                   <FolderSimple
                     size={15}
                     weight="light"
                     aria-hidden="true"
-                    className="shrink-0 text-[#A6B8A0]"
+                    className="shrink-0 text-accent-syntax"
                   />
                   <span>{dir.path}</span>
                   {activeExperiment ? (
                     <span
                       data-testid="experiments-active-label"
-                      className="hidden truncate text-[11px] font-normal tracking-[0.04em] text-[#A6B8A0] min-[480px]:inline"
+                      className="hidden truncate text-[11px] font-normal tracking-[0.04em] text-accent-syntax min-[480px]:inline"
                     >
                       :: {activeExperiment.slug}
                     </span>
                   ) : null}
                 </span>
-                <span className="shrink-0 text-[11px] tracking-[0.04em] text-[#A6B8A0] tabular-nums">
+                <span className="shrink-0 text-[11px] tracking-[0.04em] text-accent-syntax tabular-nums">
                   {String(availableCount).padStart(2, '0')} items
                 </span>
               </div>
@@ -295,8 +298,8 @@ export function WorkspaceIndex({
                         }}
                         className={`group flex min-h-[48px] w-full cursor-pointer items-center gap-3 border px-3 py-3 text-left transition-[background-color,border-color,box-shadow] duration-200 min-[380px]:gap-3.5 min-[380px]:px-3.5 sm:gap-4 sm:px-4 sm:py-2.5 ${
                           isPreviewActive
-                            ? 'border-[#A6B8A0]/55 bg-[#111113] shadow-[inset_2px_0_0_0_#A6B8A0]'
-                            : 'border-[#27272A]/90 bg-[#09090B] hover:border-[#A6B8A0]/45 hover:bg-[#111113]'
+                            ? 'border-accent-syntax/55 bg-surface shadow-[inset_2px_0_0_0_var(--color-accent-syntax)]'
+                            : 'border-border-structural/90 bg-canvas hover:border-accent-syntax/45 hover:bg-surface-hover'
                         }`}
                       >
                         <ExperimentGraphic
@@ -307,10 +310,10 @@ export function WorkspaceIndex({
                         <span className="min-w-0 flex-1">
                           <span className="flex items-baseline justify-between gap-2">
                             <span
-                              className={`truncate font-mono text-[12.5px] font-medium tracking-[0.05em] transition-colors duration-150 min-[380px]:text-[13px] sm:tracking-[0.06em] ${
+                              className={`truncate font-mono text-[13px] font-medium tracking-[0.05em] transition-colors duration-150 sm:text-[13.5px] sm:tracking-[0.06em] ${
                                 isPreviewActive
-                                  ? 'text-[#A6B8A0]'
-                                  : 'text-[#F4F4F5] group-hover:text-[#A6B8A0]'
+                                  ? 'text-accent-syntax'
+                                  : 'text-fg-primary group-hover:text-accent-syntax'
                               }`}
                             >
                               {project.title}
@@ -319,14 +322,14 @@ export function WorkspaceIndex({
                               <span
                                 className={
                                   isPreviewActive
-                                    ? 'text-[#A6B8A0]'
-                                    : 'hidden text-[#A1A1AA] min-[480px]:inline'
+                                    ? 'text-accent-syntax'
+                                    : 'hidden text-fg-muted min-[480px]:inline'
                                 }
                               >
                                 {isPreviewActive ? 'ACTIVE' : project.category}
                               </span>
                               <span
-                                className={`text-[#A1A1AA] ${
+                                className={`text-fg-muted ${
                                   isPreviewActive
                                     ? ''
                                     : 'hidden min-[480px]:inline'
@@ -335,19 +338,19 @@ export function WorkspaceIndex({
                               >
                                 ·
                               </span>
-                              <span className="text-[#A1A1AA]">
+                              <span className="text-fg-muted">
                                 {project.year}
                               </span>
                             </span>
                           </span>
 
-                          <span className="mt-1.5 block min-h-[4.5em] font-sans text-[13.5px] leading-[1.5] text-[#A1A1AA] transition-colors duration-150 group-hover:text-[#D4D4D8] sm:mt-1 sm:min-h-[2.9em] sm:text-[14px] sm:leading-[1.45]">
+                          <span className="mt-1.5 block min-h-[4.5em] font-sans text-[13.5px] leading-[1.5] text-fg-muted transition-colors duration-150 group-hover:text-fg-secondary sm:mt-1 sm:min-h-[2.9em] sm:text-[14px] sm:leading-[1.45]">
                             {isPreviewActive
                               ? project.technicalNote
                               : project.description}
                           </span>
 
-                          <span className="mt-1.5 block truncate font-mono text-[11px] tracking-[0.04em] text-[#A1A1AA] sm:mt-1 sm:text-[10.5px]">
+                          <span className="mt-1.5 block truncate font-mono text-[11px] tracking-[0.04em] text-fg-muted sm:mt-1 sm:text-[10.5px]">
                             {project.stack.join(' · ')}
                           </span>
                         </span>

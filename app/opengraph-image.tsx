@@ -17,8 +17,8 @@ export default function OpenGraphImage() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        backgroundColor: '#09090B',
-        color: '#F4F4F5',
+        backgroundColor: '#0B0B0D',
+        color: '#F0F0F0',
         padding: '72px 84px',
         fontFamily: 'monospace',
       }}
@@ -33,28 +33,28 @@ export default function OpenGraphImage() {
         >
           <path
             d="M16 4L26.5 10V22L16 28L5.5 22V10L16 4Z"
-            stroke="#A6B8A0"
+            stroke="#A3AF9B"
             strokeOpacity="0.5"
             strokeWidth="1.25"
           />
           <path
             d="M16 4L14 15.5M26.5 10L14 15.5M26.5 22L19.5 17.5M16 28L19.5 17.5M5.5 22L14 15.5M5.5 10L19.5 17.5M14 15.5L19.5 17.5"
-            stroke="#A6B8A0"
+            stroke="#A3AF9B"
             strokeWidth="1.15"
           />
-          <circle cx="16" cy="4" r="2" fill="#A6B8A0" />
-          <circle cx="26.5" cy="10" r="1.8" fill="#A6B8A0" />
-          <circle cx="26.5" cy="22" r="1.8" fill="#A6B8A0" />
-          <circle cx="16" cy="28" r="2" fill="#A6B8A0" />
-          <circle cx="5.5" cy="22" r="1.8" fill="#A6B8A0" />
-          <circle cx="5.5" cy="10" r="1.8" fill="#A6B8A0" />
-          <circle cx="14" cy="15.5" r="2.3" fill="#F4F4F5" />
-          <circle cx="19.5" cy="17.5" r="1.9" fill="#A6B8A0" />
+          <circle cx="16" cy="4" r="2" fill="#A3AF9B" />
+          <circle cx="26.5" cy="10" r="1.8" fill="#A3AF9B" />
+          <circle cx="26.5" cy="22" r="1.8" fill="#A3AF9B" />
+          <circle cx="16" cy="28" r="2" fill="#A3AF9B" />
+          <circle cx="5.5" cy="22" r="1.8" fill="#A3AF9B" />
+          <circle cx="5.5" cy="10" r="1.8" fill="#A3AF9B" />
+          <circle cx="14" cy="15.5" r="2.3" fill="#F0F0F0" />
+          <circle cx="19.5" cy="17.5" r="1.9" fill="#A3AF9B" />
         </svg>
         <span
           style={{
             fontSize: '20px',
-            color: '#A1A1AA',
+            color: '#9898A0',
             letterSpacing: '0.08em',
           }}
         >
@@ -66,8 +66,8 @@ export default function OpenGraphImage() {
         <div
           style={{
             fontSize: '64px',
-            fontFamily: 'serif',
-            color: '#F4F4F5',
+            fontFamily: 'monospace',
+            color: '#F0F0F0',
             lineHeight: 1.05,
           }}
         >
@@ -76,7 +76,7 @@ export default function OpenGraphImage() {
         <div
           style={{
             fontSize: '20px',
-            color: '#A6B8A0',
+            color: '#A3AF9B',
             letterSpacing: '0.14em',
           }}
         >
@@ -86,7 +86,7 @@ export default function OpenGraphImage() {
           style={{
             fontSize: '24px',
             fontFamily: 'sans-serif',
-            color: '#D4D4D8',
+            color: '#C4C4C8',
             maxWidth: '780px',
             lineHeight: 1.5,
           }}
@@ -100,14 +100,14 @@ export default function OpenGraphImage() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          borderTop: '1px solid #27272A',
+          borderTop: '1px solid #262629',
           paddingTop: '24px',
           fontSize: '18px',
-          color: '#A1A1AA',
+          color: '#9898A0',
         }}
       >
         <span>{SITE_CONFIG.manifesto.lines.join(' ')}</span>
-        <span style={{ color: '#A6B8A0' }}>{SITE_CONFIG.eofMarker}</span>
+        <span style={{ color: '#A3AF9B' }}>{SITE_CONFIG.eofMarker}</span>
       </div>
     </div>,
     {

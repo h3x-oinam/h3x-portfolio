@@ -89,7 +89,7 @@ export function PrimaryNav({
               setFocusedItem((prev) => (prev === 'github' ? null : prev))
             }
             aria-label={`Open ${SITE_CONFIG.name} GitHub profile in a new tab`}
-            className="inline-flex min-h-[44px] items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+            className="inline-flex min-h-[44px] items-center px-0.5 font-medium text-fg-secondary transition-colors duration-150 hover:text-accent-syntax sm:min-h-[32px] sm:px-0"
           >
             {SITE_CONFIG.github.label}
           </a>
@@ -111,7 +111,7 @@ export function PrimaryNav({
               setFocusedItem((prev) => (prev === 'github' ? null : prev))
             }
             aria-label={`${SITE_CONFIG.github.label} (coming soon)`}
-            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A1A1AA] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 font-medium text-fg-muted transition-colors duration-150 hover:text-accent-syntax sm:min-h-[32px] sm:px-0"
           >
             {SITE_CONFIG.github.label}
           </button>
@@ -141,10 +141,10 @@ export function PrimaryNav({
                 ? `Copied email address ${SITE_CONFIG.email.address}`
                 : `Copy email address ${SITE_CONFIG.email.address}`
             }
-            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 font-medium text-fg-secondary transition-colors duration-150 hover:text-accent-syntax sm:min-h-[32px] sm:px-0"
           >
             {emailCopyStatus === 'copied' ? (
-              <span className="text-[#A6B8A0]">COPIED ✓</span>
+              <span className="text-accent-syntax">COPIED ✓</span>
             ) : (
               SITE_CONFIG.email.label
             )}
@@ -167,7 +167,7 @@ export function PrimaryNav({
               setFocusedItem((prev) => (prev === 'email' ? null : prev))
             }
             aria-label={`${SITE_CONFIG.email.label} (coming soon)`}
-            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A1A1AA] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 font-medium text-fg-muted transition-colors duration-150 hover:text-accent-syntax sm:min-h-[32px] sm:px-0"
           >
             {SITE_CONFIG.email.label}
           </button>
@@ -193,7 +193,7 @@ export function PrimaryNav({
             onBlur={() =>
               setFocusedItem((prev) => (prev === channel.id ? null : prev))
             }
-            className="inline-flex min-h-[44px] items-center px-0.5 text-[#D4D4D8] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+            className="inline-flex min-h-[44px] items-center px-0.5 font-medium text-fg-secondary transition-colors duration-150 hover:text-accent-syntax sm:min-h-[32px] sm:px-0"
           >
             {channel.label}
           </a>
@@ -208,7 +208,7 @@ export function PrimaryNav({
               setFocusedItem((prev) => (prev === channel.id ? null : prev))
             }
             aria-label={`${channel.label} (coming soon)`}
-            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A1A1AA] transition-colors duration-150 hover:text-[#A6B8A0] sm:min-h-[32px] sm:px-0"
+            className="inline-flex min-h-[44px] cursor-pointer items-center px-0.5 font-medium text-fg-muted transition-colors duration-150 hover:text-accent-syntax sm:min-h-[32px] sm:px-0"
           >
             {channel.label}
           </button>
@@ -242,9 +242,9 @@ export function PrimaryNav({
               setFocusedItem((prev) => (prev === 'index' ? null : prev))
             }
             aria-label="Open project and command index"
-            className="group inline-flex min-h-[44px] cursor-pointer items-center px-0.5 text-[#A6B8A0] transition-colors duration-150 hover:text-[#F4F4F5] sm:min-h-[32px] sm:px-0"
+            className="group inline-flex min-h-[44px] cursor-pointer items-center px-0.5 font-medium text-accent-syntax transition-colors duration-150 hover:text-fg-primary sm:min-h-[32px] sm:px-0"
           >
-            <span className="border-b border-[#A6B8A0]/70 pb-0.5 transition-colors duration-150 group-hover:border-[#F4F4F5]">
+            <span className="border-b border-accent-syntax/70 pb-0.5 transition-colors duration-150 group-hover:border-fg-primary">
               [ INDEX ]
             </span>
           </button>
@@ -257,7 +257,7 @@ export function PrimaryNav({
           >
             <span
               aria-hidden="true"
-              className="hidden select-none text-[#A1A1AA]/60 sm:inline"
+              className="hidden select-none text-fg-muted/60 sm:inline"
             >
               ·
             </span>
@@ -278,7 +278,7 @@ export function PrimaryNav({
         {emailCopyStatus === 'copied' ? (
           <p
             role="status"
-            className="font-mono text-[11px] tracking-[0.04em] text-[#A6B8A0]"
+            className="font-mono text-[11px] tracking-[0.04em] text-accent-syntax"
           >
             ✓ Email copied to clipboard ({SITE_CONFIG.email.address})
           </p>
@@ -286,12 +286,12 @@ export function PrimaryNav({
         {emailCopyStatus === 'failed' ? (
           <p
             role="alert"
-            className="font-mono text-[11px] tracking-[0.04em] text-[#D4D4D8]"
+            className="font-mono text-[11px] tracking-[0.04em] text-fg-secondary"
           >
             Clipboard unavailable. Copy manually:{' '}
             <a
               href={`mailto:${SITE_CONFIG.email.address}`}
-              className="text-[#A6B8A0] underline underline-offset-4"
+              className="text-accent-syntax underline underline-offset-4"
             >
               {SITE_CONFIG.email.address}
             </a>
