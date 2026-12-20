@@ -4,6 +4,10 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ## [Unreleased]
 
+### Added
+
+- Added dedicated Chromatic visual regression suite (`tests/e2e/visual.spec.ts`) using `@chromatic-com/playwright` with deterministic reduced-motion snapshots (`disableAutoSnapshot: true`), Bun scripts (`test:visual`, `chromatic`), and `.gitignore` coverage for `chromatic-archives/`.
+
 ### Changed
 
 - Applied Terminal Noir Precision refinement pass: migrated typography from `Instrument Serif`/`Inter`/`JetBrains Mono` to `Geist Mono` and `Geist Sans`, centralized calibrated Tailwind v4 `@theme inline` tokens (`#0B0B0D`, `#111113`, `#161618`, `#F0F0F0`, `#C4C4C8`, `#9898A0`, `#A3AF9B`, `#262629`, `#3A3A40`), smoothed scrollbar hover transition, and recalibrated Geist Mono `i` tittle ratios (`app/layout.tsx`, `app/globals.css`, `app/opengraph-image.tsx`, `components/identity/ai-brand-symbol.tsx`, `components/motion/hero-entrance.tsx`, `lib/drone-config.ts`).
