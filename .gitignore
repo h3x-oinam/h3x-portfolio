@@ -9,6 +9,7 @@
 /test-results
 /chromatic-archives
 chromatic.log
+build-archive.log
 .taste-skill/
 /playwright/.cache
 /playwright/.auth

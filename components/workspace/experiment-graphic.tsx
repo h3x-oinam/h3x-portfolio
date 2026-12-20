@@ -401,6 +401,90 @@ export function ExperimentGraphic({
             <circle cx="43" cy="35" r="1.65" fill="#F0F0F0" />
           </g>
         </svg>
+      ) : kind === 'attested-backup-pipeline' ? (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 88 70"
+          focusable="false"
+          className="h-full w-full overflow-visible"
+        >
+          {/* Outer dashed Ed25519 attestation ring */}
+          <circle
+            cx="44"
+            cy="35"
+            r="26"
+            fill="none"
+            stroke="#A3AF9B"
+            strokeOpacity="0.28"
+            strokeWidth="0.85"
+            strokeDasharray="3 4"
+            vectorEffect="non-scaling-stroke"
+            className="exp-origin-center exp-attest-ring"
+          />
+
+          {/* Zero-credential isolation anchor rails */}
+          <g
+            stroke="#A3AF9B"
+            strokeWidth="0.85"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+            className="exp-active-accent"
+          >
+            <line x1="12" y1="35" x2="21" y2="35" />
+            <line x1="67" y1="35" x2="76" y2="35" />
+            <circle cx="12" cy="35" r="1.4" fill="#A3AF9B" stroke="none" />
+            <circle cx="76" cy="35" r="1.4" fill="#A3AF9B" stroke="none" />
+          </g>
+
+          {/* Three stacked encrypted offsite Restic snapshot layers */}
+          <g
+            fill="#0B0B0D"
+            stroke="#A3AF9B"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          >
+            <path
+              d="M27 25 L44 17 L61 25 L44 33 Z"
+              className="exp-attest-layer"
+              style={{ animationDelay: '0s' }}
+            />
+            <path
+              d="M27 35 L44 43 L61 35"
+              fill="none"
+              className="exp-attest-layer"
+              style={{ animationDelay: '-1.6s' }}
+            />
+            <path
+              d="M27 45 L44 53 L61 45"
+              fill="none"
+              className="exp-attest-layer"
+              style={{ animationDelay: '-3.2s' }}
+            />
+          </g>
+
+          {/* Central Ed25519 attestation seal */}
+          <polygon
+            points="44,25 53,30 53,40 44,45 35,40 35,30"
+            fill="#0B0B0D"
+            stroke="#A3AF9B"
+            strokeWidth="1.2"
+            strokeOpacity="0.92"
+            vectorEffect="non-scaling-stroke"
+            className="exp-origin-center exp-attest-seal"
+          />
+
+          {/* Verified attestation tick */}
+          <polyline
+            points="40,35.2 42.8,38 48.2,32.2"
+            fill="none"
+            stroke="#F0F0F0"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            className="exp-attest-tick"
+          />
+        </svg>
       ) : (
         <svg
           aria-hidden="true"

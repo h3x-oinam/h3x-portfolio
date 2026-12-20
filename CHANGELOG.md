@@ -6,7 +6,8 @@ All notable releases for **H3X Oinam** (`h3x-oinam`), following [Keep a Changelo
 
 ### Added
 
-- Added dedicated Chromatic visual regression suite (`tests/e2e/visual.spec.ts`) using `@chromatic-com/playwright` with deterministic reduced-motion snapshots (`disableAutoSnapshot: true`), Bun scripts (`test:visual`, `chromatic`), and `.gitignore` coverage for `chromatic-archives/`.
+- Added **ATTESTED BACKUP PIPELINE** (`attested-backup-pipeline`) as the fifth experiment inside `./workspace/experiments/` highlighting three-repo isolation (encrypted offsite Restic snapshots, Ed25519 attestation checks, zero-credential read-only monitoring), with a custom monochrome SVG loop, reduced-motion static fallback, and synced right-rail snippet (`lib/portfolio-data.ts`, `components/workspace/experiment-graphic.tsx`, `app/globals.css`).
+- Added dedicated Chromatic visual regression suite (`tests/e2e/visual.spec.ts`) using `@chromatic-com/playwright` with deterministic reduced-motion snapshots (`disableAutoSnapshot: true`), Bun scripts (`test:visual`, `chromatic`), and `.gitignore` coverage for `chromatic-archives/` and `build-archive.log`.
 
 ### Changed
 
